@@ -18,9 +18,11 @@ export const pages = pgTable(
     displayName: text().notNull(),
     tag: text().notNull().default(""),
     about: text().notNull().default(""),
+    tags: text().notNull().default(""),
     avatarImages: text().array().notNull().default([]),
     coverImages: text().array().notNull().default([]),
     theme: text().notNull().default("light"),
+    screen: text().notNull().default("live"),
     backgroundColor: text().notNull().default(""),
     backgroundImage: text().notNull().default(""),
     fonts: jsonb().$type<StoredFonts>().notNull().default({}),
@@ -38,5 +40,6 @@ export const pages = pgTable(
   (table) => [
     uniqueIndex("pages_username_lower_unique").on(sql`lower(${table.username})`),
     check("pages_theme_known", sql`${table.theme} in ('light', 'dark')`),
+    check("pages_screen_known", sql`${table.screen} in ('live', 'preview')`),
   ],
 );

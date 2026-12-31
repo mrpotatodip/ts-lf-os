@@ -213,6 +213,9 @@ importers:
 
   packages/move:
     dependencies:
+      '@repo/contracts':
+        specifier: workspace:*
+        version: link:../contracts
       '@repo/db':
         specifier: workspace:*
         version: link:../db

@@ -1,5 +1,5 @@
 {
-  "id": "373ae8dd-85f6-4c42-947f-88add50ebf61",
+  "id": "4747c1e3-750a-420e-8d1e-63cec01298b8",
   "prevId": "4390c774-8f4a-4ebf-a53c-97a32e2edbb6",
   "version": "7",
   "dialect": "postgresql",
@@ -709,6 +709,13 @@
           "notNull": true,
           "default": "''"
         },
+        "tags": {
+          "name": "tags",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "''"
+        },
         "avatar_images": {
           "name": "avatar_images",
           "type": "text[]",
@@ -729,6 +736,13 @@
           "primaryKey": false,
           "notNull": true,
           "default": "'light'"
+        },
+        "screen": {
+          "name": "screen",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'live'"
         },
         "background_color": {
           "name": "background_color",
@@ -861,39 +875,12 @@
         "pages_theme_known": {
           "name": "pages_theme_known",
           "value": "\"pages\".\"theme\" in ('light', 'dark')"
+        },
+        "pages_screen_known": {
+          "name": "pages_screen_known",
+          "value": "\"pages\".\"screen\" in ('live', 'preview')"
         }
       },
-      "isRLSEnabled": false
-    },
-    "public.rate_limits": {
-      "name": "rate_limits",
-      "schema": "",
-      "columns": {
-        "key": {
-          "name": "key",
-          "type": "text",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "tries": {
-          "name": "tries",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "ends_at": {
-          "name": "ends_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
       "isRLSEnabled": false
     }
   },
