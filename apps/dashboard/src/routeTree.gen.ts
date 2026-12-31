@@ -18,8 +18,16 @@ import { Route as VerifyEmailRouteImport } from './routes/verify-email'
 import { Route as VerifyResetPasswordRouteImport } from './routes/verify-reset-password'
 import { Route as DbContentRouteImport } from './routes/db_.content'
 import { Route as DbAdminAdminSearchRouteImport } from './routes/db_.admin.admin-search'
+import { Route as DbPageAboutMeRouteImport } from './routes/db_.page.about-me'
+import { Route as DbPageDisplayNameRouteImport } from './routes/db_.page.display-name'
+import { Route as DbPageScreenRouteImport } from './routes/db_.page.screen'
+import { Route as DbPageStylingBackgroundColorRouteImport } from './routes/db_.page.styling-background-color'
+import { Route as DbPageThemeRouteImport } from './routes/db_.page.theme'
 import { Route as DbPageUploadAvatarMultiRouteImport } from './routes/db_.page.upload-avatar-multi'
+import { Route as DbPageUploadBackgroundRouteImport } from './routes/db_.page.upload-background'
 import { Route as DbPageUploadCoverMultiRouteImport } from './routes/db_.page.upload-cover-multi'
+import { Route as DbWeb3AddDripRouteImport } from './routes/db_.web3.add-drip'
+import { Route as DbWeb3AddMallowRouteImport } from './routes/db_.web3.add-mallow'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -66,14 +74,55 @@ const DbAdminAdminSearchRoute = DbAdminAdminSearchRouteImport.update({
   path: '/db/admin/admin-search',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DbPageAboutMeRoute = DbPageAboutMeRouteImport.update({
+  id: '/db_/page/about-me',
+  path: '/db/page/about-me',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DbPageDisplayNameRoute = DbPageDisplayNameRouteImport.update({
+  id: '/db_/page/display-name',
+  path: '/db/page/display-name',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DbPageScreenRoute = DbPageScreenRouteImport.update({
+  id: '/db_/page/screen',
+  path: '/db/page/screen',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DbPageStylingBackgroundColorRoute =
+  DbPageStylingBackgroundColorRouteImport.update({
+    id: '/db_/page/styling-background-color',
+    path: '/db/page/styling-background-color',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const DbPageThemeRoute = DbPageThemeRouteImport.update({
+  id: '/db_/page/theme',
+  path: '/db/page/theme',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DbPageUploadAvatarMultiRoute = DbPageUploadAvatarMultiRouteImport.update({
   id: '/db_/page/upload-avatar-multi',
   path: '/db/page/upload-avatar-multi',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DbPageUploadBackgroundRoute = DbPageUploadBackgroundRouteImport.update({
+  id: '/db_/page/upload-background',
+  path: '/db/page/upload-background',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DbPageUploadCoverMultiRoute = DbPageUploadCoverMultiRouteImport.update({
   id: '/db_/page/upload-cover-multi',
   path: '/db/page/upload-cover-multi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DbWeb3AddDripRoute = DbWeb3AddDripRouteImport.update({
+  id: '/db_/web3/add-drip',
+  path: '/db/web3/add-drip',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DbWeb3AddMallowRoute = DbWeb3AddMallowRouteImport.update({
+  id: '/db_/web3/add-mallow',
+  path: '/db/web3/add-mallow',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -87,8 +136,16 @@ export interface FileRoutesByFullPath {
   '/verify-reset-password': typeof VerifyResetPasswordRoute
   '/db/content': typeof DbContentRoute
   '/db/admin/admin-search': typeof DbAdminAdminSearchRoute
+  '/db/page/about-me': typeof DbPageAboutMeRoute
+  '/db/page/display-name': typeof DbPageDisplayNameRoute
+  '/db/page/screen': typeof DbPageScreenRoute
+  '/db/page/styling-background-color': typeof DbPageStylingBackgroundColorRoute
+  '/db/page/theme': typeof DbPageThemeRoute
   '/db/page/upload-avatar-multi': typeof DbPageUploadAvatarMultiRoute
+  '/db/page/upload-background': typeof DbPageUploadBackgroundRoute
   '/db/page/upload-cover-multi': typeof DbPageUploadCoverMultiRoute
+  '/db/web3/add-drip': typeof DbWeb3AddDripRoute
+  '/db/web3/add-mallow': typeof DbWeb3AddMallowRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -100,8 +157,16 @@ export interface FileRoutesByTo {
   '/verify-reset-password': typeof VerifyResetPasswordRoute
   '/db/content': typeof DbContentRoute
   '/db/admin/admin-search': typeof DbAdminAdminSearchRoute
+  '/db/page/about-me': typeof DbPageAboutMeRoute
+  '/db/page/display-name': typeof DbPageDisplayNameRoute
+  '/db/page/screen': typeof DbPageScreenRoute
+  '/db/page/styling-background-color': typeof DbPageStylingBackgroundColorRoute
+  '/db/page/theme': typeof DbPageThemeRoute
   '/db/page/upload-avatar-multi': typeof DbPageUploadAvatarMultiRoute
+  '/db/page/upload-background': typeof DbPageUploadBackgroundRoute
   '/db/page/upload-cover-multi': typeof DbPageUploadCoverMultiRoute
+  '/db/web3/add-drip': typeof DbWeb3AddDripRoute
+  '/db/web3/add-mallow': typeof DbWeb3AddMallowRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -114,8 +179,16 @@ export interface FileRoutesById {
   '/verify-reset-password': typeof VerifyResetPasswordRoute
   '/db_/content': typeof DbContentRoute
   '/db_/admin/admin-search': typeof DbAdminAdminSearchRoute
+  '/db_/page/about-me': typeof DbPageAboutMeRoute
+  '/db_/page/display-name': typeof DbPageDisplayNameRoute
+  '/db_/page/screen': typeof DbPageScreenRoute
+  '/db_/page/styling-background-color': typeof DbPageStylingBackgroundColorRoute
+  '/db_/page/theme': typeof DbPageThemeRoute
   '/db_/page/upload-avatar-multi': typeof DbPageUploadAvatarMultiRoute
+  '/db_/page/upload-background': typeof DbPageUploadBackgroundRoute
   '/db_/page/upload-cover-multi': typeof DbPageUploadCoverMultiRoute
+  '/db_/web3/add-drip': typeof DbWeb3AddDripRoute
+  '/db_/web3/add-mallow': typeof DbWeb3AddMallowRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -129,8 +202,16 @@ export interface FileRouteTypes {
     | '/verify-reset-password'
     | '/db/content'
     | '/db/admin/admin-search'
+    | '/db/page/about-me'
+    | '/db/page/display-name'
+    | '/db/page/screen'
+    | '/db/page/styling-background-color'
+    | '/db/page/theme'
     | '/db/page/upload-avatar-multi'
+    | '/db/page/upload-background'
     | '/db/page/upload-cover-multi'
+    | '/db/web3/add-drip'
+    | '/db/web3/add-mallow'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -142,8 +223,16 @@ export interface FileRouteTypes {
     | '/verify-reset-password'
     | '/db/content'
     | '/db/admin/admin-search'
+    | '/db/page/about-me'
+    | '/db/page/display-name'
+    | '/db/page/screen'
+    | '/db/page/styling-background-color'
+    | '/db/page/theme'
     | '/db/page/upload-avatar-multi'
+    | '/db/page/upload-background'
     | '/db/page/upload-cover-multi'
+    | '/db/web3/add-drip'
+    | '/db/web3/add-mallow'
   id:
     | '__root__'
     | '/'
@@ -155,8 +244,16 @@ export interface FileRouteTypes {
     | '/verify-reset-password'
     | '/db_/content'
     | '/db_/admin/admin-search'
+    | '/db_/page/about-me'
+    | '/db_/page/display-name'
+    | '/db_/page/screen'
+    | '/db_/page/styling-background-color'
+    | '/db_/page/theme'
     | '/db_/page/upload-avatar-multi'
+    | '/db_/page/upload-background'
     | '/db_/page/upload-cover-multi'
+    | '/db_/web3/add-drip'
+    | '/db_/web3/add-mallow'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -169,8 +266,16 @@ export interface RootRouteChildren {
   VerifyResetPasswordRoute: typeof VerifyResetPasswordRoute
   DbContentRoute: typeof DbContentRoute
   DbAdminAdminSearchRoute: typeof DbAdminAdminSearchRoute
+  DbPageAboutMeRoute: typeof DbPageAboutMeRoute
+  DbPageDisplayNameRoute: typeof DbPageDisplayNameRoute
+  DbPageScreenRoute: typeof DbPageScreenRoute
+  DbPageStylingBackgroundColorRoute: typeof DbPageStylingBackgroundColorRoute
+  DbPageThemeRoute: typeof DbPageThemeRoute
   DbPageUploadAvatarMultiRoute: typeof DbPageUploadAvatarMultiRoute
+  DbPageUploadBackgroundRoute: typeof DbPageUploadBackgroundRoute
   DbPageUploadCoverMultiRoute: typeof DbPageUploadCoverMultiRoute
+  DbWeb3AddDripRoute: typeof DbWeb3AddDripRoute
+  DbWeb3AddMallowRoute: typeof DbWeb3AddMallowRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -238,6 +343,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DbAdminAdminSearchRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/db_/page/about-me': {
+      id: '/db_/page/about-me'
+      path: '/db/page/about-me'
+      fullPath: '/db/page/about-me'
+      preLoaderRoute: typeof DbPageAboutMeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/db_/page/display-name': {
+      id: '/db_/page/display-name'
+      path: '/db/page/display-name'
+      fullPath: '/db/page/display-name'
+      preLoaderRoute: typeof DbPageDisplayNameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/db_/page/screen': {
+      id: '/db_/page/screen'
+      path: '/db/page/screen'
+      fullPath: '/db/page/screen'
+      preLoaderRoute: typeof DbPageScreenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/db_/page/styling-background-color': {
+      id: '/db_/page/styling-background-color'
+      path: '/db/page/styling-background-color'
+      fullPath: '/db/page/styling-background-color'
+      preLoaderRoute: typeof DbPageStylingBackgroundColorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/db_/page/theme': {
+      id: '/db_/page/theme'
+      path: '/db/page/theme'
+      fullPath: '/db/page/theme'
+      preLoaderRoute: typeof DbPageThemeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/db_/page/upload-avatar-multi': {
       id: '/db_/page/upload-avatar-multi'
       path: '/db/page/upload-avatar-multi'
@@ -245,11 +385,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DbPageUploadAvatarMultiRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/db_/page/upload-background': {
+      id: '/db_/page/upload-background'
+      path: '/db/page/upload-background'
+      fullPath: '/db/page/upload-background'
+      preLoaderRoute: typeof DbPageUploadBackgroundRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/db_/page/upload-cover-multi': {
       id: '/db_/page/upload-cover-multi'
       path: '/db/page/upload-cover-multi'
       fullPath: '/db/page/upload-cover-multi'
       preLoaderRoute: typeof DbPageUploadCoverMultiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/db_/web3/add-drip': {
+      id: '/db_/web3/add-drip'
+      path: '/db/web3/add-drip'
+      fullPath: '/db/web3/add-drip'
+      preLoaderRoute: typeof DbWeb3AddDripRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/db_/web3/add-mallow': {
+      id: '/db_/web3/add-mallow'
+      path: '/db/web3/add-mallow'
+      fullPath: '/db/web3/add-mallow'
+      preLoaderRoute: typeof DbWeb3AddMallowRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -265,8 +426,16 @@ const rootRouteChildren: RootRouteChildren = {
   VerifyResetPasswordRoute: VerifyResetPasswordRoute,
   DbContentRoute: DbContentRoute,
   DbAdminAdminSearchRoute: DbAdminAdminSearchRoute,
+  DbPageAboutMeRoute: DbPageAboutMeRoute,
+  DbPageDisplayNameRoute: DbPageDisplayNameRoute,
+  DbPageScreenRoute: DbPageScreenRoute,
+  DbPageStylingBackgroundColorRoute: DbPageStylingBackgroundColorRoute,
+  DbPageThemeRoute: DbPageThemeRoute,
   DbPageUploadAvatarMultiRoute: DbPageUploadAvatarMultiRoute,
+  DbPageUploadBackgroundRoute: DbPageUploadBackgroundRoute,
   DbPageUploadCoverMultiRoute: DbPageUploadCoverMultiRoute,
+  DbWeb3AddDripRoute: DbWeb3AddDripRoute,
+  DbWeb3AddMallowRoute: DbWeb3AddMallowRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

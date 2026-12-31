@@ -1,6 +1,7 @@
 import type { PageImageSlot } from "@repo/contracts";
 import { getRouteApi } from "@tanstack/react-router";
 
+import { EditorPageHeader } from "./editor-page-header";
 import { EditorPageImages } from "./editor-page-images";
 
 const routes = {
@@ -18,23 +19,12 @@ export function EditorImagesScreen({ slot }: EditorImagesScreenProps) {
 
   return (
     <main className="editor">
-      <header>
-        <a href="/db">Dashboard</a>
-        <h1>{TITLES[slot]}</h1>
-        {pages.length > 1 ? (
-          <select
-            aria-label="Page"
-            value={page?.id}
-            onChange={(event) => navigate({ search: { page: event.target.value } })}
-          >
-            {pages.map((own) => (
-              <option key={own.id} value={own.id}>
-                {own.username}
-              </option>
-            ))}
-          </select>
-        ) : null}
-      </header>
+      <EditorPageHeader
+        title={TITLES[slot]}
+        pages={pages}
+        page={page}
+        onPick={(pageId) => navigate({ search: { page: pageId } })}
+      />
       {page ? (
         <EditorPageImages key={`${page.id}-${slot}`} page={page} slot={slot} images={images[slot]} />
       ) : (

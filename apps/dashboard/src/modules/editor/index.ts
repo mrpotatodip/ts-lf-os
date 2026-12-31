@@ -1,2 +1,2 @@
-export { readEditor, readPageImages } from "./api";
+export { readDesign, readEditor, readPageImages } from "./api";
 export * from "./components";

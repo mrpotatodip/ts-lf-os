@@ -11,6 +11,17 @@ import { PageThemeToggle } from "./page-theme-toggle";
 
 const route = getRouteApi("/$username");
 
+const SCREEN_CLASSES = {
+  live: {
+    wrapper: "w-[415px] flex-col gap-[15px] md:w-[950px] md:gap-[30px]",
+    links: "w-[415px] gap-[15px] md:w-[950px] md:gap-[30px]",
+  },
+  preview: {
+    wrapper: "w-[320px] md:w-[510px] gap-5 md:gap-[10px]",
+    links: "w-[320px] md:w-[510px] gap-5 md:gap-[10px]",
+  },
+};
+
 export function PageProfile() {
   const page = route.useLoaderData();
   const { theme, toggle } = useTheme(page.theme);
@@ -24,7 +35,7 @@ export function PageProfile() {
       className={`${theme} bg-cover bg-fixed bg-center bg-no-repeat relative min-h-screen w-full overflow-x-scroll bg-white p-2 text-[hsl(222.2_84%_4.9%)] dark:bg-[hsl(222.2_84%_4.9%)] dark:text-[hsl(210_40%_98%)]`}
     >
       <PageThemeToggle theme={theme} onToggle={toggle} />
-      <div className="m-auto my-8 flex w-[415px] flex-col gap-[15px] md:w-[950px] md:gap-[30px]">
+      <div className={`m-auto my-8 flex flex-col ${SCREEN_CLASSES[page.screen].wrapper}`}>
         <section className="rounded-b-2xl shadow-md shadow-black/10">
           <PageCover images={page.coverImages} username={page.username} />
           <PageAvatar image={page.avatar} username={page.username} badges={page.badges} />
@@ -49,9 +60,9 @@ export function PageProfile() {
             ) : null}
           </section>
         </section>
-        <section className="flex w-[415px] flex-wrap gap-[15px] md:w-[950px] md:gap-[30px]">
+        <section className={`flex flex-wrap ${SCREEN_CLASSES[page.screen].links}`}>
           {page.links.map((link) => (
-            <PageLink key={link.id} link={link} font={page.fonts.link} loadedAt={page.loadedAt} />
+            <PageLink key={link.id} link={link} font={page.fonts.link} loadedAt={page.loadedAt} screen={page.screen} />
           ))}
         </section>
         <PageLogo image={page.logo} username={page.username} />

@@ -8,6 +8,8 @@ export const LinkAnimationSchema = z.enum(["none", "heartbeat"]);
 
 export const PageThemeSchema = z.enum(["light", "dark"]);
 
+export const ScreenSchema = z.enum(["live", "preview"]);
+
 export const BackgroundColorSchema = z
   .string()
   .regex(/^(?:#(?:[\da-f]{3,4}|[\da-f]{6}|[\da-f]{8})|[a-z]+|(?:rgb|hsl)a?\([\d\s.,%/]+\))$/i);
@@ -70,6 +72,7 @@ export const PageSchema = z.object({
   avatar: z.string(),
   coverImages: z.string().array(),
   theme: PageThemeSchema.catch("light"),
+  screen: ScreenSchema.catch("live"),
   backgroundColor: BackgroundColorSchema.catch(""),
   backgroundImage: PageImageSchema.catch(""),
   fonts: PageFontsSchema,
@@ -85,6 +88,7 @@ export const PageSchema = z.object({
 });
 
 export type Link = z.infer<typeof LinkSchema>;
+export type Screen = z.infer<typeof ScreenSchema>;
 export type PageFont = z.infer<typeof PageFontSchema>;
 export type PageBadge = z.infer<typeof PageBadgeSchema>;
 export type Page = z.infer<typeof PageSchema>;
