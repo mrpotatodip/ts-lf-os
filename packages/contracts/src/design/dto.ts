@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import {
   AnalyticsIdSchema,
-  BackgroundColorSchema,
+  CssColorSchema,
   FontFamilySchema,
   FontStyleSchema,
   FontWeightSchema,
@@ -48,7 +48,7 @@ export const UpdateDesignBodySchema = z
     tags: singleLine(DESIGN_MAX_LENGTHS.tags),
     theme: PageThemeSchema,
     screen: ScreenSchema,
-    backgroundColor: BackgroundColorSchema.or(z.literal("")),
+    backgroundColor: CssColorSchema.or(z.literal("")),
     mallowUsername: creator,
     mallowWallet: creator,
     dripUsername: creator,

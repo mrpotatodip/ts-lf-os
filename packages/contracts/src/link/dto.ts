@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { LinkAnimationSchema, LinkColorSchema, LinkUrlSchema } from "../page/dto.ts";
+import { CssColorSchema, LinkAnimationSchema, LinkUrlSchema } from "../page/dto.ts";
 
 export const OwnPageListItemSchema = z.object({ id: z.string(), username: z.string(), previewUrl: z.url() });
 
@@ -19,8 +19,8 @@ export const LinkFieldsSchema = z.object({
   label: z.string(),
   description: z.string(),
   url: LinkUrlSchema.or(z.literal("")),
-  labelColor: LinkColorSchema.or(z.literal("")),
-  descriptionColor: LinkColorSchema.or(z.literal("")),
+  labelColor: CssColorSchema.or(z.literal("")),
+  descriptionColor: CssColorSchema.or(z.literal("")),
   animation: LinkAnimationSchema,
   startsAt: LinkMomentSchema,
   endsAt: LinkMomentSchema,

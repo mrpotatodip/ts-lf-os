@@ -230,6 +230,12 @@ describe("changing a Link", () => {
     expect(await linksOf(anaPage, ana)).toMatchObject([CHANGED]);
   });
 
+  it.each(["red", "rgb(12, 34, 56)", "#abc"])("takes the colour %s, as the current app does", async (colour) => {
+    const answer = await change({ labelColor: colour, descriptionColor: colour });
+
+    expect(answer).toMatchObject({ status: 200, body: { data: { labelColor: colour, descriptionColor: colour } } });
+  });
+
   it("leaves alone what it does not name", async () => {
     await change(CHANGED);
 

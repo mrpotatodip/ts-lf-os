@@ -2,7 +2,14 @@ import { z } from "zod";
 
 import { NewUsernameSchema } from "../sign-up/dto.ts";
 
-export const LinkColorSchema = z.string().regex(/^#(?:[\da-f]{3}){1,2}$/i);
+// -----
+// A colour goes into a style, so it is a hex value, a colour name or an rgb or
+// hsl call with numbers only: nothing that ends the value or loads an address.
+// -----
+export const CssColorSchema = z
+  .string()
+  .trim()
+  .regex(/^(?:#(?:[\da-f]{3,4}|[\da-f]{6}|[\da-f]{8})|[a-z]+|(?:rgb|hsl)a?\([\d\s.,%/]+\))$/i);
 
 export const LinkUrlSchema = z.url({ protocol: /^(https?|mailto|tel)$/ });
 
@@ -14,10 +21,6 @@ export const LinkAnimationSchema = z.enum(["none", "heartbeat", "flash"]);
 export const PageThemeSchema = z.enum(["light", "dark"]);
 
 export const ScreenSchema = z.enum(["live", "preview"]);
-
-export const BackgroundColorSchema = z
-  .string()
-  .regex(/^(?:#(?:[\da-f]{3,4}|[\da-f]{6}|[\da-f]{8})|[a-z]+|(?:rgb|hsl)a?\([\d\s.,%/]+\))$/i);
 
 export const PageImageSchema = z.string().regex(/^(?:https?:\/\/|\/(?!\/))[^\s"\\<>]+$/);
 
@@ -63,8 +66,8 @@ export const LinkSchema = z.object({
   image: z.string(),
   images: z.string().array(),
   url: LinkUrlSchema.catch(""),
-  labelColor: LinkColorSchema.catch(""),
-  descriptionColor: LinkColorSchema.catch(""),
+  labelColor: CssColorSchema.catch(""),
+  descriptionColor: CssColorSchema.catch(""),
   animation: LinkAnimationSchema.catch("none"),
   endsAt: z.iso.datetime().nullable(),
 });
@@ -78,7 +81,7 @@ export const PageSchema = z.object({
   coverImages: z.string().array(),
   theme: PageThemeSchema.catch("light"),
   screen: ScreenSchema.catch("live"),
-  backgroundColor: BackgroundColorSchema.catch(""),
+  backgroundColor: CssColorSchema.catch(""),
   backgroundImage: PageImageSchema.catch(""),
   fonts: PageFontsSchema,
   metaTitle: z.string(),

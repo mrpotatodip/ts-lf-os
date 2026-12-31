@@ -152,10 +152,24 @@ describe("Links on a Page", () => {
     expect(html).toMatch(/style="color:#009688"[^>]*>Fixture words</);
   });
 
-  it("drops a colour that is more than a colour", async () => {
-    const html = await show("link-bad-colour", [
-      { ...linkFields, labelColor: "red;background:url(https://example.com/track)" },
-    ]);
+  it.each([
+    ["named", "red", "red"],
+    ["rgb", "rgb(12, 34, 56)", "rgb(12, 34, 56)"],
+    ["rgba", "rgba(12, 34, 56, 0.5)", "rgba(12, 34, 56, 0.5)"],
+    ["spaced", " teal ", "teal"],
+  ])("paints a %s colour as the current app stores it", async (kind, labelColor, painted) => {
+    const html = await show(`link-colour-${kind}`, [{ ...linkFields, labelColor }]);
+
+    expect(html).toContain(`style="color:${painted}"`);
+  });
+
+  it.each([
+    ["trailing", "red;background:url(https://example.com/track)"],
+    ["url", "url(https://example.com/track)"],
+    ["nested", "rgb(url(https://example.com/track))"],
+    ["variable", "var(--example.com/track)"],
+  ])("drops a colour that is more than a colour: %s", async (kind, labelColor) => {
+    const html = await show(`link-bad-colour-${kind}`, [{ ...linkFields, labelColor }]);
 
     expect(html).toContain("Fixture label");
     expect(html).not.toContain("example.com/track");
