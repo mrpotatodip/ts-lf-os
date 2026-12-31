@@ -47,14 +47,14 @@ export function EditorLinkList({ links, site, active, changes }: EditorLinkListP
                 ? `linear-gradient(rgba(233,233,239,0.3), rgba(233,233,239,0.4)), url("${picture}")`
                 : undefined,
             }}
-            className={`group flex shrink-0 cursor-grab items-start justify-between gap-1 rounded-md bg-gray-200/60 bg-cover bg-center px-2 py-3 hover:h-[80px] ${link.id === active ? "h-[80px] border-2 border-gray-600" : "h-[70px]"}`}
+            className={`group relative flex shrink-0 cursor-grab items-start rounded-md bg-gray-200/60 bg-cover bg-center px-2 py-3 hover:h-[80px] ${link.id === active ? "h-[80px] border-2 border-gray-600" : "h-[70px]"}`}
           >
             <span
               className={`min-w-0 truncate rounded bg-white/70 px-1 text-sm ${link.hidden ? "line-through opacity-50" : ""}`}
             >
               {name}
             </span>
-            <div className="invisible flex gap-1 group-focus-within:visible group-hover:visible">
+            <div className="absolute right-2 bottom-2 flex gap-1 opacity-0 group-focus-within:opacity-100 group-hover:opacity-100">
               <TileAction action="settings" linkId={link.id} label={`Edit ${name}`} />
               {link.type === "section" ? null : (
                 <>
