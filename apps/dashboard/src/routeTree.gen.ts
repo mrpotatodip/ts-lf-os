@@ -11,9 +11,11 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DbRouteImport } from './routes/db'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as VerifyEmailRouteImport } from './routes/verify-email'
+import { Route as VerifyResetPasswordRouteImport } from './routes/verify-reset-password'
 import { Route as DbContentRouteImport } from './routes/db_.content'
 import { Route as DbAdminAdminSearchRouteImport } from './routes/db_.admin.admin-search'
 import { Route as DbPageAboutMeRouteImport } from './routes/db_.page.about-me'
@@ -37,6 +39,11 @@ const DbRoute = DbRouteImport.update({
   path: '/db',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
@@ -50,6 +57,11 @@ const RegisterRoute = RegisterRouteImport.update({
 const VerifyEmailRoute = VerifyEmailRouteImport.update({
   id: '/verify-email',
   path: '/verify-email',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VerifyResetPasswordRoute = VerifyResetPasswordRouteImport.update({
+  id: '/verify-reset-password',
+  path: '/verify-reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DbContentRoute = DbContentRouteImport.update({
@@ -117,9 +129,11 @@ const DbWeb3AddMallowRoute = DbWeb3AddMallowRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/db': typeof DbRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/verify-email': typeof VerifyEmailRoute
+  '/verify-reset-password': typeof VerifyResetPasswordRoute
   '/db/content': typeof DbContentRoute
   '/db/admin/admin-search': typeof DbAdminAdminSearchRoute
   '/db/page/about-me': typeof DbPageAboutMeRoute
@@ -136,9 +150,11 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/db': typeof DbRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/verify-email': typeof VerifyEmailRoute
+  '/verify-reset-password': typeof VerifyResetPasswordRoute
   '/db/content': typeof DbContentRoute
   '/db/admin/admin-search': typeof DbAdminAdminSearchRoute
   '/db/page/about-me': typeof DbPageAboutMeRoute
@@ -156,9 +172,11 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/db': typeof DbRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/verify-email': typeof VerifyEmailRoute
+  '/verify-reset-password': typeof VerifyResetPasswordRoute
   '/db_/content': typeof DbContentRoute
   '/db_/admin/admin-search': typeof DbAdminAdminSearchRoute
   '/db_/page/about-me': typeof DbPageAboutMeRoute
@@ -177,9 +195,11 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/db'
+    | '/forgot-password'
     | '/login'
     | '/register'
     | '/verify-email'
+    | '/verify-reset-password'
     | '/db/content'
     | '/db/admin/admin-search'
     | '/db/page/about-me'
@@ -196,9 +216,11 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/db'
+    | '/forgot-password'
     | '/login'
     | '/register'
     | '/verify-email'
+    | '/verify-reset-password'
     | '/db/content'
     | '/db/admin/admin-search'
     | '/db/page/about-me'
@@ -215,9 +237,11 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/db'
+    | '/forgot-password'
     | '/login'
     | '/register'
     | '/verify-email'
+    | '/verify-reset-password'
     | '/db_/content'
     | '/db_/admin/admin-search'
     | '/db_/page/about-me'
@@ -235,9 +259,11 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DbRoute: typeof DbRoute
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
   LoginRoute: typeof LoginRoute
   RegisterRoute: typeof RegisterRoute
   VerifyEmailRoute: typeof VerifyEmailRoute
+  VerifyResetPasswordRoute: typeof VerifyResetPasswordRoute
   DbContentRoute: typeof DbContentRoute
   DbAdminAdminSearchRoute: typeof DbAdminAdminSearchRoute
   DbPageAboutMeRoute: typeof DbPageAboutMeRoute
@@ -268,6 +294,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DbRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/login': {
       id: '/login'
       path: '/login'
@@ -287,6 +320,13 @@ declare module '@tanstack/react-router' {
       path: '/verify-email'
       fullPath: '/verify-email'
       preLoaderRoute: typeof VerifyEmailRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/verify-reset-password': {
+      id: '/verify-reset-password'
+      path: '/verify-reset-password'
+      fullPath: '/verify-reset-password'
+      preLoaderRoute: typeof VerifyResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/db_/content': {
@@ -379,9 +419,11 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DbRoute: DbRoute,
+  ForgotPasswordRoute: ForgotPasswordRoute,
   LoginRoute: LoginRoute,
   RegisterRoute: RegisterRoute,
   VerifyEmailRoute: VerifyEmailRoute,
+  VerifyResetPasswordRoute: VerifyResetPasswordRoute,
   DbContentRoute: DbContentRoute,
   DbAdminAdminSearchRoute: DbAdminAdminSearchRoute,
   DbPageAboutMeRoute: DbPageAboutMeRoute,

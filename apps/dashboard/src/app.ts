@@ -1,4 +1,5 @@
 import type { OnDb } from "@repo/db";
+import type { ExecutionContext } from "hono";
 
 import { buildApi } from "#/api";
 import type { AuthSettings } from "#/lib/auth";
@@ -33,9 +34,9 @@ export type RenderPage = (request: Request) => Response | Promise<Response>;
 
 export const buildWorker = (renderPage: RenderPage, resolveDeps: (env: Bindings) => AppDeps) => {
   const api = buildApi(resolveDeps);
-  return async (request: Request, env: Bindings): Promise<Response> => {
+  return async (request: Request, env: Bindings, context?: ExecutionContext): Promise<Response> => {
     const { pathname } = new URL(request.url);
-    if (pathname === "/api" || pathname.startsWith("/api/")) return api.fetch(request, env);
+    if (pathname === "/api" || pathname.startsWith("/api/")) return api.fetch(request, env, context);
     return renderPage(request);
   };
 };
