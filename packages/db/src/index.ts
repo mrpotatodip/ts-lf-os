@@ -13,6 +13,7 @@ export * from "./own-page.ts";
 export * from "./owns-page.ts";
 export * from "./page.ts";
 export * from "./password-hash.ts";
+export * from "./rate-limit.ts";
 export * from "./schema/index.ts";
 export * from "./sign-up.ts";
 export * as schema from "./schema/index.ts";

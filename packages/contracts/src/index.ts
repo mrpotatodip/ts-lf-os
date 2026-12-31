@@ -5,5 +5,6 @@ export * from "./image/index.ts";
 export * from "./invite-code/index.ts";
 export * from "./link/index.ts";
 export * from "./page/index.ts";
+export * from "./password-reset/index.ts";
 export * from "./session/index.ts";
 export * from "./sign-up/index.ts";
