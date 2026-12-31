@@ -12,7 +12,9 @@ export async function readDesign(pageId: string | undefined) {
   return { pages, page, design };
 }
 
-export const updateDesign = async (pageId: string, body: UpdateDesignBody | Record<string, string>) =>
+type FormDesign = Record<string, string> | { fonts: Record<string, Record<string, string>> };
+
+export const updateDesign = async (pageId: string, body: UpdateDesignBody | FormDesign) =>
   refusal(
     await fetch(`/api/pages/${pageId}/design`, {
       method: "PATCH",

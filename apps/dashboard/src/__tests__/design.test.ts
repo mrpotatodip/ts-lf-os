@@ -141,6 +141,12 @@ const BLANK = {
   mallowWallet: "",
   dripUsername: "",
   dripWallet: "",
+  metaTitle: "",
+  metaDescription: "",
+  googleAnalyticsId: "",
+  fonts: {},
+  logoImage: "",
+  faviconImage: "",
 };
 
 beforeEach(async () => {
@@ -258,6 +264,95 @@ describe("the design of another Account's Page", () => {
   });
 });
 
+const DETAILS = { metaTitle: "Fixture Studio", metaDescription: "Made-up maps" };
+
+describe("the page title and description", () => {
+  it("are changed by a Pro creator and read back", async () => {
+    await setPro(true);
+
+    const answer = await change(DETAILS);
+
+    expect(answer).toMatchObject({ status: 200, body: { data: DETAILS, error: null } });
+    expect((await read(anaPage)).body).toMatchObject({ data: DETAILS });
+  });
+
+  it.each(Object.entries(DETAILS))("refuse a new %s from a creator without Pro", async (field, value) => {
+    await setPro(false);
+
+    const answer = await change({ [field]: value });
+
+    expect(answer).toMatchObject({ status: 403, body: { data: null, error: { code: "PRO_ONLY" } } });
+    expect((await read(anaPage)).body).toMatchObject({ data: { [field]: "" } });
+  });
+});
+
+describe("the Google Analytics ID of a Page", () => {
+  it.each(["G-FIXTURE123", ""])("is changed to %j by a Pro creator", async (googleAnalyticsId) => {
+    await setPro(true);
+
+    const answer = await change({ googleAnalyticsId });
+
+    expect(answer).toMatchObject({ status: 200, body: { data: { googleAnalyticsId } } });
+  });
+
+  it.each(["g-fixture", "UA-123-1", 'G-1");alert(1);("'])("is refused as %j", async (googleAnalyticsId) => {
+    await setPro(true);
+
+    const answer = await change({ googleAnalyticsId });
+
+    expect(answer).toMatchObject({ status: 400, body: { error: { code: "VALIDATION_ERROR" } } });
+    expect((await read(anaPage)).body).toMatchObject({ data: { googleAnalyticsId: "" } });
+  });
+
+  it("is refused from a creator without Pro", async () => {
+    await setPro(false);
+
+    const answer = await change({ googleAnalyticsId: "G-FIXTURE123" });
+
+    expect(answer).toMatchObject({ status: 403, body: { error: { code: "PRO_ONLY" } } });
+    expect((await read(anaPage)).body).toMatchObject({ data: { googleAnalyticsId: "" } });
+  });
+});
+
+const SERIF = { family: "font-Profile_Playfair", weight: "font-bold", style: "italic" };
+const MONO = { family: "font-Profile_SpaceMono", weight: "", style: "" };
+const APP_FONT = { family: "", weight: "", style: "" };
+
+describe("the fonts of a Page", () => {
+  it("are changed one part of the Page at a time by a Pro creator", async () => {
+    await setPro(true);
+
+    await change({ fonts: { name: SERIF } });
+    const answer = await change({ fonts: { link: MONO } });
+
+    const fonts = { name: SERIF, about: APP_FONT, link: MONO };
+    expect(answer).toMatchObject({ status: 200, body: { data: { fonts } } });
+    expect((await read(anaPage)).body).toMatchObject({ data: { fonts } });
+  });
+
+  it.each([
+    ["an unknown family", { name: { ...SERIF, family: "font-comic" } }],
+    ["a class that is no weight", { name: { ...SERIF, weight: "fixed inset-0" } }],
+    ["an unknown part of the Page", { footer: SERIF }],
+  ])("are refused with %s", async (_, fonts) => {
+    await setPro(true);
+
+    const answer = await change({ fonts });
+
+    expect(answer).toMatchObject({ status: 400, body: { error: { code: "VALIDATION_ERROR" } } });
+    expect((await read(anaPage)).body).toMatchObject({ data: { fonts: { name: APP_FONT } } });
+  });
+
+  it("are refused from a creator without Pro", async () => {
+    await setPro(false);
+
+    const answer = await change({ fonts: { name: SERIF } });
+
+    expect(answer).toMatchObject({ status: 403, body: { error: { code: "PRO_ONLY" } } });
+    expect((await read(anaPage)).body).toMatchObject({ data: { fonts: { name: APP_FONT } } });
+  });
+});
+
 const PNG = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
 const picture = (header: number[] = PNG) => new Uint8Array([...header, 0, 0, 0, 0]);
 
@@ -319,6 +414,58 @@ describe("the background image of a Page", () => {
     expect((await putBackground(picture(), ben)).status).toBe(404);
     expect((await dropBackground(ben)).status).toBe(404);
     expect(await backgroundOf()).toBe(mine);
+    expect(keys()).toStrictEqual([mine]);
+  });
+});
+
+const putBrand = (slot: string, body = picture(), cookie = ana) =>
+  call("PUT", `pages/${anaPage}/brand/${slot}`, { cookie, body });
+const dropBrand = (slot: string, cookie = ana) => call("DELETE", `pages/${anaPage}/brand/${slot}`, { cookie });
+
+const brandAnswer = z.object({ data: z.object({ logoImage: z.string(), faviconImage: z.string() }) });
+const brandOf = async (slot: "logo" | "favicon") => {
+  const { data } = brandAnswer.parse((await read(anaPage)).body);
+  return slot === "logo" ? data.logoImage : data.faviconImage;
+};
+
+const PRO_REFUSAL = { status: 403, body: { data: null, error: { code: "PRO_ONLY" } } };
+
+describe.each(["logo", "favicon"] as const)("the %s of a Page", (slot) => {
+  it("is stored under the Page, replaced and removed with its files by a Pro creator", async () => {
+    await setPro(true);
+    await putBrand(slot);
+    const first = await brandOf(slot);
+
+    await putBrand(slot);
+    const second = await brandOf(slot);
+
+    expect(second).toMatch(new RegExp(`^/-/images/pages/${anaPage}/${slot}-[\\w-]+\\.png$`));
+    expect(second).not.toBe(first);
+    expect(keys()).toStrictEqual([second]);
+    expect((await dropBrand(slot)).status).toBe(200);
+    expect(await brandOf(slot)).toBe("");
+    expect(keys()).toStrictEqual([]);
+  });
+
+  it("is neither set nor removed by a creator without Pro", async () => {
+    await setPro(true);
+    await putBrand(slot);
+    const kept = await brandOf(slot);
+    await setPro(false);
+
+    expect(await putBrand(slot)).toMatchObject(PRO_REFUSAL);
+    expect(await dropBrand(slot)).toMatchObject(PRO_REFUSAL);
+    expect(await brandOf(slot)).toBe(kept);
+    expect(keys()).toStrictEqual([kept]);
+  });
+
+  it("is not set or removed by another Account", async () => {
+    await setPro(true);
+    await putBrand(slot);
+    const mine = await brandOf(slot);
+
+    expect((await putBrand(slot, picture(), ben)).status).toBe(404);
+    expect((await dropBrand(slot, ben)).status).toBe(404);
     expect(keys()).toStrictEqual([mine]);
   });
 });

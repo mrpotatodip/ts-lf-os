@@ -3,13 +3,21 @@ import { type DesignChange, updatePageDesign } from "@repo/db";
 import { Effect } from "effect";
 
 import type { AppDeps } from "#/app";
-import { type DbError, dbQuery, Refused } from "#/lib/effect-runner";
+import { type DbError, dbQuery, type Refused } from "#/lib/effect-runner";
+import { requirePro } from "#/lib/require-pro";
 
 import { readDesignSvc } from "./read-design";
 
-const PRO_FIELDS = ["mallowUsername", "mallowWallet", "dripUsername", "dripWallet"] as const;
-
-const PRO_ONLY = { status: 403, code: "PRO_ONLY", message: "You need a Pro Account to use this feature" } as const;
+const PRO_FIELDS = [
+  "mallowUsername",
+  "mallowWallet",
+  "dripUsername",
+  "dripWallet",
+  "metaTitle",
+  "metaDescription",
+  "googleAnalyticsId",
+  "fonts",
+] as const;
 
 export const updateDesignSvc = (
   deps: AppDeps,
@@ -17,10 +25,7 @@ export const updateDesignSvc = (
   body: UpdateDesignBody,
 ): Effect.Effect<PageDesign, DbError | Refused> =>
   Effect.gen(function* () {
-    if (PRO_FIELDS.some((field) => field in body)) {
-      const { isPro } = yield* readDesignSvc(deps, pageId);
-      if (!isPro) return yield* new Refused(PRO_ONLY);
-    }
+    if (PRO_FIELDS.some((field) => field in body)) yield* requirePro(deps, pageId);
     // SAFETY: a parsed body holds no key with an `undefined` value, so drizzle writes only what was sent.
     const change = body as DesignChange;
     yield* dbQuery(() => deps.db((db) => updatePageDesign(db, pageId, change)));

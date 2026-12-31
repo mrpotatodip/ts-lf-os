@@ -1,4 +1,4 @@
-import { MAX_IMAGE_BYTES, PageImagesSchema, type PageImageSlot } from "@repo/contracts";
+import { type BrandSlot, MAX_IMAGE_BYTES, PageImagesSchema, type PageImageSlot } from "@repo/contracts";
 import { z } from "zod";
 
 import { read, readPages, refusal } from "./editor-calls";
@@ -49,6 +49,11 @@ export const addLinkImages = (pageId: string, linkId: string, files: File[]) =>
 
 export const removeLinkImage = (pageId: string, linkId: string, address: string) =>
   removeAt(`${linkPath(pageId, linkId)}/images`, address);
+
+export const setBrandImage = (pageId: string, slot: BrandSlot, file: File) =>
+  sendFile("PUT", `/api/pages/${pageId}/brand/${slot}`, file);
+
+export const removeBrandImage = (pageId: string, slot: BrandSlot) => removeAt(`/api/pages/${pageId}/brand/${slot}`);
 
 export const addPageImages = (pageId: string, slot: PageImageSlot, files: File[]) =>
   addFiles(`/api/pages/${pageId}/images/${slot}`, files);

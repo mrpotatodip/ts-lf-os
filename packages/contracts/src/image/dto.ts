@@ -4,11 +4,14 @@ export const ImageKeySchema = z.string().regex(/^pages\/[\da-f-]{36}\/[\w-]+\.(?
 
 export const PageImageSlotSchema = z.enum(["avatar", "cover"]);
 
+export const BrandSlotSchema = z.enum(["logo", "favicon"]);
+
 export const PageImagesSchema = z.object({ avatar: z.string().array(), cover: z.string().array() });
 
 export const RemoveImageBodySchema = z.object({ address: z.string().min(1) });
 
 export type ImageKey = z.infer<typeof ImageKeySchema>;
 export type PageImageSlot = z.infer<typeof PageImageSlotSchema>;
+export type BrandSlot = z.infer<typeof BrandSlotSchema>;
 export type PageImages = z.infer<typeof PageImagesSchema>;
 export type RemoveImageBody = z.infer<typeof RemoveImageBodySchema>;

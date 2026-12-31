@@ -1,8 +1,21 @@
 import { DESIGN_MAX_LENGTHS, type PageDesign } from "@repo/contracts";
 
 import { EditorColorField } from "./editor-color-field";
+import { EditorFontFields } from "./editor-font-fields";
 
-export type DesignSection = "display" | "about" | "styling" | "screen" | "theme" | "mallow" | "drip";
+export type DesignSection =
+  | "display"
+  | "about"
+  | "styling"
+  | "screen"
+  | "theme"
+  | "mallow"
+  | "drip"
+  | "meta"
+  | "fontName"
+  | "fontAbout"
+  | "fontLink"
+  | "analytics";
 
 type EditorDesignFieldsProps = { section: DesignSection; design: PageDesign };
 
@@ -83,6 +96,36 @@ export function EditorDesignFields({ section, design }: EditorDesignFieldsProps)
     case "drip":
       return (
         <CreatorFields username={["dripUsername", design.dripUsername]} wallet={["dripWallet", design.dripWallet]} />
+      );
+    case "meta":
+      return (
+        <>
+          <label>
+            Title
+            <input name="metaTitle" defaultValue={design.metaTitle} maxLength={DESIGN_MAX_LENGTHS.metaTitle} />
+          </label>
+          <label>
+            Description
+            <input
+              name="metaDescription"
+              defaultValue={design.metaDescription}
+              maxLength={DESIGN_MAX_LENGTHS.metaDescription}
+            />
+          </label>
+        </>
+      );
+    case "fontName":
+      return <EditorFontFields font={design.fonts.name} />;
+    case "fontAbout":
+      return <EditorFontFields font={design.fonts.about} />;
+    case "fontLink":
+      return <EditorFontFields font={design.fonts.link} />;
+    case "analytics":
+      return (
+        <label>
+          Measurement ID
+          <input name="googleAnalyticsId" defaultValue={design.googleAnalyticsId} placeholder="G-XXXXXXXXXX" />
+        </label>
       );
   }
 }

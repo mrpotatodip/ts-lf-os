@@ -1,4 +1,4 @@
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 
 import type { Db } from "./database.ts";
 import { pages, user } from "./schema/index.ts";
@@ -17,6 +17,12 @@ export async function readPageDesign(db: Db, pageId: string) {
       mallowWallet: pages.mallowWallet,
       dripUsername: pages.dripUsername,
       dripWallet: pages.dripWallet,
+      metaTitle: pages.metaTitle,
+      metaDescription: pages.metaDescription,
+      googleAnalyticsId: pages.googleAnalyticsId,
+      fonts: pages.fonts,
+      logoImage: pages.logoImage,
+      faviconImage: pages.faviconImage,
       isPro: user.isPro,
     })
     .from(pages)
@@ -28,5 +34,7 @@ export async function readPageDesign(db: Db, pageId: string) {
 export type DesignChange = Partial<typeof pages.$inferInsert>;
 
 export async function updatePageDesign(db: Db, pageId: string, change: DesignChange) {
-  await db.update(pages).set(change).where(eq(pages.id, pageId));
+  const { fonts, ...rest } = change;
+  const merged = fonts ? { ...rest, fonts: sql`${pages.fonts} || ${JSON.stringify(fonts)}::jsonb` } : rest;
+  await db.update(pages).set(merged).where(eq(pages.id, pageId));
 }
