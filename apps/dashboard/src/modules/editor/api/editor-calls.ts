@@ -9,6 +9,8 @@ import { z } from "zod";
 
 import { readFailure } from "#/lib/read-failure";
 
+import { choosePage } from "../utils/chosen-page";
+
 const PagesAnswerSchema = z.object({ data: OwnPageListItemSchema.array() });
 const LinksAnswerSchema = z.object({ data: EditorLinkSchema.array() });
 const AddedAnswerSchema = z.object({ data: EditorLinkSchema });
@@ -21,7 +23,7 @@ export const read = async (path: string) => {
 
 export async function readPages(pageId: string | undefined) {
   const { data: pages } = PagesAnswerSchema.parse(await read("/api/pages"));
-  return { pages, page: pages.find((own) => own.id === pageId) ?? pages[0] };
+  return { pages, page: choosePage(pages, pageId, localStorage) };
 }
 
 export async function readEditor(pageId: string | undefined) {
