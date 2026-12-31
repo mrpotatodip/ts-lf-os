@@ -172,18 +172,22 @@ describe("Pro", () => {
       }),
     );
   const proOf = (email: string) =>
-    db.select({ isPro: user.isPro, proVia: user.proVia }).from(user).where(eq(user.email, email));
+    db
+      .select({ isPro: user.isPro, proVia: user.proVia, isAdmin: user.isAdmin })
+      .from(user)
+      .where(eq(user.email, email));
 
   it.each<[string, Record<string, string | boolean>]>([
     ["isPro", { isPro: true }],
     ["proVia", { proVia: "sponsor" }],
+    ["isAdmin", { isAdmin: true }],
   ])("is not set by a signed-in Account sending %s", async (_, change) => {
     const { cookie } = await signIn("ana@example.com", PASSWORD);
 
     const answer = await post("update-user", { name: "Ana", ...change }, cookie);
 
     expect(answer.status).toBe(400);
-    expect(await proOf("ana@example.com")).toStrictEqual([{ isPro: false, proVia: "default" }]);
+    expect(await proOf("ana@example.com")).toStrictEqual([{ isPro: false, proVia: "default", isAdmin: false }]);
   });
 
   it("is not set by a sign-up", async () => {

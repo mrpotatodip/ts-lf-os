@@ -13,6 +13,7 @@ export const user = pgTable(
     image: text(),
     isPro: boolean().notNull().default(false),
     proVia: text().notNull().default("default"),
+    isAdmin: boolean().notNull().default(false),
     createdAt: moment().notNull().defaultNow(),
     updatedAt: moment().notNull().defaultNow(),
   },

@@ -62,3 +62,27 @@ body {
 .auth-socials a {
   color: #60a5fa;
 }
+
+.admin {
+  max-width: 320px;
+  padding: 24px 16px;
+}
+
+.admin form,
+.admin label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin input,
+.admin button {
+  padding: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.admin section button {
+  margin: 0 8px 8px 0;
+}

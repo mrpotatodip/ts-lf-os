@@ -30,12 +30,14 @@ export function authOn(db: Db, settings: AuthSettings) {
       },
     }),
     // -----
-    // Pro is for the server to grant: no request may set it or its reason.
+    // Pro is for the server to grant, and Admin is set in the database only:
+    // no request may set them.
     // -----
     user: {
       additionalFields: {
         isPro: { type: "boolean", required: false, input: false, returned: false },
         proVia: { type: "string", required: false, input: false, returned: false },
+        isAdmin: { type: "boolean", required: false, input: false, returned: false },
       },
     },
     emailAndPassword: {
