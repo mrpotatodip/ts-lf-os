@@ -34,4 +34,4 @@
 
 **3.1 `[House]` `test` and `live` are separate,** each with its own Worker and database. Bindings are not inherited, so each environment in `wrangler.jsonc` names its own. The top level is local development.
 
-**3.2 `[House]` The environment is picked at build time:** `pnpm build:test` or `pnpm build:live`. A deploy to either needs the owner's approval.
+**3.2 `[House]` A web app picks its environment at build time:** `pnpm build:test` or `pnpm build:live`. The API picks it at deploy time: `wrangler deploy --env test` or `--env live`. A deploy to either needs the owner's approval.

@@ -62,7 +62,7 @@ The four Firebase values only check passwords moved from the old app. The websit
 
 A deploy needs the owner's approval. For each environment, in this order:
 
-1. Set the secrets of `apps/lf-core-api/.env.schema` on the API Worker.
+1. Set `AUTH_SECRET` and the four `FIREBASE_SCRYPT_*` values on the API Worker. On `test`, also set `DASHBOARD_URL` and `WEBSITE_URL` the same way. On `live` they are `vars` in `wrangler.jsonc`.
 2. Deploy the API: `pnpm --filter lf-core-api deploy:test` (or `deploy:live`).
 3. Deploy the dashboard: `pnpm --filter dashboard deploy:test` (or `deploy:live`). Its binding names the API Worker, which must exist.
 4. Check sign-in and the rate limit.

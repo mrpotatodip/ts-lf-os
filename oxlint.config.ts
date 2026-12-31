@@ -86,7 +86,7 @@ export default defineConfig({
       rules: { "anti-slop-effect/no-effect-run-outside-runner": "off" },
     },
     // -----
-    // Every app (React 8.1). A Worker's entry and a route of the Hono API
+    // Every app. A Worker's entry and a route of the Hono API
     // are read by their default export.
     // -----
     {

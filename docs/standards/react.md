@@ -1,6 +1,6 @@
 # React
 
-**Covers:** the `src/` of `apps/website` and `apps/dashboard`: feature modules (`src/modules/`), routes (`src/routes/`), and the app-wide folders.
+**Covers:** the `src/` of `apps/website` and `apps/dashboard`: feature modules (`src/modules/`), routes (`src/routes/`), and the app-wide folders. 6.2 and 6.3 also cover `apps/lf-core-api`.
 
 **Doesn't cover:** the Worker side (Worker frontend) and the API (Hono JS).
 
