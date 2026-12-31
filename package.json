@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "pnpm --filter \"./apps/*\" --parallel dev",
+    "dev": "node scripts/dev.mjs",
     "local:setup": "node scripts/setup-local.mjs",
     "build": "pnpm --recursive --if-present build",
     "check": "node scripts/check.mjs",
