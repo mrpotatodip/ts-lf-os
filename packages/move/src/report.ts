@@ -8,6 +8,7 @@ export type PageImportReport = {
   inviteCodes: { created: number; updated: number; removed: number; unchanged: number };
   changedAddresses: (LinkPlace & { readonly from: string; readonly to: string })[];
   refusedAddresses: (LinkPlace & { readonly address: string })[];
+  unofferedSizes: (LinkPlace & { readonly size: number })[];
   clashes: string[][];
   dropped: string[];
   failures: DocumentNote[];
@@ -20,6 +21,7 @@ export const emptyReport = (total: number): PageImportReport => ({
   inviteCodes: { created: 0, updated: 0, removed: 0, unchanged: 0 },
   changedAddresses: [],
   refusedAddresses: [],
+  unofferedSizes: [],
   clashes: [],
   dropped: [],
   failures: [],

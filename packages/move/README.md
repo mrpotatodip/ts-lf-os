@@ -93,6 +93,7 @@ A key is the Username as exported. A string is the new Username (lowercase lette
 | `pages`, `inviteCodes`, `accounts` | Counts |
 | `changedAddresses` | A Link address that was completed, for example with `https://` |
 | `refusedAddresses` | A Link address that was left off: not a web, mail or phone address |
+| `unofferedSizes` | A moved Link whose size the editor does not offer. It moves as it is; saving it in the editor changes the size |
 | `failures` | A record that did not move, and why |
 | `clashes`, `dropped` | Usernames waiting for an answer, or left out by one |
 | `notices` | A value that was replaced or looks wrong |

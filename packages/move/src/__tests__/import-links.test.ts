@@ -36,6 +36,12 @@ const move = (linkList: (typeof DROP | typeof BARE)[]) =>
   importPages(moved.db, exportOf({ Profile: { AnaArt: profileOf("uid-ana", linkList) } }));
 
 describe("the Link move", () => {
+  it("lists each moved Link whose size the editor does not offer", async () => {
+    const report = await move([DROP, { ...BARE, cols: 13 }]);
+
+    expect(report.unofferedSizes).toStrictEqual([{ username: "AnaArt", link: 2, size: 13 }]);
+  });
+
   it("keeps each Link's order, look and schedule, and shows it as the old Page did", async () => {
     await move([DROP, BARE]);
 
