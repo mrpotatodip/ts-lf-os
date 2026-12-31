@@ -1,11 +1,11 @@
-import { PageLogoMark } from "./page-logo-mark";
+import { SharedLogoMark } from "#/modules/shared";
 
 export function PageNotFound() {
   return (
     <section className="m-auto mt-8 max-w-[800px] p-2 md:p-0">
       <section className="flex w-full items-center justify-center">
         <div className="my-8 flex items-start gap-8">
-          <PageLogoMark />
+          <SharedLogoMark className="mt-2 h-16 w-16" />
           <div>
             <h1 className="text-2xl font-extrabold tracking-wide lg:text-3xl">
               <span className="tracking-wider">Not Found</span>

@@ -29,6 +29,15 @@ export function authOn(db: Db, settings: AuthSettings) {
         verification: schema.verification,
       },
     }),
+    // -----
+    // Pro is for the server to grant: no request may set it or its reason.
+    // -----
+    user: {
+      additionalFields: {
+        isPro: { type: "boolean", required: false, input: false, returned: false },
+        proVia: { type: "string", required: false, input: false, returned: false },
+      },
+    },
     emailAndPassword: {
       enabled: true,
       requireEmailVerification: true,

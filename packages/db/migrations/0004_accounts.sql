@@ -32,9 +32,12 @@ CREATE TABLE "user" (
 	"email" text NOT NULL,
 	"email_verified" boolean DEFAULT false NOT NULL,
 	"image" text,
+	"is_pro" boolean DEFAULT false NOT NULL,
+	"pro_via" text DEFAULT 'default' NOT NULL,
 	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
 	"updated_at" timestamp with time zone DEFAULT now() NOT NULL,
-	CONSTRAINT "user_email_unique" UNIQUE("email")
+	CONSTRAINT "user_email_unique" UNIQUE("email"),
+	CONSTRAINT "user_pro_via_known" CHECK ("user"."pro_via" in ('default', 'patreon', 'sponsor', 'invited'))
 );
 --> statement-breakpoint
 CREATE TABLE "verification" (

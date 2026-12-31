@@ -1,9 +1,12 @@
 import type { Health } from "@repo/contracts";
 import { type OnDb, readHealth } from "@repo/db";
 
-export type AppDeps = { readonly db: OnDb };
+export type AppDeps = { readonly db: OnDb; readonly analyticsId?: string | undefined };
 
-export type Bindings = { HYPERDRIVE: { readonly connectionString: string } };
+export type Bindings = {
+  HYPERDRIVE: { readonly connectionString: string };
+  LYNKFIRE_ANALYTICS_ID?: string;
+};
 
 export type RenderPage = (request: Request, deps: AppDeps) => Response | Promise<Response>;
 

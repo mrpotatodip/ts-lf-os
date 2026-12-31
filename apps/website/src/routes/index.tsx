@@ -1,9 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-export const Route = createFileRoute("/")({
-  component: Home,
-});
+import { HOME_META, HomeScreen } from "#/modules/home";
 
-function Home() {
-  return <h1>Lynkfire</h1>;
-}
+export const Route = createFileRoute("/")({
+  head: () => ({ meta: HOME_META }),
+  component: HomeScreen,
+});

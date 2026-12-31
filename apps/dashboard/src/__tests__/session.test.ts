@@ -1,13 +1,15 @@
 import { fileURLToPath } from "node:url";
 
 import { PGlite } from "@electric-sql/pglite";
-import { schema } from "@repo/db";
+import { schema, user } from "@repo/db";
 import { importAccounts } from "@repo/move";
+import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/pglite";
 import { migrate } from "drizzle-orm/pglite/migrator";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import { type AppDeps, buildWorker } from "#/app";
+import { authOn } from "#/lib/auth";
 
 const migrationsFolder = fileURLToPath(new URL("../../../../packages/db/migrations", import.meta.url));
 const ORIGIN = "http://localhost";
@@ -157,5 +159,39 @@ describe("a session", () => {
 
     expect(answer.status).toBe(403);
     expect((await call("GET", undefined, { cookie })).status).toBe(200);
+  });
+});
+
+describe("Pro", () => {
+  const post = (path: string, body: Record<string, string | boolean>, cookie = "") =>
+    authOn(db, deps.auth).handler(
+      new Request(`${ORIGIN}/api/auth/${path}`, {
+        method: "POST",
+        headers: { origin: ORIGIN, "content-type": "application/json", cookie },
+        body: JSON.stringify(body),
+      }),
+    );
+  const proOf = (email: string) =>
+    db.select({ isPro: user.isPro, proVia: user.proVia }).from(user).where(eq(user.email, email));
+
+  it.each<[string, Record<string, string | boolean>]>([
+    ["isPro", { isPro: true }],
+    ["proVia", { proVia: "sponsor" }],
+  ])("is not set by a signed-in Account sending %s", async (_, change) => {
+    const { cookie } = await signIn("ana@example.com", PASSWORD);
+
+    const answer = await post("update-user", { name: "Ana", ...change }, cookie);
+
+    expect(answer.status).toBe(400);
+    expect(await proOf("ana@example.com")).toStrictEqual([{ isPro: false, proVia: "default" }]);
+  });
+
+  it("is not set by a sign-up", async () => {
+    const account = { email: "gus@example.com", password: "made-up-password", name: "Gus" };
+
+    const answer = await post("sign-up/email", { ...account, isPro: true });
+
+    expect(answer.status).toBe(400);
+    expect(await proOf("gus@example.com")).toStrictEqual([]);
   });
 });
