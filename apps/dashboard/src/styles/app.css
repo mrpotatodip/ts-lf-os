@@ -1,0 +1,63 @@
+@import "tailwindcss";
+@import "react-image-crop/dist/ReactCrop.css";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .form {
+    @apply flex flex-col gap-3;
+  }
+
+  .form label {
+    @apply flex flex-col gap-1 text-sm tracking-wider;
+  }
+
+  .form label.check {
+    @apply flex-row items-center gap-2;
+  }
+
+  .form :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+    @apply w-full rounded-md border border-gray-200 bg-white px-3 py-2 text-sm focus-visible:ring-1 focus-visible:ring-purple-600 focus-visible:outline-none;
+  }
+
+  .auth-links {
+    @apply mt-8 flex flex-col items-center gap-8 text-center text-sm tracking-wider;
+  }
+
+  .auth-links span {
+    @apply text-blue-400;
+  }
+
+  .button {
+    @apply w-full rounded-md bg-purple-600 px-4 py-2 text-sm font-bold tracking-wider text-white hover:bg-purple-400 disabled:opacity-50;
+  }
+
+  .cancel {
+    @apply w-full cursor-pointer text-center text-sm text-purple-400;
+  }
+
+  .tile-button {
+    @apply flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg bg-white/80 p-1 text-gray-700 hover:text-purple-600;
+  }
+
+  .error,
+  .success {
+    @apply flex flex-col gap-1 rounded-lg p-4 text-sm text-white;
+  }
+
+  .error {
+    @apply bg-red-400;
+  }
+
+  .success {
+    @apply bg-green-400;
+  }
+}

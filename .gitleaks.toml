@@ -1,0 +1,12 @@
+[extend]
+useDefault = true
+
+# The public scrypt test vector from the README of github.com/firebase/scrypt, used by the sign-in test.
+# It is not a project's hash parameters. Only these two exact values are allowed.
+[[allowlists]]
+description = "Firebase's public scrypt sample"
+regexTarget = "secret"
+regexes = [
+  '''^jxspr8Ki0RYycVU8zykbdLGjFQ3McFUH0uiiTvC8pVMXAn210wjLNmdZJzxUECKbm0QsEmYUSDzZvpjeJ9WmXA==$''',
+  '''^lSrfV15cpx95/sZS2W9c9Kp6i/LVgQNDNC/qzrCnh1SAyZvqmZqAjTdn3aoItz\+VHjoZilo78198JAdRuid5lQ==$''',
+]

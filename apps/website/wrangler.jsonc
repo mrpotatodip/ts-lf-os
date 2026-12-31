@@ -1,0 +1,34 @@
+{
+  "name": "ts-lf-os-website",
+  "main": "src/server.ts",
+  "compatibility_date": "2026-09-15",
+  // node-postgres uses Node's APIs.
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  // Local dev. The id is a placeholder; the local string is the pglite server of `pnpm --filter @repo/db dev`.
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "00000000000000000000000000000000",
+      "localConnectionString": "postgres://postgres:postgres@127.0.0.1:54329/postgres",
+    },
+  ],
+  // Uploaded images, served under `/-/images/`. The dashboard writes the same bucket (`docs/images.md`).
+  "r2_buckets": [{ "binding": "IMAGES", "bucket_name": "ts-lf-os-images-local" }],
+  // Lynkfire's own Google Analytics IDs, one for Pages and one for the home page. Empty loads none.
+  "vars": { "LYNKFIRE_ANALYTICS_ID": "", "LYNKFIRE_HOME_ANALYTICS_ID": "" },
+  // Bindings and vars are not inherited: each environment names its own. Each id is the Hyperdrive config
+  // of that environment's Neon database.
+  "env": {
+    "test": {
+      "vars": { "LYNKFIRE_ANALYTICS_ID": "", "LYNKFIRE_HOME_ANALYTICS_ID": "" },
+      "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "c208f75df8d144bdaf528e9e0f3c453d" }],
+      "r2_buckets": [{ "binding": "IMAGES", "bucket_name": "ts-lf-os-images-test" }],
+    },
+    "live": {
+      "vars": { "LYNKFIRE_ANALYTICS_ID": "G-X16D06QEWE", "LYNKFIRE_HOME_ANALYTICS_ID": "G-X16D06QEWE" },
+      "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "e678d487c5304c41846c50ab82175ea4" }],
+      "r2_buckets": [{ "binding": "IMAGES", "bucket_name": "ts-lf-os-images-live" }],
+    },
+  },
+}

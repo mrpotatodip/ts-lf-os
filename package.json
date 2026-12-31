@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "pnpm --recursive --parallel --if-present dev",
+    "dev": "node scripts/dev.mjs",
+    "local:setup": "node scripts/setup-local.mjs",
     "build": "pnpm --recursive --if-present build",
     "check": "node scripts/check.mjs",
     "lint": "oxlint --no-error-on-unmatched-pattern apps packages",

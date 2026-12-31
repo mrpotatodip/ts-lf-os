@@ -1,0 +1,2 @@
+ALTER TABLE "links" ADD CONSTRAINT "links_type_known" CHECK ("links"."type" in ('link', 'text', 'section', 'mallow'));--> statement-breakpoint
+ALTER TABLE "links" ADD CONSTRAINT "links_animation_known" CHECK ("links"."animation" in ('none', 'heartbeat'));

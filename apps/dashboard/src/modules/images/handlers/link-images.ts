@@ -1,0 +1,89 @@
+import { DEFAULT_LINK_IMAGE, type EditorLink } from "@repo/contracts";
+import { addLinkImage, type LinkKey, removeLinkImage, reorderLinkImages, replaceLinkImage } from "@repo/db";
+import { Effect } from "effect";
+import { z } from "zod";
+
+import type { AppDeps } from "#/app";
+import { editorLink } from "#/lib/editor-link";
+import { type DbError, dbQuery, Refused } from "#/lib/effect-runner";
+import { releaseImage } from "#/lib/release-image";
+
+import { storeImageSvc } from "./store-image";
+
+const NOT_FOUND = { status: 404, code: "NOT_FOUND", message: "Not found" } as const;
+
+const knownLink = (place: LinkKey): Effect.Effect<LinkKey, Refused> =>
+  Effect.gen(function* () {
+    if (!z.uuid().safeParse(place.linkId).success) return yield* new Refused(NOT_FOUND);
+    return place;
+  });
+
+export const setLinkImageSvc = (
+  deps: AppDeps,
+  place: LinkKey,
+  bytes: ArrayBuffer,
+): Effect.Effect<EditorLink, DbError | Refused> =>
+  Effect.gen(function* () {
+    const known = yield* knownLink(place);
+    const address = yield* storeImageSvc(deps, { pageId: known.pageId, slot: "link", bytes });
+    const replaced = yield* dbQuery(() => deps.db((db) => replaceLinkImage(db, known, address)));
+    if (!replaced) {
+      yield* releaseImage(deps, address);
+      return yield* new Refused(NOT_FOUND);
+    }
+    yield* releaseImage(deps, replaced.previous);
+    return editorLink(replaced.link);
+  });
+
+export const resetLinkImageSvc = (deps: AppDeps, place: LinkKey): Effect.Effect<EditorLink, DbError | Refused> =>
+  Effect.gen(function* () {
+    const known = yield* knownLink(place);
+    const replaced = yield* dbQuery(() => deps.db((db) => replaceLinkImage(db, known, DEFAULT_LINK_IMAGE)));
+    if (!replaced) return yield* new Refused(NOT_FOUND);
+    yield* releaseImage(deps, replaced.previous);
+    return editorLink(replaced.link);
+  });
+
+export const addLinkImageSvc = (
+  deps: AppDeps,
+  place: LinkKey,
+  bytes: ArrayBuffer,
+): Effect.Effect<EditorLink, DbError | Refused> =>
+  Effect.gen(function* () {
+    const known = yield* knownLink(place);
+    const address = yield* storeImageSvc(deps, { pageId: known.pageId, slot: "link", bytes });
+    const link = yield* dbQuery(() => deps.db((db) => addLinkImage(db, known, address)));
+    if (!link) {
+      yield* releaseImage(deps, address);
+      return yield* new Refused(NOT_FOUND);
+    }
+    return editorLink(link);
+  });
+
+const CHANGED = { status: 409, code: "IMAGES_CHANGED", message: "Your images changed. Reload and try again." } as const;
+
+export const reorderLinkImagesSvc = (
+  deps: AppDeps,
+  place: LinkKey,
+  order: string[],
+): Effect.Effect<EditorLink, DbError | Refused> =>
+  Effect.gen(function* () {
+    const known = yield* knownLink(place);
+    const reordered = yield* dbQuery(() => deps.db((db) => reorderLinkImages(db, known, order)));
+    if (!reordered) return yield* new Refused(NOT_FOUND);
+    if (!reordered.link) return yield* new Refused(CHANGED);
+    return editorLink(reordered.link);
+  });
+
+export const removeLinkImageSvc = (
+  deps: AppDeps,
+  place: LinkKey,
+  address: string,
+): Effect.Effect<EditorLink, DbError | Refused> =>
+  Effect.gen(function* () {
+    const known = yield* knownLink(place);
+    const link = yield* dbQuery(() => deps.db((db) => removeLinkImage(db, known, address)));
+    if (!link) return yield* new Refused(NOT_FOUND);
+    yield* releaseImage(deps, address);
+    return editorLink(link);
+  });

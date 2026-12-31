@@ -1,0 +1,33 @@
+{
+  "name": "@repo/move",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "accounts": "node src/cli/accounts.ts",
+    "firestore": "node src/cli/firestore.ts",
+    "images": "node src/cli/images.ts",
+    "pages": "node src/cli/pages.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@repo/contracts": "workspace:*",
+    "@repo/db": "workspace:*",
+    "aws4fetch": "^1.0.20",
+    "pg": "^8.23.1",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.4",
+    "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
+    "drizzle-orm": "0.45.2",
+    "typescript": "^5.4.5",
+    "vitest": "^4.1.7"
+  }
+}
