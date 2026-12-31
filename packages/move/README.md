@@ -41,23 +41,23 @@ The settings file holds keys. Keep it outside this repo, readable by you only (`
 - The R2 keys come from an R2 API token with Object Read & Write on that one bucket.
 - The script gets Google access tokens from `gcloud auth print-access-token`, so sign in with `gcloud auth login` as someone who may list and read the bucket. It only reads from Google.
 
-`estimate` lists both buckets and reads the database. It downloads and writes nothing. `copy` copies every image in the Firebase bucket, also one no Page shows, then rewrites the stored addresses. After a stop or a failure, run it again: it downloads only what R2 does not hold, and a changed file gets a new key.
+`estimate` lists both buckets and reads the database. It downloads and writes nothing. `copy` copies only the images a Page or Link still shows, then rewrites the stored addresses. Keep the old Firebase bucket: it is the backup of every other file. After a stop or a failure, run it again: it downloads only what R2 does not hold, and a changed file gets a new key.
 
 The report holds Usernames and file addresses, so keep it outside this repo.
 
 | Key | Meaning |
 |---|---|
-| `files`, `toDownload`, `shownByNoPage` | Estimate: counts and bytes |
+| `files`, `toDownload`, `shownByNoPage` | Estimate: counts and bytes. A file in `shownByNoPage` is not copied |
 | `egressUsd` | Estimate: the Google egress for `toDownload` |
 | `copied`, `alreadyCopied`, `rewritten` | Counts |
 | `missing` | A Page shows a file the Firebase bucket does not hold |
 | `firebaseAddresses` | An address that still points at Firebase after the copy. A Link's own address is listed and never changed |
-| `skipped` | A file that was not copied: not a JPEG, PNG, GIF or WebP image, or no Page holds or shows it |
+| `skipped` | A file that was not copied: a shown file that is not a JPEG, PNG, GIF or WebP image |
 | `failures` | A file that could not be downloaded or stored. Run again |
 
 ## Cost of the copy
 
-Worked out on 2026-12-31 from list prices, for 92 GB. `estimate` gives the figure for the real files.
+Worked out on 2026-12-31 from list prices, for the whole bucket of 92 GB. Only shown files are copied, so these figures are the ceiling. `estimate` gives the figure for the real files.
 
 | Cost | Amount |
 |---|---|

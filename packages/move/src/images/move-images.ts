@@ -5,7 +5,7 @@ import { pointsAtFirebase, sourcePathOf } from "./addresses.ts";
 import { copyPlanned } from "./copy.ts";
 import { egressUsd, totalOf } from "./cost.ts";
 import { lineOf, stemOf, stemOfKey } from "./keys.ts";
-import { pageFinder, planCopy } from "./plan.ts";
+import { pagesShowing, planCopy } from "./plan.ts";
 import { readRows, type Reference, referencesOf } from "./references.ts";
 import { rewriteRows } from "./rewrite.ts";
 import type { ImageSource, ImageTarget, SourceObject } from "./storage.ts";
@@ -37,19 +37,19 @@ async function prepare(onDb: OnDb, source: ImageSource, target: ImageTarget) {
   const references = referencesOf(rows);
   const pathOf = pathFinder(source.bucket, objects);
   const shown = references.map((reference) => ({ ...reference, path: pathOf(reference.address) ?? "" }));
-  const plan = planCopy(objects, stored, pageFinder(rows, shown));
-  const shownPaths = new Set(shown.map(({ path }) => path));
+  const shownBy = pagesShowing(rows, shown);
+  const plan = planCopy(objects, stored, shownBy);
   const missing = missingFiles(references, source.bucket, objects);
-  return { objects, pathOf, plan, shownPaths, missing };
+  return { objects, pathOf, plan, shownBy, missing };
 }
 
 export async function estimateImages(onDb: OnDb, source: ImageSource, target: ImageTarget) {
-  const { objects, plan, shownPaths, missing } = await prepare(onDb, source, target);
+  const { objects, plan, shownBy, missing } = await prepare(onDb, source, target);
   const toDownload = totalOf(plan.planned.map(({ object }) => object));
   return {
     files: totalOf([...objects.values()]),
     toDownload,
-    shownByNoPage: totalOf([...objects.values()].filter(({ path }) => !shownPaths.has(path))),
+    shownByNoPage: totalOf([...objects.values()].filter(({ path }) => !shownBy.has(path))),
     alreadyCopied: plan.keys.size,
     egressUsd: egressUsd(toDownload.bytes),
     missing,

@@ -10,6 +10,7 @@ export type Reference = {
   readonly username: string;
   readonly field: string;
   readonly address: string;
+  readonly isImage: boolean;
 };
 
 export const readRows = (onDb: OnDb): Promise<Rows> =>
@@ -23,13 +24,13 @@ export function referencesOf({ pages, links }: Rows): Reference[] {
       ["background", images.backgroundImage] as const,
       ["logo", images.logoImage] as const,
       ["favicon", images.faviconImage] as const,
-    ].map(([field, address]) => ({ pageId, username, field, address })),
+    ].map(([field, address]) => ({ pageId, username, field, address, isImage: true })),
   );
   const onLinks = links.flatMap(({ pageId, username, position, image, images, url }) => {
     const link = `Link ${position + 1}`;
     return [
-      ...[image, ...images].map((address) => ({ pageId, username, field: `${link} image`, address })),
-      { pageId, username, field: `${link} address`, address: url },
+      ...[image, ...images].map((address) => ({ pageId, username, field: `${link} image`, address, isImage: true })),
+      { pageId, username, field: `${link} address`, address: url, isImage: false },
     ];
   });
   return [...onPages, ...onLinks];

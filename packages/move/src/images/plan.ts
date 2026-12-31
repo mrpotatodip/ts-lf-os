@@ -17,28 +17,31 @@ export type Plan = {
 // -----
 // A file is named after the Page whose folder holds it. Extra Pages show files
 // of other folders, and a renamed Page no longer matches its own folder: such
-// a file goes to the first Page that shows it.
+// a file goes to the first Page that shows it. Only a file some Page shows is
+// copied; the old bucket stays as the backup of the rest.
 // -----
-export function pageFinder(rows: Rows, shown: (Reference & { readonly path: string })[]) {
+export function pagesShowing(rows: Rows, shown: (Reference & { readonly path: string })[]) {
   const byFolder = new Map(rows.pages.map((page) => [page.username, page.pageId]));
   const byPath = new Map<string, string>();
-  for (const { path, pageId } of shown) if (!byPath.has(path)) byPath.set(path, pageId);
-  return (path: string) => byFolder.get(folderOf(path)) ?? byPath.get(path);
+  for (const { path, pageId, isImage } of shown) {
+    if (isImage && !byPath.has(path)) byPath.set(path, byFolder.get(folderOf(path)) ?? pageId);
+  }
+  return byPath;
 }
 
 export function planCopy(
   objects: Map<string, SourceObject>,
   stored: Map<string, string>,
-  pageOf: ReturnType<typeof pageFinder>,
+  shownBy: ReturnType<typeof pagesShowing>,
 ): Plan {
   const plan: Plan = { keys: new Map(), planned: [], skipped: [] };
   for (const object of objects.values()) {
     const { path, contentType, fingerprint } = object;
+    const pageId = shownBy.get(path);
+    if (!pageId) continue;
     const key = stored.get(stemOf(path, fingerprint));
-    const pageId = pageOf(path);
     if (key) plan.keys.set(path, key);
     else if (!MAY_BE_IMAGE.has(contentType)) plan.skipped.push({ file: path, reason: "Not an image" });
-    else if (!pageId) plan.skipped.push({ file: path, reason: "No Page" });
     else plan.planned.push({ object, pageId });
   }
   return plan;

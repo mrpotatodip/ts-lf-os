@@ -98,15 +98,16 @@ describe("the image move", () => {
 const keyStartingWith = (keys: Iterable<string>, start: string) => [...keys].filter((key) => key.startsWith(start));
 
 describe("the files that are copied", () => {
-  it("copies a file no Page shows under the Page its folder names", async () => {
-    await importAna({});
-    const storage = openStorage({ [fileNamed("cover_1")]: png() });
+  it("copies only what a Page or a Link still shows", async () => {
+    const linked = fileNamed("abc1234");
+    await importAna({ avatar: { image: addressOf(AVATAR) }, links: [{ label: "A", link: addressOf(linked) }] });
+    const storage = openStorage({ [AVATAR]: png(1), [fileNamed("cover_1")]: png(2), [linked]: png(3) });
 
     const report = await copyImages(onDb, storage.source, storage.target);
 
-    const page = await storedPage();
-    expect(keyStartingWith(storage.stored.keys(), `pages/${page.id}/cover-`)).toHaveLength(1);
-    expect(report).toMatchObject({ copied: 1, rewritten: 0, skipped: [] });
+    expect(storage.reads).toStrictEqual([AVATAR]);
+    expect(storage.stored.size).toBe(1);
+    expect(report).toMatchObject({ copied: 1, skipped: [], failures: [] });
   });
 
   it("puts a shared file under the Page its folder names, else under the first Page showing it", async () => {
@@ -128,11 +129,10 @@ describe("the files that are copied", () => {
   });
 
   it.each([
-    ["a folder no Page has", "Ghost/Ghost-logo.png", png(), "No Page"],
     ["an SVG", fileNamed("logo"), { bytes: [0x3c, 0x73], contentType: "image/svg+xml" }, "Not an image"],
     ["a file that lies about its type", fileNamed("logo"), { bytes: [1, 2], contentType: "image/png" }, "Not an image"],
   ])("leaves out %s and says why", async (_case, path, file, reason) => {
-    await importAna({});
+    await importAna({ logo: { image: addressOf(path) } });
     const storage = openStorage({ [path]: file });
 
     const report = await copyImages(onDb, storage.source, storage.target);
@@ -172,10 +172,10 @@ describe("the estimate before a copy", () => {
 
     expect(report).toStrictEqual({
       files: { count: 2, bytes: 91_268_055_040 },
-      toDownload: { count: 2, bytes: 91_268_055_040 },
+      toDownload: { count: 1, bytes: 64_424_509_440 },
       shownByNoPage: { count: 1, bytes: 26_843_545_600 },
       alreadyCopied: 0,
-      egressUsd: 10.2,
+      egressUsd: 7.2,
       missing: [{ username: "AnaArt", field: "logo", file: fileNamed("logo") }],
       skipped: [],
     });
