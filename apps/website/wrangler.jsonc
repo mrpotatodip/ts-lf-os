@@ -15,16 +15,16 @@
   ],
   // Lynkfire's own Google Analytics ID. Empty loads none.
   "vars": { "LYNKFIRE_ANALYTICS_ID": "" },
-  // Bindings and vars are not inherited: each environment names its own. Replace each placeholder id with
-  // the Hyperdrive config of that environment's Neon database before its first deploy.
+  // Bindings and vars are not inherited: each environment names its own. Each id is the Hyperdrive config
+  // of that environment's Neon database.
   "env": {
     "test": {
       "vars": { "LYNKFIRE_ANALYTICS_ID": "" },
-      "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "11111111111111111111111111111111" }],
+      "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "c208f75df8d144bdaf528e9e0f3c453d" }],
     },
     "live": {
       "vars": { "LYNKFIRE_ANALYTICS_ID": "" },
-      "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "22222222222222222222222222222222" }],
+      "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "e678d487c5304c41846c50ab82175ea4" }],
     },
   },
 }
