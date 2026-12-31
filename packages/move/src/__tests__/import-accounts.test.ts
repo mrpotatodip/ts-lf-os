@@ -115,6 +115,30 @@ describe("the Account move", () => {
     expect(await passwords()).toMatchObject([{ password: "scrypt$set$here" }]);
   });
 
+  it.each([
+    ['{"admin":true}', true],
+    ['{"admin":false}', false],
+    ['{"admin":"true"}', false],
+    ['{"other":true}', false],
+    ["not JSON", false],
+  ])("gives Admin by the custom claim %s: %s", async (customAttributes, isAdmin) => {
+    await importAccounts(test.db, exportOf({ ...ANA, customAttributes }));
+
+    expect(await accounts()).toMatchObject([{ isAdmin }]);
+  });
+
+  it.each([
+    ["grants", "{}", '{"admin":true}', true],
+    ["takes away", '{"admin":true}', "{}", false],
+  ])("%s Admin from a later export", async (_change, before, after, isAdmin) => {
+    await importAccounts(test.db, exportOf({ ...ANA, customAttributes: before }));
+
+    const report = await importAccounts(test.db, exportOf({ ...ANA, customAttributes: after }));
+
+    expect(report).toMatchObject({ updated: 1, unchanged: 0 });
+    expect(await accounts()).toMatchObject([{ isAdmin }]);
+  });
+
   it("refuses a file that is not an Auth export", async () => {
     await expect(importAccounts(test.db, '{"accounts":[]}')).rejects.toThrow("not a Firebase Auth export");
   });

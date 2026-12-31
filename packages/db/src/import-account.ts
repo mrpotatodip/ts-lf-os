@@ -9,6 +9,7 @@ export type ImportedAccount = {
   readonly email: string;
   readonly emailVerified: boolean;
   readonly name: string;
+  readonly isAdmin: boolean;
   readonly createdAt: Date;
   readonly passwordHash: string | undefined;
 };
@@ -33,10 +34,11 @@ export async function importAccount(db: Db, imported: ImportedAccount): Promise<
 
     let outcome: ImportOutcome = "unchanged";
     const emailVerified = existing.emailVerified || imported.emailVerified;
-    if (existing.email !== imported.email || existing.emailVerified !== emailVerified) {
+    const { email, isAdmin } = imported;
+    if (existing.email !== email || existing.emailVerified !== emailVerified || existing.isAdmin !== isAdmin) {
       await tx
         .update(user)
-        .set({ email: imported.email, emailVerified, updatedAt: new Date() })
+        .set({ email, emailVerified, isAdmin, updatedAt: new Date() })
         .where(eq(user.id, imported.id));
       outcome = "updated";
     }

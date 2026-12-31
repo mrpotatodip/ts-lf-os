@@ -12,7 +12,18 @@ const UserSchema = z.object({
   displayName: z.string().default(""),
   createdAt: z.coerce.number().optional(),
   disabled: z.boolean().default(false),
+  customAttributes: z.string().default("{}"),
 });
+
+const AdminClaimSchema = z.object({ admin: z.literal(true) });
+
+function holdsAdminClaim(customAttributes: string): boolean {
+  try {
+    return AdminClaimSchema.safeParse(JSON.parse(customAttributes)).success;
+  } catch {
+    return false;
+  }
+}
 
 export type ImportFailure = { readonly entry: number; readonly localId: string | null; readonly reason: string };
 
@@ -49,7 +60,8 @@ export async function importAccounts(db: Db, exportText: string): Promise<Import
       fail(null, "not a user record");
       continue;
     }
-    const { localId, email, emailVerified, passwordHash, salt, displayName, createdAt, disabled } = parsed.data;
+    const { localId, email, emailVerified, passwordHash, salt, displayName, createdAt, disabled, customAttributes } =
+      parsed.data;
     if (!email) {
       fail(localId, "no email");
       continue;
@@ -64,6 +76,7 @@ export async function importAccounts(db: Db, exportText: string): Promise<Import
       email: email.toLowerCase(),
       emailVerified,
       name: displayName,
+      isAdmin: holdsAdminClaim(customAttributes),
       createdAt: createdAt === undefined ? new Date() : new Date(createdAt),
       passwordHash: password,
     });

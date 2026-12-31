@@ -15,7 +15,7 @@ Scripts that move data from the current app to Neon. They are safe to run again.
    ```
 
    The script only reads. It writes a new file, readable by you only, and refuses to overwrite one.
-4. Move the Accounts: `pnpm --filter @repo/move accounts <auth.json> <connection-string>`.
+4. Move the Accounts: `pnpm --filter @repo/move accounts <auth.json> <connection-string>`. An Account is an Admin when its custom claims hold `admin: true`, and a later run follows the export.
 5. Move the Pages: `pnpm --filter @repo/move pages <firestore.json> <connection-string> [resolutions.json]`.
 6. Estimate the image copy: `pnpm --filter @repo/move images estimate <settings.json>`. Show the result to the owner and get an answer.
 7. Copy the images: `pnpm --filter @repo/move images copy <settings.json>`.
