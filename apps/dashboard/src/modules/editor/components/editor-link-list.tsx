@@ -1,70 +1,87 @@
 import type { EditorLink } from "@repo/contracts";
-import { useState } from "react";
+import { Link } from "@tanstack/react-router";
 
-import type { LinkChanges } from "../hooks";
-import { moveItem } from "../utils/move-item";
-import { EditorLinkForm } from "./editor-link-form";
-import { EditorLinkImages } from "./editor-link-images";
+import { DashboardIcon } from "#/modules/dashboard";
 
-type EditorLinkListProps = { links: EditorLink[]; site: string; changes: LinkChanges };
+import { type LinkChanges, useDragOrder } from "../hooks";
+import type { LinkAction } from "../utils/link-actions";
 
-export function EditorLinkList({ links, site, changes }: EditorLinkListProps) {
-  const [dragged, setDragged] = useState<number | null>(null);
-  const move = (from: number, to: number) => {
-    const ids = links.map((link) => link.id);
-    const order = moveItem(ids, from, to);
-    if (order !== ids) changes.reorder(order);
-  };
-  const drop = (at: number) => {
-    if (dragged !== null) move(dragged, at);
-    setDragged(null);
-  };
+type EditorLinkListProps = { links: EditorLink[]; site: string; active: string | undefined; changes: LinkChanges };
+
+type TileActionProps = { action: LinkAction; linkId: string; label: string };
+
+const ICONS = {
+  settings: "pencil",
+  graphics: "picture",
+  "graphics-multi": "pictures",
+  delete: "trash",
+  "delete-multi": "trash",
+} as const;
+
+function TileAction({ action, linkId, label }: TileActionProps) {
+  return (
+    <Link to="/db/content/$action/$linkId" params={{ action, linkId }} aria-label={label} className="tile-button">
+      <DashboardIcon name={ICONS[action]} />
+    </Link>
+  );
+}
+
+export function EditorLinkList({ links, site, active, changes }: EditorLinkListProps) {
+  const drag = useDragOrder(
+    links.map((link) => link.id),
+    changes.reorder,
+  );
 
   return (
-    <ul className="editor-list">
+    <ul className="flex flex-col gap-3">
       {links.map((link, index) => {
         const name = link.label || link.description || "(no label)";
         const image = link.images[0] ?? link.image;
+        const picture = image ? new URL(image, site).href : null;
         return (
-          <li key={link.id}>
-            <div className="editor-row">
+          <li
+            key={link.id}
+            {...drag.itemProps(index)}
+            style={{
+              backgroundImage: picture
+                ? `linear-gradient(rgba(233,233,239,0.3), rgba(233,233,239,0.4)), url("${picture}")`
+                : undefined,
+            }}
+            className={`group flex shrink-0 cursor-grab items-start justify-between gap-1 rounded-md bg-gray-200/60 bg-cover bg-center px-2 py-3 hover:h-[80px] ${link.id === active ? "h-[80px] border-2 border-gray-600" : "h-[70px]"}`}
+          >
+            <span
+              className={`min-w-0 truncate rounded bg-white/70 px-1 text-sm ${link.hidden ? "line-through opacity-50" : ""}`}
+            >
+              {name}
+            </span>
+            <div className="invisible flex gap-1 group-focus-within:visible group-hover:visible">
+              <TileAction action="settings" linkId={link.id} label={`Edit ${name}`} />
+              {link.type === "section" ? null : (
+                <>
+                  <TileAction action="graphics-multi" linkId={link.id} label={`Several images of ${name}`} />
+                  {link.images.length > 0 ? null : (
+                    <TileAction action="graphics" linkId={link.id} label={`Image of ${name}`} />
+                  )}
+                </>
+              )}
+              <TileAction action="delete" linkId={link.id} label={`Delete ${name}`} />
               <button
                 type="button"
-                className="editor-name"
-                draggable
-                onDragStart={() => setDragged(index)}
-                onDragOver={(event) => event.preventDefault()}
-                onDrop={() => drop(index)}
-                onClick={() => changes.edit(link.id)}
+                aria-label={`Move ${name} up`}
+                className="sr-only focus:not-sr-only"
+                onClick={() => drag.move(index, index - 1)}
               >
-                {image ? <img src={new URL(image, site).href} alt="" /> : null}
-                <span className={link.hidden ? "editor-hidden" : ""}>{name}</span>
-              </button>
-              <button type="button" aria-label={`Move ${name} up`} onClick={() => move(index, index - 1)}>
                 ↑
               </button>
-              <button type="button" aria-label={`Move ${name} down`} onClick={() => move(index, index + 1)}>
+              <button
+                type="button"
+                aria-label={`Move ${name} down`}
+                className="sr-only focus:not-sr-only"
+                onClick={() => drag.move(index, index + 1)}
+              >
                 ↓
               </button>
-              <button type="button" onClick={() => changes.setHidden(link.id, !link.hidden)}>
-                {link.hidden ? "Show" : "Hide"}
-              </button>
-              <button type="button" onClick={() => window.confirm(`Delete ${name}?`) && changes.remove(link.id)}>
-                Delete
-              </button>
             </div>
-            {changes.editing === link.id ? (
-              <>
-                {link.type === "section" ? null : <EditorLinkImages link={link} site={site} changes={changes} />}
-                <EditorLinkForm
-                  key={JSON.stringify({ ...link, image: "", images: [] })}
-                  link={link}
-                  isSaving={changes.isSaving}
-                  onSave={changes.save(link.id)}
-                  onCancel={() => changes.edit(null)}
-                />
-              </>
-            ) : null}
           </li>
         );
       })}

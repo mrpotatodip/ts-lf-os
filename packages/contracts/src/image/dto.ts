@@ -10,6 +10,8 @@ export const PageImagesSchema = z.object({ avatar: z.string().array(), cover: z.
 
 export const RemoveImageBodySchema = z.object({ address: z.string().min(1) });
 
+export const OrderImagesBodySchema = z.object({ order: z.string().min(1).array().min(1) });
+
 export type ImageKey = z.infer<typeof ImageKeySchema>;
 export type PageImageSlot = z.infer<typeof PageImageSlotSchema>;
 export type BrandSlot = z.infer<typeof BrandSlotSchema>;

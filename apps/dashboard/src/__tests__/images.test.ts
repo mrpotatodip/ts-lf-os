@@ -360,6 +360,50 @@ describe("the several images of a Link", () => {
   });
 });
 
+const reorder = (id: string, order: string[], cookie = ana) =>
+  call("PATCH", many(id), { cookie, body: JSON.stringify({ order }) });
+
+const addThree = async () => {
+  const id = await addLink();
+  for (const header of [PNG, JPEG, GIF]) await upload(many(id), file(header));
+  const [first = "", second = "", third = ""] = (await theLink())?.images ?? [];
+  return { id, first, second, third };
+};
+
+describe("reordering the images of a Link", () => {
+  it("shows them in the new order and keeps every file", async () => {
+    const { id, first, second, third } = await addThree();
+
+    const answer = await reorder(id, [third, first, second]);
+
+    expect(answer).toMatchObject({ status: 200, body: { data: { images: [third, first, second] }, error: null } });
+    expect((await theLink())?.images).toStrictEqual([third, first, second]);
+    expect(stored.size).toBe(3);
+  });
+
+  it.each([
+    ["leaves one out", (images: string[]) => images.slice(1)],
+    ["names one twice", ([first = "", second = ""]: string[]) => [first, first, second]],
+    ["names a file the Link does not show", (images: string[]) => [...images.slice(1), "/-/images/elsewhere.png"]],
+  ])("is refused when the order %s", async (_, change) => {
+    const { id, first, second, third } = await addThree();
+
+    const answer = await reorder(id, change([first, second, third]));
+
+    expect(answer).toMatchObject({ status: 409, body: { error: { code: "IMAGES_CHANGED" } } });
+    expect((await theLink())?.images).toStrictEqual([first, second, third]);
+  });
+
+  it("is refused to another Account", async () => {
+    const { id, first, second, third } = await addThree();
+
+    const answer = await reorder(id, [third, second, first], ben);
+
+    expect(answer.status).toBe(404);
+    expect((await theLink())?.images).toStrictEqual([first, second, third]);
+  });
+});
+
 describe("deleting a Link", () => {
   it("deletes its files", async () => {
     const id = await addLink();

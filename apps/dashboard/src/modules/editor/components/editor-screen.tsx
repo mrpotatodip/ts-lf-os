@@ -1,23 +1,13 @@
 import { getRouteApi } from "@tanstack/react-router";
 
-import { EditorContent } from "./editor-content";
-import { EditorPageHeader } from "./editor-page-header";
+import { DashboardWorkspace } from "#/modules/dashboard";
 
-const route = getRouteApi("/db_/content");
+import { EditorContent } from "./editor-content";
+
+const route = getRouteApi("/db/content/");
 
 export function EditorScreen() {
-  const { pages, page, links } = route.useLoaderData();
-  const navigate = route.useNavigate();
+  const { page, links } = route.useLoaderData();
 
-  return (
-    <main className="editor">
-      <EditorPageHeader
-        title="Content"
-        pages={pages}
-        page={page}
-        onPick={(pageId) => navigate({ search: { page: pageId } })}
-      />
-      {page ? <EditorContent key={page.id} page={page} links={links} /> : <p>You have no Page yet.</p>}
-    </main>
-  );
+  return page ? <EditorContent key={page.id} page={page} links={links} /> : <DashboardWorkspace section={null} />;
 }

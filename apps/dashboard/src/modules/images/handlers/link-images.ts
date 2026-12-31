@@ -1,5 +1,5 @@
 import { DEFAULT_LINK_IMAGE, type EditorLink, EditorLinkSchema } from "@repo/contracts";
-import { addLinkImage, removeLinkImage, replaceLinkImage } from "@repo/db";
+import { addLinkImage, removeLinkImage, reorderLinkImages, replaceLinkImage } from "@repo/db";
 import { Effect } from "effect";
 import { z } from "zod";
 
@@ -71,6 +71,21 @@ export const addLinkImageSvc = (
       return yield* new Refused(NOT_FOUND);
     }
     return editorLink(link);
+  });
+
+const CHANGED = { status: 409, code: "IMAGES_CHANGED", message: "Your images changed. Reload and try again." } as const;
+
+export const reorderLinkImagesSvc = (
+  deps: AppDeps,
+  place: LinkPlace,
+  order: string[],
+): Effect.Effect<EditorLink, DbError | Refused> =>
+  Effect.gen(function* () {
+    const known = yield* knownLink(place);
+    const reordered = yield* dbQuery(() => deps.db((db) => reorderLinkImages(db, known, order)));
+    if (!reordered) return yield* new Refused(NOT_FOUND);
+    if (!reordered.link) return yield* new Refused(CHANGED);
+    return editorLink(reordered.link);
   });
 
 export const removeLinkImageSvc = (

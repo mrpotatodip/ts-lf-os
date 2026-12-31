@@ -11,27 +11,28 @@ export function EditorAddPageForm({ page, isPro }: EditorAddPageFormProps) {
   if (!isPro) return <EditorProOnly />;
 
   return (
-    <form className="editor-form" onSubmit={add}>
-      <p>The new Page starts as a copy of {page.username}.</p>
+    <form className="form" onSubmit={add}>
+      <p className="text-sm text-gray-500">The new Page starts as a copy of {page.username}.</p>
       {failure ? (
-        <p className="editor-error" role="alert">
+        <p className="error" role="alert">
           {failure}
         </p>
       ) : null}
       {addedId ? (
-        <output>
-          Awesome! Page successfully added. <a href={`/db/content?page=${addedId}`}>Edit the new Page</a>
+        <output className="success">
+          Awesome! profile successfully added.{" "}
+          <a href={`/db?page=${addedId}`} className="underline">
+            Click here to view profiles
+          </a>
         </output>
       ) : null}
       <label>
-        Page Name
+        Profile Name
         <input name="username" autoComplete="off" required />
       </label>
-      <div className="editor-actions">
-        <button type="submit" disabled={isSaving}>
-          {isSaving ? "Saving ..." : "Save"}
-        </button>
-      </div>
+      <button type="submit" className="button" disabled={isSaving}>
+        {isSaving ? "Saving ..." : "Save"}
+      </button>
     </form>
   );
 }

@@ -14,16 +14,18 @@ export function PasswordResetScreenForm({ token }: PasswordResetScreenFormProps)
   return (
     <SharedAuthScreen>
       <PasswordResetScreenAnswer result={result} success="Password reset successful." />
-      <form method="post" onSubmit={submit}>
+      <form className="form" method="post" onSubmit={submit}>
         <label>
           New Password
           <input name="password" type="password" autoComplete="new-password" required />
         </label>
-        <button type="submit" disabled={isSending}>
-          Reset Password
+        <button type="submit" className="button" disabled={isSending}>
+          {isSending ? "Resetting password ..." : "Reset"}
         </button>
       </form>
-      <a href="/login">Sign In</a>
+      <div className="auth-links">
+        <a href="/login">Back</a>
+      </div>
     </SharedAuthScreen>
   );
 }

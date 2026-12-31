@@ -5,6 +5,7 @@ export { default as setLinkImage } from "./set-link-image";
 export { default as resetLinkImage } from "./reset-link-image";
 export { default as addLinkImage } from "./add-link-image";
 export { default as removeLinkImage } from "./remove-link-image";
+export { default as reorderLinkImages } from "./reorder-link-images";
 export { default as setBackgroundImage } from "./set-background-image";
 export { default as removeBackgroundImage } from "./remove-background-image";
 export { default as setBrandImage } from "./set-brand-image";

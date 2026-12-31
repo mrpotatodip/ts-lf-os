@@ -143,7 +143,7 @@ export default defineConfig({
     // Page cannot load its own scripts and would not look as it does to a visitor.
     // -----
     {
-      files: ["apps/dashboard/src/modules/editor/components/editor-preview.tsx"],
+      files: ["apps/dashboard/src/modules/dashboard/components/dashboard-preview.tsx"],
       plugins: ["react"],
       rules: { "react/iframe-missing-sandbox": "off" },
     },

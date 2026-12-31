@@ -6,15 +6,15 @@ export function PasswordResetScreenAnswer({ result, success }: PasswordResetScre
   if (!result) return null;
   if ("refusal" in result) {
     return (
-      <div className="auth-error" role="alert">
-        <strong>Sorry, something went wrong.</strong>
+      <div className="error mb-4" role="alert">
+        <strong className="tracking-wider">Sorry, something went wrong.</strong>
         <p>{result.refusal}</p>
       </div>
     );
   }
   return (
-    <output className="auth-success">
-      <strong>Awesome!</strong>
+    <output className="success mb-4">
+      <strong className="tracking-wider">Awesome!</strong>
       <p>{success}</p>
     </output>
   );

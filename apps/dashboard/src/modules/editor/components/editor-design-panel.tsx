@@ -1,64 +1,43 @@
 import type { OwnPageListItem, PageDesign } from "@repo/contracts";
-import type { FormEvent } from "react";
 
-import { updateDesign } from "../api";
-import { useSaving } from "../hooks";
-import { designBody } from "../utils/design-body";
-import { type DesignSection, EditorDesignFields } from "./editor-design-fields";
-import { EditorPreview } from "./editor-preview";
+import { useDesignSave } from "../hooks";
+import { DESIGN_SECTIONS, type EditorSection, isImageSection } from "../utils/design-sections";
+import { EditorDesignFields } from "./editor-design-fields";
+import { EditorPanelHeader } from "./editor-panel-header";
 import { EditorProOnly } from "./editor-pro-only";
-import { EditorSingleImage, type ImageSection } from "./editor-single-image";
+import { EditorSingleImage } from "./editor-single-image";
 
 type EditorDesignPanelProps = {
-  section: DesignSection | ImageSection;
+  section: EditorSection;
   page: OwnPageListItem;
   design: PageDesign;
+  onChanged?: () => void;
 };
 
-const PRO_SECTIONS = new Set([
-  "mallow",
-  "drip",
-  "logo",
-  "favicon",
-  "meta",
-  "fontName",
-  "fontAbout",
-  "fontLink",
-  "analytics",
-]);
-
-export function EditorDesignPanel({ section, page, design }: EditorDesignPanelProps) {
-  const { failure, isSaving, version, change } = useSaving();
-  const save = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const body = designBody(section, new FormData(event.currentTarget));
-    return change(() => updateDesign(page.id, body));
-  };
+export function EditorDesignPanel({ section, page, design, onChanged }: EditorDesignPanelProps) {
+  const { failure, isSaving, change, save } = useDesignSave(page.id, { section, onChanged });
+  const { title, subtitle, isPro } = DESIGN_SECTIONS[section];
 
   return (
-    <div className="editor-columns">
-      <section className="editor-panel">
-        {failure ? (
-          <p className="editor-error" role="alert">
-            {failure}
-          </p>
-        ) : null}
-        {PRO_SECTIONS.has(section) && !design.isPro ? (
-          <EditorProOnly />
-        ) : section === "background" || section === "logo" || section === "favicon" ? (
-          <EditorSingleImage section={section} page={page} design={design} isSaving={isSaving} change={change} />
-        ) : (
-          <form className="editor-form" key={JSON.stringify(design)} onSubmit={save}>
-            <EditorDesignFields section={section} design={design} />
-            <div className="editor-actions">
-              <button type="submit" disabled={isSaving}>
-                {isSaving ? "Saving ..." : "Save"}
-              </button>
-            </div>
-          </form>
-        )}
-      </section>
-      <EditorPreview address={page.previewUrl} version={version} />
-    </div>
+    <>
+      <EditorPanelHeader title={title} subtitle={subtitle} />
+      {failure ? (
+        <p className="error" role="alert">
+          {failure}
+        </p>
+      ) : null}
+      {isPro && !design.isPro ? (
+        <EditorProOnly />
+      ) : isImageSection(section) ? (
+        <EditorSingleImage section={section} page={page} design={design} isSaving={isSaving} change={change} />
+      ) : (
+        <form className="form" key={JSON.stringify(design)} onSubmit={save}>
+          <EditorDesignFields section={section} design={design} />
+          <button type="submit" className="button" disabled={isSaving}>
+            {isSaving ? "Saving ..." : "Save"}
+          </button>
+        </form>
+      )}
+    </>
   );
 }

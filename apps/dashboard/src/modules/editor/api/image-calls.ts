@@ -47,6 +47,15 @@ export const resetLinkImage = (pageId: string, linkId: string) => removeAt(`${li
 export const addLinkImages = (pageId: string, linkId: string, files: File[]) =>
   addFiles(`${linkPath(pageId, linkId)}/images`, files);
 
+export const orderLinkImages = async (pageId: string, linkId: string, order: string[]) =>
+  refusal(
+    await fetch(`${linkPath(pageId, linkId)}/images`, {
+      method: "PATCH",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ order }),
+    }),
+  );
+
 export const removeLinkImage = (pageId: string, linkId: string, address: string) =>
   removeAt(`${linkPath(pageId, linkId)}/images`, address);
 

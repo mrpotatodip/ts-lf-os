@@ -27,6 +27,27 @@ export async function addLinkImage(db: Db, key: LinkKey, address: string) {
   return link;
 }
 
+// -----
+// One statement: the order is taken only while the Link still shows exactly
+// these images. Answers nothing for no such Link, and no `link` for a stale
+// order.
+// -----
+export async function reorderLinkImages(db: Db, key: LinkKey, order: string[]) {
+  const named = sql`array[${sql.join(
+    order.map((address) => sql`${address}`),
+    sql`, `,
+  )}]::text[]`;
+  const sameImages = sql`array(select unnest(${links.images}) order by 1) = array(select unnest(${named}) order by 1)`;
+  const [link] = await db
+    .update(links)
+    .set({ images: named })
+    .where(and(its(key), sameImages))
+    .returning(editorColumns);
+  if (link) return { link };
+  const [found] = await db.select({ id: links.id }).from(links).where(its(key));
+  return found && { link: undefined };
+}
+
 export async function removeLinkImage(db: Db, key: LinkKey, address: string) {
   const [link] = await db
     .update(links)

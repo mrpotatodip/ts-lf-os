@@ -14,12 +14,12 @@ export function LoginScreen() {
   return (
     <SharedAuthScreen>
       {failure ? (
-        <div className="auth-error" role="alert">
-          <strong>Sorry, something went wrong.</strong>
+        <div className="error mb-4" role="alert">
+          <strong className="tracking-wider">Sorry, something went wrong.</strong>
           <p>{MESSAGES.get(failure) ?? "Please try again."}</p>
         </div>
       ) : null}
-      <form method="post" onSubmit={signIn}>
+      <form className="form" method="post" onSubmit={signIn}>
         <label>
           Email
           <input name="email" type="email" autoComplete="email" required />
@@ -28,12 +28,16 @@ export function LoginScreen() {
           Password
           <input name="password" type="password" autoComplete="current-password" required />
         </label>
-        <button type="submit" disabled={isSigningIn}>
+        <button type="submit" className="button" disabled={isSigningIn}>
           {isSigningIn ? "Signing In ..." : "Sign In"}
         </button>
       </form>
-      <a href="/forgot-password">Forgot password?</a>
-      <a href="/register">Create an account</a>
+      <div className="auth-links">
+        <a href="/forgot-password">Forgot password?</a>
+        <a href="/register">
+          Don&apos;t have an account? <span>Create an account</span>
+        </a>
+      </div>
     </SharedAuthScreen>
   );
 }

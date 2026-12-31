@@ -14,28 +14,37 @@ import { Route as DbRouteImport } from './routes/db'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as RegisterRouteImport } from './routes/register'
+import { Route as VerifyAccountActionPageRouteImport } from './routes/verify-account-action-page'
 import { Route as VerifyEmailRouteImport } from './routes/verify-email'
 import { Route as VerifyResetPasswordRouteImport } from './routes/verify-reset-password'
-import { Route as DbContentRouteImport } from './routes/db_.content'
-import { Route as DbAdminAdminSearchRouteImport } from './routes/db_.admin.admin-search'
-import { Route as DbPageAboutMeRouteImport } from './routes/db_.page.about-me'
-import { Route as DbPageDisplayNameRouteImport } from './routes/db_.page.display-name'
-import { Route as DbPageScreenRouteImport } from './routes/db_.page.screen'
-import { Route as DbPageStylingBackgroundColorRouteImport } from './routes/db_.page.styling-background-color'
-import { Route as DbPageThemeRouteImport } from './routes/db_.page.theme'
-import { Route as DbPageUploadAvatarMultiRouteImport } from './routes/db_.page.upload-avatar-multi'
-import { Route as DbPageUploadBackgroundRouteImport } from './routes/db_.page.upload-background'
-import { Route as DbPageUploadCoverMultiRouteImport } from './routes/db_.page.upload-cover-multi'
-import { Route as DbProAddProfileRouteImport } from './routes/db_.pro.add-profile'
-import { Route as DbProFontsBioRouteImport } from './routes/db_.pro.fonts-bio'
-import { Route as DbProFontsLinksRouteImport } from './routes/db_.pro.fonts-links'
-import { Route as DbProFontsUsernameRouteImport } from './routes/db_.pro.fonts-username'
-import { Route as DbProGoogleAnalytics4RouteImport } from './routes/db_.pro.google-analytics-4'
-import { Route as DbProMetaTagsRouteImport } from './routes/db_.pro.meta-tags'
-import { Route as DbProUploadFaviconRouteImport } from './routes/db_.pro.upload-favicon'
-import { Route as DbProUploadLogoRouteImport } from './routes/db_.pro.upload-logo'
-import { Route as DbWeb3AddDripRouteImport } from './routes/db_.web3.add-drip'
-import { Route as DbWeb3AddMallowRouteImport } from './routes/db_.web3.add-mallow'
+import { Route as DbIndexRouteImport } from './routes/db.index'
+import { Route as DbAdminRouteImport } from './routes/db.admin'
+import { Route as DbPreviewRouteImport } from './routes/db.preview'
+import { Route as DbAdminIndexRouteImport } from './routes/db.admin.index'
+import { Route as DbAdminAdminSearchRouteImport } from './routes/db.admin.admin-search'
+import { Route as DbContentIndexRouteImport } from './routes/db.content.index'
+import { Route as DbPageIndexRouteImport } from './routes/db.page.index'
+import { Route as DbPageAboutMeRouteImport } from './routes/db.page.about-me'
+import { Route as DbPageDisplayNameRouteImport } from './routes/db.page.display-name'
+import { Route as DbPageScreenRouteImport } from './routes/db.page.screen'
+import { Route as DbPageStylingBackgroundColorRouteImport } from './routes/db.page.styling-background-color'
+import { Route as DbPageThemeRouteImport } from './routes/db.page.theme'
+import { Route as DbPageUploadAvatarMultiRouteImport } from './routes/db.page.upload-avatar-multi'
+import { Route as DbPageUploadBackgroundRouteImport } from './routes/db.page.upload-background'
+import { Route as DbPageUploadCoverMultiRouteImport } from './routes/db.page.upload-cover-multi'
+import { Route as DbProIndexRouteImport } from './routes/db.pro.index'
+import { Route as DbProAddProfileRouteImport } from './routes/db.pro.add-profile'
+import { Route as DbProFontsBioRouteImport } from './routes/db.pro.fonts-bio'
+import { Route as DbProFontsLinksRouteImport } from './routes/db.pro.fonts-links'
+import { Route as DbProFontsUsernameRouteImport } from './routes/db.pro.fonts-username'
+import { Route as DbProGoogleAnalytics4RouteImport } from './routes/db.pro.google-analytics-4'
+import { Route as DbProMetaTagsRouteImport } from './routes/db.pro.meta-tags'
+import { Route as DbProUploadFaviconRouteImport } from './routes/db.pro.upload-favicon'
+import { Route as DbProUploadLogoRouteImport } from './routes/db.pro.upload-logo'
+import { Route as DbWeb3IndexRouteImport } from './routes/db.web3.index'
+import { Route as DbWeb3AddDripRouteImport } from './routes/db.web3.add-drip'
+import { Route as DbWeb3AddMallowRouteImport } from './routes/db.web3.add-mallow'
+import { Route as DbContentActionLinkIdRouteImport } from './routes/db.content.$action.$linkId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -62,6 +71,11 @@ const RegisterRoute = RegisterRouteImport.update({
   path: '/register',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VerifyAccountActionPageRoute = VerifyAccountActionPageRouteImport.update({
+  id: '/verify-account-action-page',
+  path: '/verify-account-action-page',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VerifyEmailRoute = VerifyEmailRouteImport.update({
   id: '/verify-email',
   path: '/verify-email',
@@ -72,117 +86,160 @@ const VerifyResetPasswordRoute = VerifyResetPasswordRouteImport.update({
   path: '/verify-reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DbContentRoute = DbContentRouteImport.update({
-  id: '/db_/content',
-  path: '/db/content',
-  getParentRoute: () => rootRouteImport,
+const DbIndexRoute = DbIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DbRoute,
+} as any)
+const DbAdminRoute = DbAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => DbRoute,
+} as any)
+const DbPreviewRoute = DbPreviewRouteImport.update({
+  id: '/preview',
+  path: '/preview',
+  getParentRoute: () => DbRoute,
+} as any)
+const DbAdminIndexRoute = DbAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DbAdminRoute,
 } as any)
 const DbAdminAdminSearchRoute = DbAdminAdminSearchRouteImport.update({
-  id: '/db_/admin/admin-search',
-  path: '/db/admin/admin-search',
-  getParentRoute: () => rootRouteImport,
+  id: '/admin-search',
+  path: '/admin-search',
+  getParentRoute: () => DbAdminRoute,
+} as any)
+const DbContentIndexRoute = DbContentIndexRouteImport.update({
+  id: '/content/',
+  path: '/content/',
+  getParentRoute: () => DbRoute,
+} as any)
+const DbPageIndexRoute = DbPageIndexRouteImport.update({
+  id: '/page/',
+  path: '/page/',
+  getParentRoute: () => DbRoute,
 } as any)
 const DbPageAboutMeRoute = DbPageAboutMeRouteImport.update({
-  id: '/db_/page/about-me',
-  path: '/db/page/about-me',
-  getParentRoute: () => rootRouteImport,
+  id: '/page/about-me',
+  path: '/page/about-me',
+  getParentRoute: () => DbRoute,
 } as any)
 const DbPageDisplayNameRoute = DbPageDisplayNameRouteImport.update({
-  id: '/db_/page/display-name',
-  path: '/db/page/display-name',
-  getParentRoute: () => rootRouteImport,
+  id: '/page/display-name',
+  path: '/page/display-name',
+  getParentRoute: () => DbRoute,
 } as any)
 const DbPageScreenRoute = DbPageScreenRouteImport.update({
-  id: '/db_/page/screen',
-  path: '/db/page/screen',
-  getParentRoute: () => rootRouteImport,
+  id: '/page/screen',
+  path: '/page/screen',
+  getParentRoute: () => DbRoute,
 } as any)
 const DbPageStylingBackgroundColorRoute =
   DbPageStylingBackgroundColorRouteImport.update({
-    id: '/db_/page/styling-background-color',
-    path: '/db/page/styling-background-color',
-    getParentRoute: () => rootRouteImport,
+    id: '/page/styling-background-color',
+    path: '/page/styling-background-color',
+    getParentRoute: () => DbRoute,
   } as any)
 const DbPageThemeRoute = DbPageThemeRouteImport.update({
-  id: '/db_/page/theme',
-  path: '/db/page/theme',
-  getParentRoute: () => rootRouteImport,
+  id: '/page/theme',
+  path: '/page/theme',
+  getParentRoute: () => DbRoute,
 } as any)
 const DbPageUploadAvatarMultiRoute = DbPageUploadAvatarMultiRouteImport.update({
-  id: '/db_/page/upload-avatar-multi',
-  path: '/db/page/upload-avatar-multi',
-  getParentRoute: () => rootRouteImport,
+  id: '/page/upload-avatar-multi',
+  path: '/page/upload-avatar-multi',
+  getParentRoute: () => DbRoute,
 } as any)
 const DbPageUploadBackgroundRoute = DbPageUploadBackgroundRouteImport.update({
-  id: '/db_/page/upload-background',
-  path: '/db/page/upload-background',
-  getParentRoute: () => rootRouteImport,
+  id: '/page/upload-background',
+  path: '/page/upload-background',
+  getParentRoute: () => DbRoute,
 } as any)
 const DbPageUploadCoverMultiRoute = DbPageUploadCoverMultiRouteImport.update({
-  id: '/db_/page/upload-cover-multi',
-  path: '/db/page/upload-cover-multi',
-  getParentRoute: () => rootRouteImport,
+  id: '/page/upload-cover-multi',
+  path: '/page/upload-cover-multi',
+  getParentRoute: () => DbRoute,
+} as any)
+const DbProIndexRoute = DbProIndexRouteImport.update({
+  id: '/pro/',
+  path: '/pro/',
+  getParentRoute: () => DbRoute,
 } as any)
 const DbProAddProfileRoute = DbProAddProfileRouteImport.update({
-  id: '/db_/pro/add-profile',
-  path: '/db/pro/add-profile',
-  getParentRoute: () => rootRouteImport,
+  id: '/pro/add-profile',
+  path: '/pro/add-profile',
+  getParentRoute: () => DbRoute,
 } as any)
 const DbProFontsBioRoute = DbProFontsBioRouteImport.update({
-  id: '/db_/pro/fonts-bio',
-  path: '/db/pro/fonts-bio',
-  getParentRoute: () => rootRouteImport,
+  id: '/pro/fonts-bio',
+  path: '/pro/fonts-bio',
+  getParentRoute: () => DbRoute,
 } as any)
 const DbProFontsLinksRoute = DbProFontsLinksRouteImport.update({
-  id: '/db_/pro/fonts-links',
-  path: '/db/pro/fonts-links',
-  getParentRoute: () => rootRouteImport,
+  id: '/pro/fonts-links',
+  path: '/pro/fonts-links',
+  getParentRoute: () => DbRoute,
 } as any)
 const DbProFontsUsernameRoute = DbProFontsUsernameRouteImport.update({
-  id: '/db_/pro/fonts-username',
-  path: '/db/pro/fonts-username',
-  getParentRoute: () => rootRouteImport,
+  id: '/pro/fonts-username',
+  path: '/pro/fonts-username',
+  getParentRoute: () => DbRoute,
 } as any)
 const DbProGoogleAnalytics4Route = DbProGoogleAnalytics4RouteImport.update({
-  id: '/db_/pro/google-analytics-4',
-  path: '/db/pro/google-analytics-4',
-  getParentRoute: () => rootRouteImport,
+  id: '/pro/google-analytics-4',
+  path: '/pro/google-analytics-4',
+  getParentRoute: () => DbRoute,
 } as any)
 const DbProMetaTagsRoute = DbProMetaTagsRouteImport.update({
-  id: '/db_/pro/meta-tags',
-  path: '/db/pro/meta-tags',
-  getParentRoute: () => rootRouteImport,
+  id: '/pro/meta-tags',
+  path: '/pro/meta-tags',
+  getParentRoute: () => DbRoute,
 } as any)
 const DbProUploadFaviconRoute = DbProUploadFaviconRouteImport.update({
-  id: '/db_/pro/upload-favicon',
-  path: '/db/pro/upload-favicon',
-  getParentRoute: () => rootRouteImport,
+  id: '/pro/upload-favicon',
+  path: '/pro/upload-favicon',
+  getParentRoute: () => DbRoute,
 } as any)
 const DbProUploadLogoRoute = DbProUploadLogoRouteImport.update({
-  id: '/db_/pro/upload-logo',
-  path: '/db/pro/upload-logo',
-  getParentRoute: () => rootRouteImport,
+  id: '/pro/upload-logo',
+  path: '/pro/upload-logo',
+  getParentRoute: () => DbRoute,
+} as any)
+const DbWeb3IndexRoute = DbWeb3IndexRouteImport.update({
+  id: '/web3/',
+  path: '/web3/',
+  getParentRoute: () => DbRoute,
 } as any)
 const DbWeb3AddDripRoute = DbWeb3AddDripRouteImport.update({
-  id: '/db_/web3/add-drip',
-  path: '/db/web3/add-drip',
-  getParentRoute: () => rootRouteImport,
+  id: '/web3/add-drip',
+  path: '/web3/add-drip',
+  getParentRoute: () => DbRoute,
 } as any)
 const DbWeb3AddMallowRoute = DbWeb3AddMallowRouteImport.update({
-  id: '/db_/web3/add-mallow',
-  path: '/db/web3/add-mallow',
-  getParentRoute: () => rootRouteImport,
+  id: '/web3/add-mallow',
+  path: '/web3/add-mallow',
+  getParentRoute: () => DbRoute,
+} as any)
+const DbContentActionLinkIdRoute = DbContentActionLinkIdRouteImport.update({
+  id: '/content/$action/$linkId',
+  path: '/content/$action/$linkId',
+  getParentRoute: () => DbRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/db': typeof DbRoute
+  '/db': typeof DbRouteWithChildren
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/verify-account-action-page': typeof VerifyAccountActionPageRoute
   '/verify-email': typeof VerifyEmailRoute
   '/verify-reset-password': typeof VerifyResetPasswordRoute
-  '/db/content': typeof DbContentRoute
+  '/db/admin': typeof DbAdminRouteWithChildren
+  '/db/preview': typeof DbPreviewRoute
+  '/db/': typeof DbIndexRoute
   '/db/admin/admin-search': typeof DbAdminAdminSearchRoute
   '/db/page/about-me': typeof DbPageAboutMeRoute
   '/db/page/display-name': typeof DbPageDisplayNameRoute
@@ -202,16 +259,23 @@ export interface FileRoutesByFullPath {
   '/db/pro/upload-logo': typeof DbProUploadLogoRoute
   '/db/web3/add-drip': typeof DbWeb3AddDripRoute
   '/db/web3/add-mallow': typeof DbWeb3AddMallowRoute
+  '/db/admin/': typeof DbAdminIndexRoute
+  '/db/content/': typeof DbContentIndexRoute
+  '/db/page/': typeof DbPageIndexRoute
+  '/db/pro/': typeof DbProIndexRoute
+  '/db/web3/': typeof DbWeb3IndexRoute
+  '/db/content/$action/$linkId': typeof DbContentActionLinkIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/db': typeof DbRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/verify-account-action-page': typeof VerifyAccountActionPageRoute
   '/verify-email': typeof VerifyEmailRoute
   '/verify-reset-password': typeof VerifyResetPasswordRoute
-  '/db/content': typeof DbContentRoute
+  '/db/preview': typeof DbPreviewRoute
+  '/db': typeof DbIndexRoute
   '/db/admin/admin-search': typeof DbAdminAdminSearchRoute
   '/db/page/about-me': typeof DbPageAboutMeRoute
   '/db/page/display-name': typeof DbPageDisplayNameRoute
@@ -231,36 +295,51 @@ export interface FileRoutesByTo {
   '/db/pro/upload-logo': typeof DbProUploadLogoRoute
   '/db/web3/add-drip': typeof DbWeb3AddDripRoute
   '/db/web3/add-mallow': typeof DbWeb3AddMallowRoute
+  '/db/admin': typeof DbAdminIndexRoute
+  '/db/content': typeof DbContentIndexRoute
+  '/db/page': typeof DbPageIndexRoute
+  '/db/pro': typeof DbProIndexRoute
+  '/db/web3': typeof DbWeb3IndexRoute
+  '/db/content/$action/$linkId': typeof DbContentActionLinkIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/db': typeof DbRoute
+  '/db': typeof DbRouteWithChildren
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/verify-account-action-page': typeof VerifyAccountActionPageRoute
   '/verify-email': typeof VerifyEmailRoute
   '/verify-reset-password': typeof VerifyResetPasswordRoute
-  '/db_/content': typeof DbContentRoute
-  '/db_/admin/admin-search': typeof DbAdminAdminSearchRoute
-  '/db_/page/about-me': typeof DbPageAboutMeRoute
-  '/db_/page/display-name': typeof DbPageDisplayNameRoute
-  '/db_/page/screen': typeof DbPageScreenRoute
-  '/db_/page/styling-background-color': typeof DbPageStylingBackgroundColorRoute
-  '/db_/page/theme': typeof DbPageThemeRoute
-  '/db_/page/upload-avatar-multi': typeof DbPageUploadAvatarMultiRoute
-  '/db_/page/upload-background': typeof DbPageUploadBackgroundRoute
-  '/db_/page/upload-cover-multi': typeof DbPageUploadCoverMultiRoute
-  '/db_/pro/add-profile': typeof DbProAddProfileRoute
-  '/db_/pro/fonts-bio': typeof DbProFontsBioRoute
-  '/db_/pro/fonts-links': typeof DbProFontsLinksRoute
-  '/db_/pro/fonts-username': typeof DbProFontsUsernameRoute
-  '/db_/pro/google-analytics-4': typeof DbProGoogleAnalytics4Route
-  '/db_/pro/meta-tags': typeof DbProMetaTagsRoute
-  '/db_/pro/upload-favicon': typeof DbProUploadFaviconRoute
-  '/db_/pro/upload-logo': typeof DbProUploadLogoRoute
-  '/db_/web3/add-drip': typeof DbWeb3AddDripRoute
-  '/db_/web3/add-mallow': typeof DbWeb3AddMallowRoute
+  '/db/admin': typeof DbAdminRouteWithChildren
+  '/db/preview': typeof DbPreviewRoute
+  '/db/': typeof DbIndexRoute
+  '/db/admin/admin-search': typeof DbAdminAdminSearchRoute
+  '/db/page/about-me': typeof DbPageAboutMeRoute
+  '/db/page/display-name': typeof DbPageDisplayNameRoute
+  '/db/page/screen': typeof DbPageScreenRoute
+  '/db/page/styling-background-color': typeof DbPageStylingBackgroundColorRoute
+  '/db/page/theme': typeof DbPageThemeRoute
+  '/db/page/upload-avatar-multi': typeof DbPageUploadAvatarMultiRoute
+  '/db/page/upload-background': typeof DbPageUploadBackgroundRoute
+  '/db/page/upload-cover-multi': typeof DbPageUploadCoverMultiRoute
+  '/db/pro/add-profile': typeof DbProAddProfileRoute
+  '/db/pro/fonts-bio': typeof DbProFontsBioRoute
+  '/db/pro/fonts-links': typeof DbProFontsLinksRoute
+  '/db/pro/fonts-username': typeof DbProFontsUsernameRoute
+  '/db/pro/google-analytics-4': typeof DbProGoogleAnalytics4Route
+  '/db/pro/meta-tags': typeof DbProMetaTagsRoute
+  '/db/pro/upload-favicon': typeof DbProUploadFaviconRoute
+  '/db/pro/upload-logo': typeof DbProUploadLogoRoute
+  '/db/web3/add-drip': typeof DbWeb3AddDripRoute
+  '/db/web3/add-mallow': typeof DbWeb3AddMallowRoute
+  '/db/admin/': typeof DbAdminIndexRoute
+  '/db/content/': typeof DbContentIndexRoute
+  '/db/page/': typeof DbPageIndexRoute
+  '/db/pro/': typeof DbProIndexRoute
+  '/db/web3/': typeof DbWeb3IndexRoute
+  '/db/content/$action/$linkId': typeof DbContentActionLinkIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -270,9 +349,12 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/login'
     | '/register'
+    | '/verify-account-action-page'
     | '/verify-email'
     | '/verify-reset-password'
-    | '/db/content'
+    | '/db/admin'
+    | '/db/preview'
+    | '/db/'
     | '/db/admin/admin-search'
     | '/db/page/about-me'
     | '/db/page/display-name'
@@ -292,16 +374,23 @@ export interface FileRouteTypes {
     | '/db/pro/upload-logo'
     | '/db/web3/add-drip'
     | '/db/web3/add-mallow'
+    | '/db/admin/'
+    | '/db/content/'
+    | '/db/page/'
+    | '/db/pro/'
+    | '/db/web3/'
+    | '/db/content/$action/$linkId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/db'
     | '/forgot-password'
     | '/login'
     | '/register'
+    | '/verify-account-action-page'
     | '/verify-email'
     | '/verify-reset-password'
-    | '/db/content'
+    | '/db/preview'
+    | '/db'
     | '/db/admin/admin-search'
     | '/db/page/about-me'
     | '/db/page/display-name'
@@ -321,6 +410,12 @@ export interface FileRouteTypes {
     | '/db/pro/upload-logo'
     | '/db/web3/add-drip'
     | '/db/web3/add-mallow'
+    | '/db/admin'
+    | '/db/content'
+    | '/db/page'
+    | '/db/pro'
+    | '/db/web3'
+    | '/db/content/$action/$linkId'
   id:
     | '__root__'
     | '/'
@@ -328,58 +423,48 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/login'
     | '/register'
+    | '/verify-account-action-page'
     | '/verify-email'
     | '/verify-reset-password'
-    | '/db_/content'
-    | '/db_/admin/admin-search'
-    | '/db_/page/about-me'
-    | '/db_/page/display-name'
-    | '/db_/page/screen'
-    | '/db_/page/styling-background-color'
-    | '/db_/page/theme'
-    | '/db_/page/upload-avatar-multi'
-    | '/db_/page/upload-background'
-    | '/db_/page/upload-cover-multi'
-    | '/db_/pro/add-profile'
-    | '/db_/pro/fonts-bio'
-    | '/db_/pro/fonts-links'
-    | '/db_/pro/fonts-username'
-    | '/db_/pro/google-analytics-4'
-    | '/db_/pro/meta-tags'
-    | '/db_/pro/upload-favicon'
-    | '/db_/pro/upload-logo'
-    | '/db_/web3/add-drip'
-    | '/db_/web3/add-mallow'
+    | '/db/admin'
+    | '/db/preview'
+    | '/db/'
+    | '/db/admin/admin-search'
+    | '/db/page/about-me'
+    | '/db/page/display-name'
+    | '/db/page/screen'
+    | '/db/page/styling-background-color'
+    | '/db/page/theme'
+    | '/db/page/upload-avatar-multi'
+    | '/db/page/upload-background'
+    | '/db/page/upload-cover-multi'
+    | '/db/pro/add-profile'
+    | '/db/pro/fonts-bio'
+    | '/db/pro/fonts-links'
+    | '/db/pro/fonts-username'
+    | '/db/pro/google-analytics-4'
+    | '/db/pro/meta-tags'
+    | '/db/pro/upload-favicon'
+    | '/db/pro/upload-logo'
+    | '/db/web3/add-drip'
+    | '/db/web3/add-mallow'
+    | '/db/admin/'
+    | '/db/content/'
+    | '/db/page/'
+    | '/db/pro/'
+    | '/db/web3/'
+    | '/db/content/$action/$linkId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  DbRoute: typeof DbRoute
+  DbRoute: typeof DbRouteWithChildren
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   LoginRoute: typeof LoginRoute
   RegisterRoute: typeof RegisterRoute
+  VerifyAccountActionPageRoute: typeof VerifyAccountActionPageRoute
   VerifyEmailRoute: typeof VerifyEmailRoute
   VerifyResetPasswordRoute: typeof VerifyResetPasswordRoute
-  DbContentRoute: typeof DbContentRoute
-  DbAdminAdminSearchRoute: typeof DbAdminAdminSearchRoute
-  DbPageAboutMeRoute: typeof DbPageAboutMeRoute
-  DbPageDisplayNameRoute: typeof DbPageDisplayNameRoute
-  DbPageScreenRoute: typeof DbPageScreenRoute
-  DbPageStylingBackgroundColorRoute: typeof DbPageStylingBackgroundColorRoute
-  DbPageThemeRoute: typeof DbPageThemeRoute
-  DbPageUploadAvatarMultiRoute: typeof DbPageUploadAvatarMultiRoute
-  DbPageUploadBackgroundRoute: typeof DbPageUploadBackgroundRoute
-  DbPageUploadCoverMultiRoute: typeof DbPageUploadCoverMultiRoute
-  DbProAddProfileRoute: typeof DbProAddProfileRoute
-  DbProFontsBioRoute: typeof DbProFontsBioRoute
-  DbProFontsLinksRoute: typeof DbProFontsLinksRoute
-  DbProFontsUsernameRoute: typeof DbProFontsUsernameRoute
-  DbProGoogleAnalytics4Route: typeof DbProGoogleAnalytics4Route
-  DbProMetaTagsRoute: typeof DbProMetaTagsRoute
-  DbProUploadFaviconRoute: typeof DbProUploadFaviconRoute
-  DbProUploadLogoRoute: typeof DbProUploadLogoRoute
-  DbWeb3AddDripRoute: typeof DbWeb3AddDripRoute
-  DbWeb3AddMallowRoute: typeof DbWeb3AddMallowRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -419,6 +504,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/verify-account-action-page': {
+      id: '/verify-account-action-page'
+      path: '/verify-account-action-page'
+      fullPath: '/verify-account-action-page'
+      preLoaderRoute: typeof VerifyAccountActionPageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/verify-email': {
       id: '/verify-email'
       path: '/verify-email'
@@ -433,159 +525,251 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VerifyResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/db_/content': {
-      id: '/db_/content'
-      path: '/db/content'
-      fullPath: '/db/content'
-      preLoaderRoute: typeof DbContentRouteImport
-      parentRoute: typeof rootRouteImport
+    '/db/': {
+      id: '/db/'
+      path: '/'
+      fullPath: '/db/'
+      preLoaderRoute: typeof DbIndexRouteImport
+      parentRoute: typeof DbRoute
     }
-    '/db_/admin/admin-search': {
-      id: '/db_/admin/admin-search'
-      path: '/db/admin/admin-search'
+    '/db/admin': {
+      id: '/db/admin'
+      path: '/admin'
+      fullPath: '/db/admin'
+      preLoaderRoute: typeof DbAdminRouteImport
+      parentRoute: typeof DbRoute
+    }
+    '/db/preview': {
+      id: '/db/preview'
+      path: '/preview'
+      fullPath: '/db/preview'
+      preLoaderRoute: typeof DbPreviewRouteImport
+      parentRoute: typeof DbRoute
+    }
+    '/db/admin/': {
+      id: '/db/admin/'
+      path: '/'
+      fullPath: '/db/admin/'
+      preLoaderRoute: typeof DbAdminIndexRouteImport
+      parentRoute: typeof DbAdminRoute
+    }
+    '/db/admin/admin-search': {
+      id: '/db/admin/admin-search'
+      path: '/admin-search'
       fullPath: '/db/admin/admin-search'
       preLoaderRoute: typeof DbAdminAdminSearchRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof DbAdminRoute
     }
-    '/db_/page/about-me': {
-      id: '/db_/page/about-me'
-      path: '/db/page/about-me'
+    '/db/content/': {
+      id: '/db/content/'
+      path: '/content'
+      fullPath: '/db/content/'
+      preLoaderRoute: typeof DbContentIndexRouteImport
+      parentRoute: typeof DbRoute
+    }
+    '/db/page/': {
+      id: '/db/page/'
+      path: '/page'
+      fullPath: '/db/page/'
+      preLoaderRoute: typeof DbPageIndexRouteImport
+      parentRoute: typeof DbRoute
+    }
+    '/db/page/about-me': {
+      id: '/db/page/about-me'
+      path: '/page/about-me'
       fullPath: '/db/page/about-me'
       preLoaderRoute: typeof DbPageAboutMeRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof DbRoute
     }
-    '/db_/page/display-name': {
-      id: '/db_/page/display-name'
-      path: '/db/page/display-name'
+    '/db/page/display-name': {
+      id: '/db/page/display-name'
+      path: '/page/display-name'
       fullPath: '/db/page/display-name'
       preLoaderRoute: typeof DbPageDisplayNameRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof DbRoute
     }
-    '/db_/page/screen': {
-      id: '/db_/page/screen'
-      path: '/db/page/screen'
+    '/db/page/screen': {
+      id: '/db/page/screen'
+      path: '/page/screen'
       fullPath: '/db/page/screen'
       preLoaderRoute: typeof DbPageScreenRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof DbRoute
     }
-    '/db_/page/styling-background-color': {
-      id: '/db_/page/styling-background-color'
-      path: '/db/page/styling-background-color'
+    '/db/page/styling-background-color': {
+      id: '/db/page/styling-background-color'
+      path: '/page/styling-background-color'
       fullPath: '/db/page/styling-background-color'
       preLoaderRoute: typeof DbPageStylingBackgroundColorRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof DbRoute
     }
-    '/db_/page/theme': {
-      id: '/db_/page/theme'
-      path: '/db/page/theme'
+    '/db/page/theme': {
+      id: '/db/page/theme'
+      path: '/page/theme'
       fullPath: '/db/page/theme'
       preLoaderRoute: typeof DbPageThemeRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof DbRoute
     }
-    '/db_/page/upload-avatar-multi': {
-      id: '/db_/page/upload-avatar-multi'
-      path: '/db/page/upload-avatar-multi'
+    '/db/page/upload-avatar-multi': {
+      id: '/db/page/upload-avatar-multi'
+      path: '/page/upload-avatar-multi'
       fullPath: '/db/page/upload-avatar-multi'
       preLoaderRoute: typeof DbPageUploadAvatarMultiRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof DbRoute
     }
-    '/db_/page/upload-background': {
-      id: '/db_/page/upload-background'
-      path: '/db/page/upload-background'
+    '/db/page/upload-background': {
+      id: '/db/page/upload-background'
+      path: '/page/upload-background'
       fullPath: '/db/page/upload-background'
       preLoaderRoute: typeof DbPageUploadBackgroundRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof DbRoute
     }
-    '/db_/page/upload-cover-multi': {
-      id: '/db_/page/upload-cover-multi'
-      path: '/db/page/upload-cover-multi'
+    '/db/page/upload-cover-multi': {
+      id: '/db/page/upload-cover-multi'
+      path: '/page/upload-cover-multi'
       fullPath: '/db/page/upload-cover-multi'
       preLoaderRoute: typeof DbPageUploadCoverMultiRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof DbRoute
     }
-    '/db_/pro/add-profile': {
-      id: '/db_/pro/add-profile'
-      path: '/db/pro/add-profile'
+    '/db/pro/': {
+      id: '/db/pro/'
+      path: '/pro'
+      fullPath: '/db/pro/'
+      preLoaderRoute: typeof DbProIndexRouteImport
+      parentRoute: typeof DbRoute
+    }
+    '/db/pro/add-profile': {
+      id: '/db/pro/add-profile'
+      path: '/pro/add-profile'
       fullPath: '/db/pro/add-profile'
       preLoaderRoute: typeof DbProAddProfileRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof DbRoute
     }
-    '/db_/pro/fonts-bio': {
-      id: '/db_/pro/fonts-bio'
-      path: '/db/pro/fonts-bio'
+    '/db/pro/fonts-bio': {
+      id: '/db/pro/fonts-bio'
+      path: '/pro/fonts-bio'
       fullPath: '/db/pro/fonts-bio'
       preLoaderRoute: typeof DbProFontsBioRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof DbRoute
     }
-    '/db_/pro/fonts-links': {
-      id: '/db_/pro/fonts-links'
-      path: '/db/pro/fonts-links'
+    '/db/pro/fonts-links': {
+      id: '/db/pro/fonts-links'
+      path: '/pro/fonts-links'
       fullPath: '/db/pro/fonts-links'
       preLoaderRoute: typeof DbProFontsLinksRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof DbRoute
     }
-    '/db_/pro/fonts-username': {
-      id: '/db_/pro/fonts-username'
-      path: '/db/pro/fonts-username'
+    '/db/pro/fonts-username': {
+      id: '/db/pro/fonts-username'
+      path: '/pro/fonts-username'
       fullPath: '/db/pro/fonts-username'
       preLoaderRoute: typeof DbProFontsUsernameRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof DbRoute
     }
-    '/db_/pro/google-analytics-4': {
-      id: '/db_/pro/google-analytics-4'
-      path: '/db/pro/google-analytics-4'
+    '/db/pro/google-analytics-4': {
+      id: '/db/pro/google-analytics-4'
+      path: '/pro/google-analytics-4'
       fullPath: '/db/pro/google-analytics-4'
       preLoaderRoute: typeof DbProGoogleAnalytics4RouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof DbRoute
     }
-    '/db_/pro/meta-tags': {
-      id: '/db_/pro/meta-tags'
-      path: '/db/pro/meta-tags'
+    '/db/pro/meta-tags': {
+      id: '/db/pro/meta-tags'
+      path: '/pro/meta-tags'
       fullPath: '/db/pro/meta-tags'
       preLoaderRoute: typeof DbProMetaTagsRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof DbRoute
     }
-    '/db_/pro/upload-favicon': {
-      id: '/db_/pro/upload-favicon'
-      path: '/db/pro/upload-favicon'
+    '/db/pro/upload-favicon': {
+      id: '/db/pro/upload-favicon'
+      path: '/pro/upload-favicon'
       fullPath: '/db/pro/upload-favicon'
       preLoaderRoute: typeof DbProUploadFaviconRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof DbRoute
     }
-    '/db_/pro/upload-logo': {
-      id: '/db_/pro/upload-logo'
-      path: '/db/pro/upload-logo'
+    '/db/pro/upload-logo': {
+      id: '/db/pro/upload-logo'
+      path: '/pro/upload-logo'
       fullPath: '/db/pro/upload-logo'
       preLoaderRoute: typeof DbProUploadLogoRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof DbRoute
     }
-    '/db_/web3/add-drip': {
-      id: '/db_/web3/add-drip'
-      path: '/db/web3/add-drip'
+    '/db/web3/': {
+      id: '/db/web3/'
+      path: '/web3'
+      fullPath: '/db/web3/'
+      preLoaderRoute: typeof DbWeb3IndexRouteImport
+      parentRoute: typeof DbRoute
+    }
+    '/db/web3/add-drip': {
+      id: '/db/web3/add-drip'
+      path: '/web3/add-drip'
       fullPath: '/db/web3/add-drip'
       preLoaderRoute: typeof DbWeb3AddDripRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof DbRoute
     }
-    '/db_/web3/add-mallow': {
-      id: '/db_/web3/add-mallow'
-      path: '/db/web3/add-mallow'
+    '/db/web3/add-mallow': {
+      id: '/db/web3/add-mallow'
+      path: '/web3/add-mallow'
       fullPath: '/db/web3/add-mallow'
       preLoaderRoute: typeof DbWeb3AddMallowRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof DbRoute
+    }
+    '/db/content/$action/$linkId': {
+      id: '/db/content/$action/$linkId'
+      path: '/content/$action/$linkId'
+      fullPath: '/db/content/$action/$linkId'
+      preLoaderRoute: typeof DbContentActionLinkIdRouteImport
+      parentRoute: typeof DbRoute
     }
   }
 }
 
-const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  DbRoute: DbRoute,
-  ForgotPasswordRoute: ForgotPasswordRoute,
-  LoginRoute: LoginRoute,
-  RegisterRoute: RegisterRoute,
-  VerifyEmailRoute: VerifyEmailRoute,
-  VerifyResetPasswordRoute: VerifyResetPasswordRoute,
-  DbContentRoute: DbContentRoute,
+interface DbAdminRouteChildren {
+  DbAdminAdminSearchRoute: typeof DbAdminAdminSearchRoute
+  DbAdminIndexRoute: typeof DbAdminIndexRoute
+}
+
+const DbAdminRouteChildren: DbAdminRouteChildren = {
   DbAdminAdminSearchRoute: DbAdminAdminSearchRoute,
+  DbAdminIndexRoute: DbAdminIndexRoute,
+}
+
+const DbAdminRouteWithChildren =
+  DbAdminRoute._addFileChildren(DbAdminRouteChildren)
+
+interface DbRouteChildren {
+  DbAdminRoute: typeof DbAdminRouteWithChildren
+  DbPreviewRoute: typeof DbPreviewRoute
+  DbIndexRoute: typeof DbIndexRoute
+  DbPageAboutMeRoute: typeof DbPageAboutMeRoute
+  DbPageDisplayNameRoute: typeof DbPageDisplayNameRoute
+  DbPageScreenRoute: typeof DbPageScreenRoute
+  DbPageStylingBackgroundColorRoute: typeof DbPageStylingBackgroundColorRoute
+  DbPageThemeRoute: typeof DbPageThemeRoute
+  DbPageUploadAvatarMultiRoute: typeof DbPageUploadAvatarMultiRoute
+  DbPageUploadBackgroundRoute: typeof DbPageUploadBackgroundRoute
+  DbPageUploadCoverMultiRoute: typeof DbPageUploadCoverMultiRoute
+  DbProAddProfileRoute: typeof DbProAddProfileRoute
+  DbProFontsBioRoute: typeof DbProFontsBioRoute
+  DbProFontsLinksRoute: typeof DbProFontsLinksRoute
+  DbProFontsUsernameRoute: typeof DbProFontsUsernameRoute
+  DbProGoogleAnalytics4Route: typeof DbProGoogleAnalytics4Route
+  DbProMetaTagsRoute: typeof DbProMetaTagsRoute
+  DbProUploadFaviconRoute: typeof DbProUploadFaviconRoute
+  DbProUploadLogoRoute: typeof DbProUploadLogoRoute
+  DbWeb3AddDripRoute: typeof DbWeb3AddDripRoute
+  DbWeb3AddMallowRoute: typeof DbWeb3AddMallowRoute
+  DbContentIndexRoute: typeof DbContentIndexRoute
+  DbPageIndexRoute: typeof DbPageIndexRoute
+  DbProIndexRoute: typeof DbProIndexRoute
+  DbWeb3IndexRoute: typeof DbWeb3IndexRoute
+  DbContentActionLinkIdRoute: typeof DbContentActionLinkIdRoute
+}
+
+const DbRouteChildren: DbRouteChildren = {
+  DbAdminRoute: DbAdminRouteWithChildren,
+  DbPreviewRoute: DbPreviewRoute,
+  DbIndexRoute: DbIndexRoute,
   DbPageAboutMeRoute: DbPageAboutMeRoute,
   DbPageDisplayNameRoute: DbPageDisplayNameRoute,
   DbPageScreenRoute: DbPageScreenRoute,
@@ -604,6 +788,24 @@ const rootRouteChildren: RootRouteChildren = {
   DbProUploadLogoRoute: DbProUploadLogoRoute,
   DbWeb3AddDripRoute: DbWeb3AddDripRoute,
   DbWeb3AddMallowRoute: DbWeb3AddMallowRoute,
+  DbContentIndexRoute: DbContentIndexRoute,
+  DbPageIndexRoute: DbPageIndexRoute,
+  DbProIndexRoute: DbProIndexRoute,
+  DbWeb3IndexRoute: DbWeb3IndexRoute,
+  DbContentActionLinkIdRoute: DbContentActionLinkIdRoute,
+}
+
+const DbRouteWithChildren = DbRoute._addFileChildren(DbRouteChildren)
+
+const rootRouteChildren: RootRouteChildren = {
+  IndexRoute: IndexRoute,
+  DbRoute: DbRouteWithChildren,
+  ForgotPasswordRoute: ForgotPasswordRoute,
+  LoginRoute: LoginRoute,
+  RegisterRoute: RegisterRoute,
+  VerifyAccountActionPageRoute: VerifyAccountActionPageRoute,
+  VerifyEmailRoute: VerifyEmailRoute,
+  VerifyResetPasswordRoute: VerifyResetPasswordRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

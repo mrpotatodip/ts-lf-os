@@ -8,7 +8,6 @@ type EditorLinkFormProps = {
   link: EditorLink;
   isSaving: boolean;
   onSave: (event: FormEvent<HTMLFormElement>) => void;
-  onCancel: () => void;
 };
 
 const TYPES: [LinkType, string][] = [
@@ -18,24 +17,24 @@ const TYPES: [LinkType, string][] = [
   ["mallow", "Mallow"],
 ];
 
-const SIZES: [LinkSize, string][] = [
-  [1, "Small square"],
-  [2, "Half row"],
-  [3, "Three quarter row"],
-  [4, "Full row"],
-  [12, "Small tall"],
-  [22, "Half tall"],
-  [32, "Three quarter tall"],
-  [42, "Full tall"],
-  [401, "Heading"],
+const SIZES: [LinkSize, string, string][] = [
+  [1, "Small square", "h-[20px] w-[20px]"],
+  [2, "Half row", "h-[20px] w-[30px]"],
+  [3, "Three quarter row", "h-[20px] w-[40px]"],
+  [4, "Full row", "h-[20px] w-[50px]"],
+  [12, "Small tall", "h-[30px] w-[20px]"],
+  [22, "Half tall", "h-[30px] w-[30px]"],
+  [32, "Three quarter tall", "h-[30px] w-[40px]"],
+  [42, "Full tall", "h-[30px] w-[50px]"],
+  [401, "Heading", "h-[10px] w-[50px]"],
 ];
 
-export function EditorLinkForm({ link, isSaving, onSave, onCancel }: EditorLinkFormProps) {
+export function EditorLinkForm({ link, isSaving, onSave }: EditorLinkFormProps) {
   const [type, setType] = useState(link.type);
   const isSection = type === "section";
 
   return (
-    <form className="editor-form" onSubmit={onSave}>
+    <form className="form" onSubmit={onSave}>
       <label>
         Type
         <select
@@ -51,16 +50,26 @@ export function EditorLinkForm({ link, isSaving, onSave, onCancel }: EditorLinkF
         </select>
       </label>
       {isSection ? null : (
-        <label>
-          Size
-          <select name="size" defaultValue={link.size}>
-            {SIZES.map(([value, name]) => (
-              <option key={value} value={value}>
-                {name}
-              </option>
+        <fieldset>
+          <legend className="tracking-wider">Size</legend>
+          <div className="flex flex-wrap items-end gap-2 pt-1">
+            {SIZES.map(([value, name, box]) => (
+              <label key={value} title={name}>
+                <input
+                  type="radio"
+                  name="size"
+                  value={value}
+                  defaultChecked={value === link.size}
+                  aria-label={name}
+                  className="peer sr-only"
+                />
+                <span
+                  className={`block cursor-pointer rounded-sm bg-gray-400 peer-checked:bg-purple-600 peer-focus-visible:ring-2 ${box}`}
+                />
+              </label>
             ))}
-          </select>
-        </label>
+          </div>
+        </fieldset>
       )}
       <label>
         Label
@@ -93,18 +102,13 @@ export function EditorLinkForm({ link, isSaving, onSave, onCancel }: EditorLinkF
         Ends at
         <input name="endsAt" type="datetime-local" defaultValue={localMoment(link.endsAt)} />
       </label>
-      <label className="editor-check">
+      <label className="check">
         <input name="hidden" type="checkbox" defaultChecked={link.hidden} />
         Hide from my Page
       </label>
-      <div className="editor-actions">
-        <button type="submit" disabled={isSaving}>
-          {isSaving ? "Saving ..." : "Save"}
-        </button>
-        <button type="button" onClick={onCancel}>
-          Cancel
-        </button>
-      </div>
+      <button type="submit" className="button" disabled={isSaving}>
+        {isSaving ? "Saving ..." : "Save"}
+      </button>
     </form>
   );
 }

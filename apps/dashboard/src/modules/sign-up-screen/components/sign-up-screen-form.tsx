@@ -16,14 +16,14 @@ export function SignUpScreenForm() {
   return (
     <SharedAuthScreen>
       {result && "refusal" in result ? (
-        <div className="auth-error" role="alert">
-          <strong>Sorry, something went wrong.</strong>
+        <div className="error mb-4" role="alert">
+          <strong className="tracking-wider">Sorry, something went wrong.</strong>
           <p>{result.refusal}</p>
         </div>
       ) : null}
       {result && "done" in result ? (
-        <output className="auth-success">
-          <strong>Awesome!</strong>
+        <output className="success mb-4">
+          <strong className="tracking-wider">Awesome!</strong>
           <p>
             {result.done.emailSent
               ? "Please check your email to activate your account."
@@ -31,18 +31,22 @@ export function SignUpScreenForm() {
           </p>
         </output>
       ) : null}
-      <form method="post" onSubmit={signUp}>
+      <form className="form" method="post" onSubmit={signUp}>
         {FIELDS.map(([name, label, type, autoComplete]) => (
           <label key={name}>
             {label}
             <input name={name} type={type} autoComplete={autoComplete} required />
           </label>
         ))}
-        <button type="submit" disabled={isSigningUp}>
+        <button type="submit" className="button" disabled={isSigningUp}>
           {isSigningUp ? "Signing Up ..." : "Sign Up"}
         </button>
       </form>
-      <a href="/login">Already have an account? Sign In</a>
+      <div className="auth-links">
+        <a href="/login">
+          Already have an account? <span>Sign In</span>
+        </a>
+      </div>
     </SharedAuthScreen>
   );
 }
