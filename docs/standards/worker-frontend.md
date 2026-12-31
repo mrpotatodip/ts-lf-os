@@ -16,7 +16,7 @@
 
 **1.1 `[House]` `src/server.ts` only wires.** It passes the TanStack Start handler and `depsFromEnv()` to `buildWorker()` in `src/app.ts`, which decides who answers. Tests call `buildWorker()` with their own dependencies.
 
-**1.2 `[House]` The website's own addresses start with `/-/`,** so none can take a Username's address.
+**1.2 `[House]` The website's own addresses start with `/-/`,** so none can take a Username's address. The exception is the current app's asset addresses: `/badge/`, `/default/` and `/website/`, which moved data holds, and the files at the top of `public/`. A Page's address is one segment, so a file in a folder cannot take it. Each folder name is also reserved as a Username, and each top file has a dot, which no new Username may hold. `public-addresses.test.ts` checks both.
 
 ---
 
