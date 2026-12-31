@@ -1,6 +1,5 @@
 export * from "./admin.ts";
 export * from "./arrange-links.ts";
-export * from "./background-image.ts";
 export * from "./connect.ts";
 export * from "./database.ts";
 export * from "./design.ts";
@@ -18,6 +17,7 @@ export * from "./move-images.ts";
 export * from "./own-page.ts";
 export * from "./owns-page.ts";
 export * from "./page.ts";
+export * from "./page-image.ts";
 export * from "./password-hash.ts";
 export * from "./rate-limit.ts";
 export * from "./schema/index.ts";

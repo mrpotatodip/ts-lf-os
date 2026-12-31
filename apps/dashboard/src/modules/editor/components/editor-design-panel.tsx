@@ -1,27 +1,36 @@
 import type { OwnPageListItem, PageDesign } from "@repo/contracts";
 import type { FormEvent } from "react";
 
-import { removeBackgroundImage, setBackgroundImage, updateDesign } from "../api";
+import { updateDesign } from "../api";
 import { useSaving } from "../hooks";
-import { formBody } from "../utils/form-body";
+import { designBody } from "../utils/design-body";
 import { type DesignSection, EditorDesignFields } from "./editor-design-fields";
-import { EditorImagePicker } from "./editor-image-picker";
 import { EditorPreview } from "./editor-preview";
-import { EditorThumbnails } from "./editor-thumbnails";
+import { EditorSingleImage, type ImageSection } from "./editor-single-image";
 
 type EditorDesignPanelProps = {
-  section: DesignSection | "background";
+  section: DesignSection | ImageSection;
   page: OwnPageListItem;
   design: PageDesign;
 };
 
-const PRO_SECTIONS = new Set(["mallow", "drip"]);
+const PRO_SECTIONS = new Set([
+  "mallow",
+  "drip",
+  "logo",
+  "favicon",
+  "meta",
+  "fontName",
+  "fontAbout",
+  "fontLink",
+  "analytics",
+]);
 
 export function EditorDesignPanel({ section, page, design }: EditorDesignPanelProps) {
   const { failure, isSaving, version, change } = useSaving();
   const save = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const body = formBody(new FormData(event.currentTarget));
+    const body = designBody(section, new FormData(event.currentTarget));
     return change(() => updateDesign(page.id, body));
   };
 
@@ -41,20 +50,8 @@ export function EditorDesignPanel({ section, page, design }: EditorDesignPanelPr
             </a>{" "}
             to use this feature.
           </p>
-        ) : section === "background" ? (
-          <>
-            <EditorThumbnails
-              images={design.backgroundImage ? [design.backgroundImage] : []}
-              site={page.previewUrl}
-              isSaving={isSaving}
-              onRemove={() => change(() => removeBackgroundImage(page.id))}
-            />
-            <EditorImagePicker
-              label="Upload Image"
-              isSaving={isSaving}
-              onPick={([file]) => file && change(() => setBackgroundImage(page.id, file))}
-            />
-          </>
+        ) : section === "background" || section === "logo" || section === "favicon" ? (
+          <EditorSingleImage section={section} page={page} design={design} isSaving={isSaving} change={change} />
         ) : (
           <form className="editor-form" key={JSON.stringify(design)} onSubmit={save}>
             <EditorDesignFields section={section} design={design} />

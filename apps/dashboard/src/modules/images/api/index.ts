@@ -7,3 +7,5 @@ export { default as addLinkImage } from "./add-link-image";
 export { default as removeLinkImage } from "./remove-link-image";
 export { default as setBackgroundImage } from "./set-background-image";
 export { default as removeBackgroundImage } from "./remove-background-image";
+export { default as setBrandImage } from "./set-brand-image";
+export { default as removeBrandImage } from "./remove-brand-image";

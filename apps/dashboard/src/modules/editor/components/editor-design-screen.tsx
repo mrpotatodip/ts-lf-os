@@ -3,6 +3,7 @@ import { getRouteApi } from "@tanstack/react-router";
 import type { DesignSection } from "./editor-design-fields";
 import { EditorDesignPanel } from "./editor-design-panel";
 import { EditorPageHeader } from "./editor-page-header";
+import type { ImageSection } from "./editor-single-image";
 
 const routes = {
   display: getRouteApi("/db_/page/display-name"),
@@ -13,6 +14,13 @@ const routes = {
   theme: getRouteApi("/db_/page/theme"),
   mallow: getRouteApi("/db_/web3/add-mallow"),
   drip: getRouteApi("/db_/web3/add-drip"),
+  logo: getRouteApi("/db_/pro/upload-logo"),
+  favicon: getRouteApi("/db_/pro/upload-favicon"),
+  meta: getRouteApi("/db_/pro/meta-tags"),
+  fontName: getRouteApi("/db_/pro/fonts-username"),
+  fontAbout: getRouteApi("/db_/pro/fonts-bio"),
+  fontLink: getRouteApi("/db_/pro/fonts-links"),
+  analytics: getRouteApi("/db_/pro/google-analytics-4"),
 };
 
 const TITLES = {
@@ -24,9 +32,16 @@ const TITLES = {
   theme: "Themes",
   mallow: "Mallow",
   drip: "Drip",
+  logo: "Logo",
+  favicon: "Favicon",
+  meta: "Page details",
+  fontName: "Username Font",
+  fontAbout: "Bio Font",
+  fontLink: "Links Font",
+  analytics: "Google Analytics 4",
 };
 
-type EditorDesignScreenProps = { section: DesignSection | "background" };
+type EditorDesignScreenProps = { section: DesignSection | ImageSection };
 
 export function EditorDesignScreen({ section }: EditorDesignScreenProps) {
   const { pages, page, design } = routes[section].useLoaderData();

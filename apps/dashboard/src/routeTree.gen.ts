@@ -26,6 +26,13 @@ import { Route as DbPageThemeRouteImport } from './routes/db_.page.theme'
 import { Route as DbPageUploadAvatarMultiRouteImport } from './routes/db_.page.upload-avatar-multi'
 import { Route as DbPageUploadBackgroundRouteImport } from './routes/db_.page.upload-background'
 import { Route as DbPageUploadCoverMultiRouteImport } from './routes/db_.page.upload-cover-multi'
+import { Route as DbProFontsBioRouteImport } from './routes/db_.pro.fonts-bio'
+import { Route as DbProFontsLinksRouteImport } from './routes/db_.pro.fonts-links'
+import { Route as DbProFontsUsernameRouteImport } from './routes/db_.pro.fonts-username'
+import { Route as DbProGoogleAnalytics4RouteImport } from './routes/db_.pro.google-analytics-4'
+import { Route as DbProMetaTagsRouteImport } from './routes/db_.pro.meta-tags'
+import { Route as DbProUploadFaviconRouteImport } from './routes/db_.pro.upload-favicon'
+import { Route as DbProUploadLogoRouteImport } from './routes/db_.pro.upload-logo'
 import { Route as DbWeb3AddDripRouteImport } from './routes/db_.web3.add-drip'
 import { Route as DbWeb3AddMallowRouteImport } from './routes/db_.web3.add-mallow'
 
@@ -115,6 +122,41 @@ const DbPageUploadCoverMultiRoute = DbPageUploadCoverMultiRouteImport.update({
   path: '/db/page/upload-cover-multi',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DbProFontsBioRoute = DbProFontsBioRouteImport.update({
+  id: '/db_/pro/fonts-bio',
+  path: '/db/pro/fonts-bio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DbProFontsLinksRoute = DbProFontsLinksRouteImport.update({
+  id: '/db_/pro/fonts-links',
+  path: '/db/pro/fonts-links',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DbProFontsUsernameRoute = DbProFontsUsernameRouteImport.update({
+  id: '/db_/pro/fonts-username',
+  path: '/db/pro/fonts-username',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DbProGoogleAnalytics4Route = DbProGoogleAnalytics4RouteImport.update({
+  id: '/db_/pro/google-analytics-4',
+  path: '/db/pro/google-analytics-4',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DbProMetaTagsRoute = DbProMetaTagsRouteImport.update({
+  id: '/db_/pro/meta-tags',
+  path: '/db/pro/meta-tags',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DbProUploadFaviconRoute = DbProUploadFaviconRouteImport.update({
+  id: '/db_/pro/upload-favicon',
+  path: '/db/pro/upload-favicon',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DbProUploadLogoRoute = DbProUploadLogoRouteImport.update({
+  id: '/db_/pro/upload-logo',
+  path: '/db/pro/upload-logo',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DbWeb3AddDripRoute = DbWeb3AddDripRouteImport.update({
   id: '/db_/web3/add-drip',
   path: '/db/web3/add-drip',
@@ -144,6 +186,13 @@ export interface FileRoutesByFullPath {
   '/db/page/upload-avatar-multi': typeof DbPageUploadAvatarMultiRoute
   '/db/page/upload-background': typeof DbPageUploadBackgroundRoute
   '/db/page/upload-cover-multi': typeof DbPageUploadCoverMultiRoute
+  '/db/pro/fonts-bio': typeof DbProFontsBioRoute
+  '/db/pro/fonts-links': typeof DbProFontsLinksRoute
+  '/db/pro/fonts-username': typeof DbProFontsUsernameRoute
+  '/db/pro/google-analytics-4': typeof DbProGoogleAnalytics4Route
+  '/db/pro/meta-tags': typeof DbProMetaTagsRoute
+  '/db/pro/upload-favicon': typeof DbProUploadFaviconRoute
+  '/db/pro/upload-logo': typeof DbProUploadLogoRoute
   '/db/web3/add-drip': typeof DbWeb3AddDripRoute
   '/db/web3/add-mallow': typeof DbWeb3AddMallowRoute
 }
@@ -165,6 +214,13 @@ export interface FileRoutesByTo {
   '/db/page/upload-avatar-multi': typeof DbPageUploadAvatarMultiRoute
   '/db/page/upload-background': typeof DbPageUploadBackgroundRoute
   '/db/page/upload-cover-multi': typeof DbPageUploadCoverMultiRoute
+  '/db/pro/fonts-bio': typeof DbProFontsBioRoute
+  '/db/pro/fonts-links': typeof DbProFontsLinksRoute
+  '/db/pro/fonts-username': typeof DbProFontsUsernameRoute
+  '/db/pro/google-analytics-4': typeof DbProGoogleAnalytics4Route
+  '/db/pro/meta-tags': typeof DbProMetaTagsRoute
+  '/db/pro/upload-favicon': typeof DbProUploadFaviconRoute
+  '/db/pro/upload-logo': typeof DbProUploadLogoRoute
   '/db/web3/add-drip': typeof DbWeb3AddDripRoute
   '/db/web3/add-mallow': typeof DbWeb3AddMallowRoute
 }
@@ -187,6 +243,13 @@ export interface FileRoutesById {
   '/db_/page/upload-avatar-multi': typeof DbPageUploadAvatarMultiRoute
   '/db_/page/upload-background': typeof DbPageUploadBackgroundRoute
   '/db_/page/upload-cover-multi': typeof DbPageUploadCoverMultiRoute
+  '/db_/pro/fonts-bio': typeof DbProFontsBioRoute
+  '/db_/pro/fonts-links': typeof DbProFontsLinksRoute
+  '/db_/pro/fonts-username': typeof DbProFontsUsernameRoute
+  '/db_/pro/google-analytics-4': typeof DbProGoogleAnalytics4Route
+  '/db_/pro/meta-tags': typeof DbProMetaTagsRoute
+  '/db_/pro/upload-favicon': typeof DbProUploadFaviconRoute
+  '/db_/pro/upload-logo': typeof DbProUploadLogoRoute
   '/db_/web3/add-drip': typeof DbWeb3AddDripRoute
   '/db_/web3/add-mallow': typeof DbWeb3AddMallowRoute
 }
@@ -210,6 +273,13 @@ export interface FileRouteTypes {
     | '/db/page/upload-avatar-multi'
     | '/db/page/upload-background'
     | '/db/page/upload-cover-multi'
+    | '/db/pro/fonts-bio'
+    | '/db/pro/fonts-links'
+    | '/db/pro/fonts-username'
+    | '/db/pro/google-analytics-4'
+    | '/db/pro/meta-tags'
+    | '/db/pro/upload-favicon'
+    | '/db/pro/upload-logo'
     | '/db/web3/add-drip'
     | '/db/web3/add-mallow'
   fileRoutesByTo: FileRoutesByTo
@@ -231,6 +301,13 @@ export interface FileRouteTypes {
     | '/db/page/upload-avatar-multi'
     | '/db/page/upload-background'
     | '/db/page/upload-cover-multi'
+    | '/db/pro/fonts-bio'
+    | '/db/pro/fonts-links'
+    | '/db/pro/fonts-username'
+    | '/db/pro/google-analytics-4'
+    | '/db/pro/meta-tags'
+    | '/db/pro/upload-favicon'
+    | '/db/pro/upload-logo'
     | '/db/web3/add-drip'
     | '/db/web3/add-mallow'
   id:
@@ -252,6 +329,13 @@ export interface FileRouteTypes {
     | '/db_/page/upload-avatar-multi'
     | '/db_/page/upload-background'
     | '/db_/page/upload-cover-multi'
+    | '/db_/pro/fonts-bio'
+    | '/db_/pro/fonts-links'
+    | '/db_/pro/fonts-username'
+    | '/db_/pro/google-analytics-4'
+    | '/db_/pro/meta-tags'
+    | '/db_/pro/upload-favicon'
+    | '/db_/pro/upload-logo'
     | '/db_/web3/add-drip'
     | '/db_/web3/add-mallow'
   fileRoutesById: FileRoutesById
@@ -274,6 +358,13 @@ export interface RootRouteChildren {
   DbPageUploadAvatarMultiRoute: typeof DbPageUploadAvatarMultiRoute
   DbPageUploadBackgroundRoute: typeof DbPageUploadBackgroundRoute
   DbPageUploadCoverMultiRoute: typeof DbPageUploadCoverMultiRoute
+  DbProFontsBioRoute: typeof DbProFontsBioRoute
+  DbProFontsLinksRoute: typeof DbProFontsLinksRoute
+  DbProFontsUsernameRoute: typeof DbProFontsUsernameRoute
+  DbProGoogleAnalytics4Route: typeof DbProGoogleAnalytics4Route
+  DbProMetaTagsRoute: typeof DbProMetaTagsRoute
+  DbProUploadFaviconRoute: typeof DbProUploadFaviconRoute
+  DbProUploadLogoRoute: typeof DbProUploadLogoRoute
   DbWeb3AddDripRoute: typeof DbWeb3AddDripRoute
   DbWeb3AddMallowRoute: typeof DbWeb3AddMallowRoute
 }
@@ -399,6 +490,55 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DbPageUploadCoverMultiRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/db_/pro/fonts-bio': {
+      id: '/db_/pro/fonts-bio'
+      path: '/db/pro/fonts-bio'
+      fullPath: '/db/pro/fonts-bio'
+      preLoaderRoute: typeof DbProFontsBioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/db_/pro/fonts-links': {
+      id: '/db_/pro/fonts-links'
+      path: '/db/pro/fonts-links'
+      fullPath: '/db/pro/fonts-links'
+      preLoaderRoute: typeof DbProFontsLinksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/db_/pro/fonts-username': {
+      id: '/db_/pro/fonts-username'
+      path: '/db/pro/fonts-username'
+      fullPath: '/db/pro/fonts-username'
+      preLoaderRoute: typeof DbProFontsUsernameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/db_/pro/google-analytics-4': {
+      id: '/db_/pro/google-analytics-4'
+      path: '/db/pro/google-analytics-4'
+      fullPath: '/db/pro/google-analytics-4'
+      preLoaderRoute: typeof DbProGoogleAnalytics4RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/db_/pro/meta-tags': {
+      id: '/db_/pro/meta-tags'
+      path: '/db/pro/meta-tags'
+      fullPath: '/db/pro/meta-tags'
+      preLoaderRoute: typeof DbProMetaTagsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/db_/pro/upload-favicon': {
+      id: '/db_/pro/upload-favicon'
+      path: '/db/pro/upload-favicon'
+      fullPath: '/db/pro/upload-favicon'
+      preLoaderRoute: typeof DbProUploadFaviconRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/db_/pro/upload-logo': {
+      id: '/db_/pro/upload-logo'
+      path: '/db/pro/upload-logo'
+      fullPath: '/db/pro/upload-logo'
+      preLoaderRoute: typeof DbProUploadLogoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/db_/web3/add-drip': {
       id: '/db_/web3/add-drip'
       path: '/db/web3/add-drip'
@@ -434,6 +574,13 @@ const rootRouteChildren: RootRouteChildren = {
   DbPageUploadAvatarMultiRoute: DbPageUploadAvatarMultiRoute,
   DbPageUploadBackgroundRoute: DbPageUploadBackgroundRoute,
   DbPageUploadCoverMultiRoute: DbPageUploadCoverMultiRoute,
+  DbProFontsBioRoute: DbProFontsBioRoute,
+  DbProFontsLinksRoute: DbProFontsLinksRoute,
+  DbProFontsUsernameRoute: DbProFontsUsernameRoute,
+  DbProGoogleAnalytics4Route: DbProGoogleAnalytics4Route,
+  DbProMetaTagsRoute: DbProMetaTagsRoute,
+  DbProUploadFaviconRoute: DbProUploadFaviconRoute,
+  DbProUploadLogoRoute: DbProUploadLogoRoute,
   DbWeb3AddDripRoute: DbWeb3AddDripRoute,
   DbWeb3AddMallowRoute: DbWeb3AddMallowRoute,
 }
