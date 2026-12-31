@@ -5,6 +5,7 @@ import { AppError } from "#/lib/errors";
 import type { AppEnv } from "#/types/app-env";
 
 const LIMITS = {
+  "sign-in": { tries: 20, seconds: 15 * 60 },
   "sign-up": { tries: 20, seconds: 60 * 60 },
   "reset-request": { tries: 10, seconds: 60 * 60 },
   "reset-attempt": { tries: 10, seconds: 15 * 60 },

@@ -1,4 +1,4 @@
-import { sql } from "drizzle-orm";
+import { lte, sql } from "drizzle-orm";
 
 import type { Db } from "./database.ts";
 import { rateLimits } from "./schema/index.ts";
@@ -23,5 +23,6 @@ export async function countTry(db: Db, key: string, windowSeconds: number): Prom
     })
     .returning({ tries: rateLimits.tries });
   if (!row) throw new Error("The try was not counted");
+  if (row.tries === 1) await db.delete(rateLimits).where(lte(rateLimits.endsAt, now));
   return row.tries;
 }

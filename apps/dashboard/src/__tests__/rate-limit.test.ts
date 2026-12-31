@@ -126,6 +126,7 @@ describe("requests from one address on the network", () => {
     ["asking for reset emails", 10, 200, (turn, ip) => askForReset(`someone${turn}@example.com`, ip)],
     ["trying reset tokens", 10, 400, (_, ip) => setPassword(ip)],
     ["signing up", 20, 400, (_, ip) => signUp(ip)],
+    ["signing in", 20, 401, (turn, ip) => signIn(`guess${turn}@example.com`, ip)],
   ])("%s are stopped after %i", async (kind, allowed, answer, send) => {
     const ip = `ip-of-${kind}`;
 
@@ -135,6 +136,20 @@ describe("requests from one address on the network", () => {
 
     expect(await send(allowed, ip)).toStrictEqual(TOO_MANY);
     expect((await send(allowed + 1, "192.0.2.99")).status).toBe(answer);
+  });
+});
+
+describe("an ended count", () => {
+  it("is deleted when another count starts", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    await askForReset("ended@example.com", "203.0.113.50");
+    vi.setSystemTime(Date.now() + 2 * 60 * 60 * 1000);
+
+    await askForReset("fresh@example.com", "203.0.113.51");
+
+    const kept = (await db.select().from(schema.rateLimits)).map(({ key }) => key);
+    expect(kept.filter((key) => key.includes("ended@") || key.includes("203.0.113.50"))).toStrictEqual([]);
+    expect(kept).toContain("reset-email:fresh@example.com");
   });
 });
 
