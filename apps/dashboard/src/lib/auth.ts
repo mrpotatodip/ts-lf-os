@@ -3,12 +3,15 @@ import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { hashPassword, verifyPassword } from "better-auth/crypto";
 
+import type { SendEmail } from "#/lib/email";
 import { type FirebaseScrypt, verifyFirebasePassword } from "#/lib/password";
+import { sendVerificationLink } from "#/lib/verification-email";
 
 export type AuthSettings = {
   readonly url: string;
   readonly secret: string;
   readonly firebaseScrypt: FirebaseScrypt;
+  readonly sendEmail: SendEmail;
 };
 
 export function authOn(db: Db, settings: AuthSettings) {
@@ -39,6 +42,15 @@ export function authOn(db: Db, settings: AuthSettings) {
         proVia: { type: "string", required: false, input: false, returned: false },
         isAdmin: { type: "boolean", required: false, input: false, returned: false },
       },
+    },
+    // -----
+    // A link that expired or never arrived is sent again when the right
+    // password is used.
+    // -----
+    emailVerification: {
+      sendOnSignIn: true,
+      sendVerificationEmail: ({ user, token }) =>
+        sendVerificationLink(settings.sendEmail, settings.url, user.email, token),
     },
     emailAndPassword: {
       enabled: true,

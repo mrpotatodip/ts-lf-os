@@ -48,6 +48,14 @@ body {
   color: #b91c1c;
 }
 
+.auth-success {
+  display: block;
+  padding: 8px;
+  border-radius: 6px;
+  background: #f0fdf4;
+  color: #15803d;
+}
+
 .auth a {
   font-size: 14px;
   color: inherit;

@@ -8,4 +8,5 @@ export * from "./link.ts";
 export * from "./page.ts";
 export * from "./password-hash.ts";
 export * from "./schema/index.ts";
+export * from "./sign-up.ts";
 export * as schema from "./schema/index.ts";

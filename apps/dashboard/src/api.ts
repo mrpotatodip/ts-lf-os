@@ -3,8 +3,10 @@ import { Hono } from "hono";
 import type { AppDeps, Bindings } from "#/app";
 import { AppError } from "#/lib/errors";
 import admin from "#/modules/admin";
+import emailVerification from "#/modules/email-verification";
 import health from "#/modules/health";
 import session from "#/modules/session";
+import signUp from "#/modules/sign-up";
 import type { AppEnv } from "#/types/app-env";
 
 // -----
@@ -21,8 +23,10 @@ export const buildApi = (resolveDeps: (env: Bindings) => AppDeps) => {
   });
 
   api.route("/admin", admin);
+  api.route("/email-verification", emailVerification);
   api.route("/health", health);
   api.route("/session", session);
+  api.route("/sign-up", signUp);
 
   api.notFound((c) => c.json({ data: null, error: { code: "NOT_FOUND", message: "Not found" } }, 404));
 

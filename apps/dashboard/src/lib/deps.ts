@@ -1,6 +1,7 @@
 import { onConnection } from "@repo/db";
 
 import type { AppDeps, Bindings } from "#/app";
+import { sendEmailOn } from "#/lib/email";
 
 export const depsFromEnv = (env: Bindings): AppDeps => ({
   db: (run) => onConnection(env.HYPERDRIVE.connectionString, run),
@@ -13,5 +14,6 @@ export const depsFromEnv = (env: Bindings): AppDeps => ({
       rounds: Number(env.FIREBASE_SCRYPT_ROUNDS),
       memCost: Number(env.FIREBASE_SCRYPT_MEM_COST),
     },
+    sendEmail: sendEmailOn(env.EMAIL),
   },
 });
