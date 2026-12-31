@@ -25,7 +25,7 @@ const imageList = ({ image, images }: Profile["avatar"]) => {
 export function pageFields(accountId: string, username: string, profile: Profile) {
   const { info, css, meta, web3, fonts } = profile;
   const links = profile.links.map(linkFields);
-  const page: Omit<ImportedPage, "isPrimary"> = {
+  const page: Omit<ImportedPage, "isPrimary" | "sharesCapitals"> = {
     accountId,
     username,
     displayName: info.name || username,

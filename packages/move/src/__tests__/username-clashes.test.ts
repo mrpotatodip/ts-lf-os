@@ -22,11 +22,20 @@ const CLASH = exportOf({
 const usernames = async () => (await moved.pages()).map((page) => page.username);
 
 describe("Usernames that differ only by capitals", () => {
-  it("are reported and left out until the owner decides", async () => {
+  it("both move, each keeping its spelling and owner", async () => {
     const report = await importPages(moved.db, CLASH);
 
-    expect(report.clashes).toStrictEqual([["AnaArt", "anaart"]]);
-    expect(await usernames()).toStrictEqual(["ben"]);
+    expect(report.clashes).toStrictEqual([]);
+    expect(await usernames()).toStrictEqual(["AnaArt", "anaart", "ben"]);
+    expect(await readPage(moved.db, "anaart")).toMatchObject({ isPro: true, proVia: "invited" });
+    expect((await importPages(moved.db, CLASH)).pages).toMatchObject({ created: 0, updated: 0, unchanged: 3 });
+  });
+
+  it("are reported when an answer gives a Page a spelling of another", async () => {
+    const report = await importPages(moved.db, CLASH, '{"ben":"anaart"}');
+
+    expect(report.clashes).toStrictEqual([["AnaArt", "anaart", "ben"]]);
+    expect(await usernames()).toStrictEqual([]);
   });
 
   it("move under the name the owner gives, with their Account's Pro", async () => {

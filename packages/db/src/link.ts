@@ -1,13 +1,16 @@
 import { and, asc, eq, gt, isNull, lte, or, sql } from "drizzle-orm";
 
 import type { Db } from "./database.ts";
-import { links, pages } from "./schema/index.ts";
+import { findPageId } from "./page.ts";
+import { links } from "./schema/index.ts";
 
 // -----
 // A Mallow block stays after its end time:
 // its countdown then says the drop has ended.
 // -----
 export async function readLinks(db: Db, username: string) {
+  const pageId = await findPageId(db, username);
+  if (!pageId) return [];
   return db
     .select({
       id: links.id,
@@ -24,10 +27,9 @@ export async function readLinks(db: Db, username: string) {
       endsAt: links.endsAt,
     })
     .from(links)
-    .innerJoin(pages, eq(links.pageId, pages.id))
     .where(
       and(
-        eq(sql`lower(${pages.username})`, sql`lower(${username})`),
+        eq(links.pageId, pageId),
         eq(links.hidden, false),
         or(isNull(links.startsAt), lte(links.startsAt, sql`now()`)),
         or(isNull(links.endsAt), gt(links.endsAt, sql`now()`), eq(links.type, "mallow")),

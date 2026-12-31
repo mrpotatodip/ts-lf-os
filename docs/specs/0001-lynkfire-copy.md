@@ -81,7 +81,7 @@ The same product, at the same addresses, with the same screens, Accounts and pas
 - Two Workers: the public website, and the dashboard with its API. Both use one database package. Both apps use TanStack Start (ADR 0001).
 - The API is Hono with Effect 4. Request and response shapes are Zod contracts in one shared package.
 - Postgres on Neon through Hyperdrive, with Drizzle. Separate test and live environments.
-- Main entities: Account, Page, Link, Invite code, invitation record. A Page belongs to one Account. Pro, its reason and the Admin flag belong to the Account. A Page's Username is unique without regard to capitals.
+- Main entities: Account, Page, Link, Invite code, invitation record. A Page belongs to one Account. Pro, its reason and the Admin flag belong to the Account. A new Page's Username is unique without regard to capitals. Moved Usernames that differ only by capitals all stay: an exact match opens its own Page, and another capitalisation works when only one matches.
 - Ownership is checked on the server from the session's Account ID. Input never names the owner.
 - Login is better-auth with email and password. Imported Firebase password hashes are verified with Firebase's scrypt parameters.
 - Sign-up is one server operation: check the Invite code and Username, create the Account and first Page, spend the code.

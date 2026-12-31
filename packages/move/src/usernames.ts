@@ -14,6 +14,9 @@ function readResolutions(text: string, sources: string[]) {
   return new Map(Object.entries(answers));
 }
 
+const clashing = (group: [source: string, target: string][]) =>
+  group.length > 1 && group.some(([source, target]) => source !== target);
+
 export function planUsernames(sources: string[], resolutionsText: string) {
   const answers = readResolutions(resolutionsText, sources);
   const groups = new Map<string, [source: string, target: string][]>();
@@ -28,10 +31,16 @@ export function planUsernames(sources: string[], resolutionsText: string) {
     const key = target.toLowerCase();
     groups.set(key, [...(groups.get(key) ?? []), [source, target]]);
   }
+  // -----
+  // Spellings that the current app already tells apart all move. A clash is one
+  // that an answer would make.
+  // -----
   const all = [...groups.values()];
+  const moving = all.filter((group) => !clashing(group));
   return {
-    targets: new Map(all.filter((group) => group.length === 1).flat()),
-    clashes: all.filter((group) => group.length > 1).map((group) => group.map(([source]) => source).toSorted()),
+    targets: new Map(moving.flat()),
+    sharingCapitals: new Set(moving.filter((group) => group.length > 1).flatMap((group) => group.map(([, to]) => to))),
+    clashes: all.filter(clashing).map((group) => group.map(([source]) => source).toSorted()),
     dropped,
   };
 }

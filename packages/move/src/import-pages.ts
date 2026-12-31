@@ -48,7 +48,7 @@ function readOwnedPages(
 
 export async function importPages(db: Db, exportText: string, resolutionsText = "{}"): Promise<PageImportReport> {
   const { Profile, Pro, Roles, Codes, Referal } = parseFirestoreExport(exportText);
-  const { targets, clashes, dropped } = planUsernames(Object.keys(Profile), resolutionsText);
+  const { targets, sharingCapitals, clashes, dropped } = planUsernames(Object.keys(Profile), resolutionsText);
   const report = emptyReport(Object.keys(Profile).length);
   report.clashes = clashes;
   report.dropped = dropped;
@@ -59,7 +59,11 @@ export async function importPages(db: Db, exportText: string, resolutionsText = 
     const username = targets.get(source);
     if (username === undefined) continue;
     const { page, links } = pageFields(accountId, username, profile);
-    const outcome = await importPage(db, { ...page, isPrimary: source === accounts.get(accountId) });
+    const outcome = await importPage(db, {
+      ...page,
+      isPrimary: source === accounts.get(accountId),
+      sharesCapitals: sharingCapitals.has(username),
+    });
     if (outcome === "username-taken") {
       report.failures.push({ collection: "Profile", id: source, reason: "Username belongs to another Account" });
       continue;

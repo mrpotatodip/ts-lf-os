@@ -23,7 +23,7 @@ Terms are in `GLOSSARY.md`.
 - One Account owns each Page. Pages are not shared between people.
 - Pro is per Account, set by an admin, with no expiry and no payments.
 - Sign-up needs a single-use invite code, checked by the server.
-- Existing usernames stay as they are and resolve with any capitalisation. New ones use lowercase letters, numbers and `_`. Check the data for clashes before import.
+- Existing usernames stay as they are and resolve with any capitalisation. New ones use lowercase letters, numbers and `_`. Existing ones that differ only by capitals all stay, and an exact match opens its own Page.
 - No delete Page or delete Account button. An admin handles requests by hand.
 - Admin is a flag on an Account, set in the database. One admin screen: search Accounts, set Pro, create invite codes.
 - The home page is copied as it is.

@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { boolean, check, jsonb, pgTable, text, timestamp, uniqueIndex, uuid } from "drizzle-orm/pg-core";
+import { boolean, check, index, jsonb, pgTable, text, timestamp, uniqueIndex, uuid } from "drizzle-orm/pg-core";
 
 type StoredFont = { family?: string; weight?: string; style?: string };
 
@@ -36,10 +36,18 @@ export const pages = pgTable(
     dripWallet: text().notNull().default(""),
     dripUsername: text().notNull().default(""),
     isPrimary: boolean().notNull().default(false),
+    // -----
+    // Set only by the move, on a Username that an older one differs from by capitals.
+    // -----
+    capitalTwin: boolean().notNull().default(false),
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
   },
   (table) => [
-    uniqueIndex("pages_username_lower_unique").on(sql`lower(${table.username})`),
+    uniqueIndex("pages_username_unique").on(table.username),
+    uniqueIndex("pages_username_lower_unique")
+      .on(sql`lower(${table.username})`)
+      .where(sql`not ${table.capitalTwin}`),
+    index("pages_username_lower_index").on(sql`lower(${table.username})`),
     uniqueIndex("pages_one_primary_each_account")
       .on(table.accountId)
       .where(sql`${table.isPrimary}`),

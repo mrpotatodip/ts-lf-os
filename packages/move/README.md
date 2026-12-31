@@ -78,7 +78,9 @@ One JSON object with `Profile`, `Pro`, `Roles`, `Codes` and `Referal`. Each maps
 
 ## Usernames that differ only by capitals
 
-Neither Page moves until the owner answers. The report lists them under `clashes`. Write the answers to a file and run step 5 again with it:
+All of them move and keep their spelling. An exact address opens its own Page. Another capitalisation opens a Page only when a single one matches it. No new Page can take any of the spellings.
+
+To rename or leave out a Page, write the answers to a file and pass it to step 5. An answer that gives a Page a spelling of another is listed under `clashes`, and neither Page moves until it is changed.
 
 ```json
 { "SomeName": "some_name_2", "OtherName": null }
