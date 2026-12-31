@@ -7,7 +7,10 @@ import { useImageCrop } from "../hooks";
 type EditorImagePickerProps = { aspect: number; isSaving: boolean; onPick: (file: File) => void };
 
 export function EditorImagePicker({ aspect, isSaving, onPick }: EditorImagePickerProps) {
-  const { picked, crop, image, isStill, setCrop, cancel, choose, loaded, confirm } = useImageCrop(aspect, onPick);
+  const { picked, crop, image, isStill, setCrop, cancel, preview, choose, loaded, confirm } = useImageCrop(
+    aspect,
+    onPick,
+  );
 
   if (picked) {
     const shown = (
@@ -22,6 +25,13 @@ export function EditorImagePicker({ aspect, isSaving, onPick }: EditorImagePicke
         ) : (
           shown
         )}
+        {isStill && crop.width > 0 ? (
+          <canvas
+            ref={preview}
+            aria-label="Preview of the cropped picture"
+            className="max-w-full rounded-xl shadow-lg"
+          />
+        ) : null}
         <button type="button" className="button" disabled={isSaving} onClick={confirm}>
           {isSaving ? "Uploading ..." : "Confirm and Upload"}
         </button>

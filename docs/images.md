@@ -22,7 +22,7 @@ Uploaded and moved images are objects in one R2 bucket for each environment. Bot
 
 - **Never write a key twice.** The website lets browsers keep a file for a year. A changed image gets a new key. A script that must run again, such as the move, derives `name` from the source file and its content, so an unchanged file keeps its key.
 - **Delete only an unused file.** `releaseImage` deletes an object when no Page or Link names it. A new column that holds an image address must be added to `isImageUsed` in `@repo/db`, or its files can be deleted while shown.
-- An upload is under 2.1 MB (`MAX_IMAGE_BYTES`). Moved files are not uploads and keep their size.
+- An upload is under 2.1 MB (`MAX_IMAGE_BYTES`). The dashboard scales a larger picture down until it fits; a GIF is sent as it is, so a larger one is refused. Moved files are not uploads and keep their size.
 
 ## Serving
 

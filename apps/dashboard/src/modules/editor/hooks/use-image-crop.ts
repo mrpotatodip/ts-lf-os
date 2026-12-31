@@ -1,7 +1,7 @@
 import { type SyntheticEvent, useRef, useState } from "react";
 import { centerCrop, makeAspectCrop, type PercentCrop } from "react-image-crop";
 
-import { cropFile } from "../utils/crop-file";
+import { cropFile, drawPreview } from "../utils/crop-file";
 
 const NO_CROP: PercentCrop = { unit: "%", x: 0, y: 0, width: 0, height: 0 };
 
@@ -27,6 +27,9 @@ export function useImageCrop(aspect: number, onPick: (file: File) => void) {
     isStill,
     setCrop,
     cancel,
+    preview: (canvas: HTMLCanvasElement | null) => {
+      if (canvas && image.current && crop.width > 0) drawPreview(canvas, image.current, crop);
+    },
     choose: (file: File) => setPicked({ file, address: URL.createObjectURL(file) }),
     loaded: ({ currentTarget: { width, height } }: SyntheticEvent<HTMLImageElement>) => {
       const whole = makeAspectCrop({ unit: "%", width: 90 }, aspect, width, height);
@@ -34,8 +37,7 @@ export function useImageCrop(aspect: number, onPick: (file: File) => void) {
     },
     confirm: async () => {
       if (!picked) return;
-      const isCropped = isStill && crop.width > 0 && image.current;
-      const file = isCropped ? await cropFile(isCropped, crop, picked.file) : picked.file;
+      const file = isStill && image.current ? await cropFile(image.current, crop, picked.file) : picked.file;
       cancel();
       onPick(file);
     },

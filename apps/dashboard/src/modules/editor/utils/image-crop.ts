@@ -22,6 +22,16 @@ const LINK_ASPECTS = {
 export const cropAspect = (size: LinkSize) => LINK_ASPECTS[size];
 
 // -----
+// The current app takes a picture of any size, so one over the upload limit is
+// scaled down until it fits. A file's size follows its area, hence the root.
+// -----
+export async function encodeWithin(encode: (scale: number) => Promise<Blob>, limit: number, scale = 1): Promise<Blob> {
+  const blob = await encode(scale);
+  if (blob.size <= limit) return blob;
+  return encodeWithin(encode, limit, scale * Math.sqrt(limit / blob.size) * 0.95);
+}
+
+// -----
 // A crop is picked in percent of the shown picture, so it applies to the file
 // at its own resolution.
 // -----
