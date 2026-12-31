@@ -11,14 +11,14 @@ export function PageCarousel({ images, alt, imageClassName }: PageCarouselProps)
   return (
     <section
       aria-roledescription="carousel"
-      className="relative"
+      className="relative h-full"
       onPointerEnter={autoplay.stop}
       onPointerLeave={autoplay.reset}
     >
-      <div ref={viewport} className="overflow-hidden">
-        <div className="flex">
+      <div ref={viewport} className="h-full overflow-hidden">
+        <div className="flex h-full">
           {images.map((image) => (
-            <div key={image} className="min-w-0 shrink-0 grow-0 basis-full">
+            <div key={image} className="h-full min-w-0 shrink-0 grow-0 basis-full">
               <img src={image} alt={alt} className={imageClassName} />
             </div>
           ))}

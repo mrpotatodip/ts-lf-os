@@ -1,0 +1,27 @@
+import { index, integer, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
+
+import { pages } from "./page.ts";
+
+export const links = pgTable(
+  "links",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    pageId: uuid()
+      .notNull()
+      .references(() => pages.id, { onDelete: "cascade" }),
+    position: integer().notNull(),
+    size: integer().notNull(),
+    type: text().notNull().default("link"),
+    label: text().notNull().default(""),
+    description: text().notNull().default(""),
+    image: text().notNull().default(""),
+    images: text().array().notNull().default([]),
+    url: text().notNull().default(""),
+    labelColor: text().notNull().default(""),
+    descriptionColor: text().notNull().default(""),
+    animation: text().notNull().default("none"),
+    startsAt: timestamp({ withTimezone: true }),
+    endsAt: timestamp({ withTimezone: true }),
+  },
+  (table) => [index("links_page_position").on(table.pageId, table.position)],
+);

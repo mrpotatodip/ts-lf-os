@@ -2,6 +2,7 @@ import { getRouteApi } from "@tanstack/react-router";
 
 import { PageAvatar } from "./page-avatar";
 import { PageCover } from "./page-cover";
+import { PageLink } from "./page-link";
 
 const route = getRouteApi("/$username");
 
@@ -27,6 +28,11 @@ export function PageProfile() {
               </p>
             ) : null}
           </section>
+        </section>
+        <section className="flex w-[415px] flex-wrap gap-[15px] md:w-[950px] md:gap-[30px]">
+          {page.links.map((link) => (
+            <PageLink key={link.id} link={link} loadedAt={page.loadedAt} />
+          ))}
         </section>
       </div>
     </main>
