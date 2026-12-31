@@ -13,5 +13,5 @@ export default new Hono<AppEnv>().post("/", requireOwnOrigin, async (c) => {
   if (!body.success) throw new AppError(NOT_VERIFIED.status, NOT_VERIFIED.code, NOT_VERIFIED.message);
   const { db, auth } = c.get("deps");
   await runEffect(verifyEmailSvc(db, auth, body.data.token));
-  return c.json({ data: { ok: true }, error: null });
+  return c.json({ data: { ok: true }, error: null }, 201);
 });

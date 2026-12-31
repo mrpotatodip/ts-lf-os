@@ -1,8 +1,8 @@
-import { type SignUp, type SignUpBody, SignUpSchema } from "@repo/contracts";
+import { FailureAnswerSchema, OkSchema, type SignUp, type SignUpBody, SignUpSchema } from "@repo/contracts";
 import { z } from "zod";
 
 const SignUpAnswerSchema = z.object({ data: SignUpSchema });
-const FailureAnswerSchema = z.object({ error: z.object({ message: z.string() }) });
+const VerifiedAnswerSchema = z.object({ data: OkSchema });
 
 export type SignUpResult = { done: SignUp } | { refusal: string };
 
@@ -22,5 +22,7 @@ export async function createEmailVerification(token: string): Promise<boolean> {
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ token }),
   });
-  return response.ok;
+  if (!response.ok) return false;
+  VerifiedAnswerSchema.parse(await response.json());
+  return true;
 }

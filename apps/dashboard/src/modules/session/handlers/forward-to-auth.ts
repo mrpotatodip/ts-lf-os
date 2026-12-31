@@ -4,7 +4,7 @@ import { z } from "zod";
 
 import type { AppDeps } from "#/app";
 import { authOn } from "#/lib/auth";
-import { type DbError, dbQuery, Refused } from "#/lib/effect-runner";
+import { DbError, dbQuery, Refused } from "#/lib/effect-runner";
 
 const FailureSchema = z.object({ code: z.string(), message: z.string() });
 
@@ -44,7 +44,10 @@ export const forwardToAuthSvc = (deps: AppDeps, call: AuthCall): Effect.Effect<A
     if (answer.status >= 500) {
       return yield* new Refused({ status: 500, code: "INTERNAL_ERROR", message: "Something went wrong" });
     }
-    const payload = yield* Effect.promise(async () => z.json().parse(await answer.json().catch(() => null)));
+    const payload = yield* Effect.tryPromise({
+      try: async () => z.json().parse(await answer.json().catch(() => null)),
+      catch: (cause) => new DbError({ cause }),
+    });
     if (!answer.ok) return yield* refusal(answer.status, payload);
     return { payload, cookies: answer.headers.getSetCookie() };
   });

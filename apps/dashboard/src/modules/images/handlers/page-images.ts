@@ -3,10 +3,10 @@ import { addPageImage, readPageImages, removePageImage } from "@repo/db";
 import { Effect } from "effect";
 
 import type { AppDeps } from "#/app";
-import { type DbError, dbQuery, Refused, type StorageError } from "#/lib/effect-runner";
+import { type DbError, dbQuery, Refused } from "#/lib/effect-runner";
 import { releaseImage } from "#/lib/release-image";
 
-import { storeImage } from "./store-image";
+import { storeImageSvc } from "./store-image";
 
 const COLUMNS = { avatar: "avatarImages", cover: "coverImages" } as const;
 
@@ -23,9 +23,9 @@ export const addPageImageSvc = (
   deps: AppDeps,
   { pageId, slot }: PageImageAddress,
   bytes: ArrayBuffer,
-): Effect.Effect<PageImages, DbError | Refused | StorageError> =>
+): Effect.Effect<PageImages, DbError | Refused> =>
   Effect.gen(function* () {
-    const address = yield* storeImage(deps, { pageId, slot, bytes });
+    const address = yield* storeImageSvc(deps, { pageId, slot, bytes });
     yield* dbQuery(() => deps.db((db) => addPageImage(db, pageId, COLUMNS[slot], address)));
     return yield* listPageImagesSvc(deps, pageId);
   });
@@ -34,7 +34,7 @@ export const removePageImageSvc = (
   deps: AppDeps,
   { pageId, slot }: PageImageAddress,
   address: string,
-): Effect.Effect<PageImages, DbError | Refused | StorageError> =>
+): Effect.Effect<PageImages, DbError | Refused> =>
   Effect.gen(function* () {
     const removed = yield* dbQuery(() => deps.db((db) => removePageImage(db, pageId, COLUMNS[slot], address)));
     if (!removed) return yield* new Refused({ status: 404, code: "NOT_FOUND", message: "Not found" });

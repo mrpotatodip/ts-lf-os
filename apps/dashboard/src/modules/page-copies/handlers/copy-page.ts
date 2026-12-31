@@ -4,6 +4,7 @@ import { Effect } from "effect";
 
 import type { AppDeps } from "#/app";
 import { type DbError, dbQuery, Refused } from "#/lib/effect-runner";
+import { previewUrl } from "#/lib/preview-url";
 import { requirePro } from "#/lib/require-pro";
 
 const TAKEN = { status: 409, code: "USERNAME_TAKEN", message: "That Username is taken" } as const;
@@ -17,5 +18,5 @@ export const copyPageSvc = (
     yield* requirePro(deps, sourcePageId);
     const added = yield* dbQuery(() => deps.db((db) => copyPage(db, sourcePageId, username)));
     if (added === "username-taken") return yield* new Refused(TAKEN);
-    return { id: added.id, username, previewUrl: new URL(`/${username}?preview`, deps.websiteUrl).href };
+    return { id: added.id, username, previewUrl: previewUrl(deps.websiteUrl, username) };
   });

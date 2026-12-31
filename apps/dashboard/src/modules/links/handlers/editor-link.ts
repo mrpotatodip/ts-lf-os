@@ -1,14 +1,5 @@
-import { type CreateLinkBody, type EditorLink, EditorLinkSchema } from "@repo/contracts";
-import type { LinkChange, readEditorLinks } from "@repo/db";
-
-type StoredLink = Awaited<ReturnType<typeof readEditorLinks>>[number];
-
-export const editorLink = (stored: StoredLink): EditorLink =>
-  EditorLinkSchema.parse({
-    ...stored,
-    startsAt: stored.startsAt?.toISOString() ?? null,
-    endsAt: stored.endsAt?.toISOString() ?? null,
-  });
+import type { CreateLinkBody } from "@repo/contracts";
+import type { LinkChange } from "@repo/db";
 
 const moment = (value: string | null | undefined) => {
   if (value === undefined) return undefined;

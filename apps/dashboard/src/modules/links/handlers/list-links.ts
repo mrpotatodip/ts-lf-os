@@ -5,7 +5,7 @@ import { Effect } from "effect";
 import type { AppDeps } from "#/app";
 import { type DbError, dbQuery } from "#/lib/effect-runner";
 
-import { editorLink } from "./editor-link";
+import { editorLink } from "#/lib/editor-link";
 
 export const listLinksSvc = (deps: AppDeps, pageId: string): Effect.Effect<EditorLink[], DbError> =>
   Effect.gen(function* () {

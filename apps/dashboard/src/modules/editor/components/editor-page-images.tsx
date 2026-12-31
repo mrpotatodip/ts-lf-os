@@ -2,7 +2,7 @@ import type { OwnPageListItem, PageImageSlot } from "@repo/contracts";
 
 import { DashboardWorkspace } from "#/modules/dashboard";
 
-import { addPageImages, removePageImage } from "../api";
+import { addPageImage, removePageImage } from "../api";
 import { useSaving } from "../hooks";
 import { EditorImagePicker } from "./editor-image-picker";
 import { EditorPanelHeader } from "./editor-panel-header";
@@ -44,7 +44,7 @@ export function EditorPageImages({ page, slot, images }: EditorPageImagesProps) 
       <EditorImagePicker
         aspect={aspect}
         isSaving={isSaving}
-        onPick={(file) => change(() => addPageImages(page.id, slot, [file]))}
+        onPick={(file) => change(() => addPageImage(page.id, slot, file))}
       />
     </DashboardWorkspace>
   );

@@ -103,6 +103,7 @@ const tokenMailedTo = (email: string) => {
 };
 
 const OK = { status: 200, body: { data: { ok: true }, error: null } };
+const ASKED = { status: 201, body: { data: { ok: true }, error: null } };
 const CANNOT_RESET = {
   status: 400,
   body: { data: null, error: { code: "CANNOT_RESET", message: "Cannot reset password." } },
@@ -130,7 +131,7 @@ afterAll(async () => {
 
 describe("a password reset", () => {
   it("lets a moved Account set a new password from the emailed link", async () => {
-    expect(await askForReset("Ana@Example.com")).toMatchObject(OK);
+    expect(await askForReset("Ana@Example.com")).toMatchObject(ASKED);
 
     expect(await setPassword(tokenMailedTo("ana@example.com"), NEW_PASSWORD)).toMatchObject(OK);
 
@@ -197,7 +198,7 @@ describe("asking for a reset", () => {
   it("answers without waiting for the email to be sent", async () => {
     isMailStuck = true;
 
-    expect(await askForReset("ben@example.com")).toMatchObject(OK);
+    expect(await askForReset("ben@example.com")).toMatchObject(ASKED);
   }, 5000);
 
   it("from another origin is refused", async () => {

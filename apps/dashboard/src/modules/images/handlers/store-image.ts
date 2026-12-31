@@ -1,8 +1,8 @@
-import { IMAGE_PATH, imageType } from "@repo/contracts";
+import { type BrandSlot, IMAGE_PATH, imageType, type PageImageSlot } from "@repo/contracts";
 import { Effect } from "effect";
 
 import type { AppDeps } from "#/app";
-import { Refused, type StorageError, storageCall } from "#/lib/effect-runner";
+import { type DbError, Refused, storageCall } from "#/lib/effect-runner";
 
 const UNSUPPORTED = {
   status: 415,
@@ -10,12 +10,14 @@ const UNSUPPORTED = {
   message: "Upload a JPEG, PNG, GIF or WebP image",
 } as const;
 
-export type NewImage = { readonly pageId: string; readonly slot: string; readonly bytes: ArrayBuffer };
+type ImageSlot = PageImageSlot | BrandSlot | "background" | "link";
 
-export const storeImage = (
+export type NewImage = { readonly pageId: string; readonly slot: ImageSlot; readonly bytes: ArrayBuffer };
+
+export const storeImageSvc = (
   deps: AppDeps,
   { pageId, slot, bytes }: NewImage,
-): Effect.Effect<string, Refused | StorageError> =>
+): Effect.Effect<string, DbError | Refused> =>
   Effect.gen(function* () {
     const type = imageType(new Uint8Array(bytes));
     if (!type) return yield* new Refused(UNSUPPORTED);

@@ -1,8 +1,8 @@
-import { type CreateSessionBody, SessionSchema } from "@repo/contracts";
+import { type CreateSessionBody, FailureAnswerSchema, OkSchema, SessionSchema } from "@repo/contracts";
 import { z } from "zod";
 
 const SessionAnswerSchema = z.object({ data: SessionSchema });
-const FailureAnswerSchema = z.object({ error: z.object({ code: z.string() }) });
+const SignedOutAnswerSchema = z.object({ data: OkSchema });
 
 export async function readSession() {
   const response = await fetch("/api/session");
@@ -19,11 +19,15 @@ export async function createSession(body: CreateSessionBody): Promise<string | n
     headers: { "content-type": "application/json" },
     body: JSON.stringify(body),
   });
-  if (response.ok) return null;
+  if (response.ok) {
+    SessionAnswerSchema.parse(await response.json());
+    return null;
+  }
   return FailureAnswerSchema.parse(await response.json()).error.code;
 }
 
 export async function deleteSession(): Promise<void> {
   const response = await fetch("/api/session", { method: "DELETE" });
   if (!response.ok) throw new Error(`Sign out failed with status ${response.status}`);
+  SignedOutAnswerSchema.parse(await response.json());
 }

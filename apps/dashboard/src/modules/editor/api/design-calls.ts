@@ -1,4 +1,4 @@
-import { MAX_IMAGE_BYTES, PageDesignSchema, type UpdateDesignBody } from "@repo/contracts";
+import { BackgroundImageSchema, MAX_IMAGE_BYTES, PageDesignSchema, UpdateDesignBodySchema } from "@repo/contracts";
 import { z } from "zod";
 
 import { read, readPages, refusal } from "./editor-calls";
@@ -14,25 +14,26 @@ export async function readDesign(pageId: string | undefined) {
 
 type FormDesign = Record<string, string> | { fonts: Record<string, Record<string, string>> };
 
-export const updateDesign = async (pageId: string, body: UpdateDesignBody | FormDesign) =>
-  refusal(
-    await fetch(`/api/pages/${pageId}/design`, {
-      method: "PATCH",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify(body),
-    }),
-  );
+export const updateDesign = async (pageId: string, fields: FormDesign) => {
+  const body = UpdateDesignBodySchema.safeParse(fields);
+  if (!body.success) return body.error.issues[0]?.message ?? "Check what you entered";
+  const response = await fetch(`/api/pages/${pageId}/design`, {
+    method: "PATCH",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(body.data),
+  });
+  return refusal(response, PageDesignSchema);
+};
 
 export const setBackgroundImage = async (pageId: string, file: File) => {
   if (file.size > MAX_IMAGE_BYTES) return "The image must be under 2.1 MB";
   const headers = { "content-type": "application/octet-stream" };
-  return refusal(await fetch(`/api/pages/${pageId}/background`, { method: "PUT", headers, body: file }));
+  const response = await fetch(`/api/pages/${pageId}/background`, { method: "PUT", headers, body: file });
+  return refusal(response, BackgroundImageSchema);
 };
 
-export const removeBackgroundImage = async (pageId: string) =>
-  refusal(
-    await fetch(`/api/pages/${pageId}/background`, {
-      method: "DELETE",
-      headers: { "content-type": "application/json" },
-    }),
-  );
+export const removeBackgroundImage = async (pageId: string) => {
+  const headers = { "content-type": "application/json" };
+  const response = await fetch(`/api/pages/${pageId}/background`, { method: "DELETE", headers });
+  return refusal(response, BackgroundImageSchema);
+};

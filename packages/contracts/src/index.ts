@@ -1,4 +1,5 @@
 export * from "./account/index.ts";
+export * from "./answer/index.ts";
 export * from "./design/index.ts";
 export * from "./email-verification/index.ts";
 export * from "./health/index.ts";

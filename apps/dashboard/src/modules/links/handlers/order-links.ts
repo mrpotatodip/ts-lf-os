@@ -1,5 +1,5 @@
 import type { EditorLink } from "@repo/contracts";
-import { orderLinks, readEditorLinks } from "@repo/db";
+import { orderLinks } from "@repo/db";
 import { Effect } from "effect";
 
 import type { AppDeps } from "#/app";
@@ -15,10 +15,8 @@ export const orderLinksSvc = (
   order: string[],
 ): Effect.Effect<EditorLink[], DbError | Refused> =>
   Effect.gen(function* () {
-    const current = yield* dbQuery(() => deps.db((db) => readEditorLinks(db, pageId)));
-    const named = new Set(order);
-    const isWholePage = order.length === current.length && named.size === order.length;
-    if (!isWholePage || !current.every((link) => named.has(link.id))) return yield* new Refused(CHANGED);
-    yield* dbQuery(() => deps.db((db) => orderLinks(db, pageId, order)));
+    if (new Set(order).size !== order.length) return yield* new Refused(CHANGED);
+    const isOrdered = yield* dbQuery(() => deps.db((db) => orderLinks(db, pageId, order)));
+    if (!isOrdered) return yield* new Refused(CHANGED);
     return yield* listLinksSvc(deps, pageId);
   });

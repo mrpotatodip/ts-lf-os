@@ -1,4 +1,13 @@
-import { type BrandSlot, MAX_IMAGE_BYTES, PageImagesSchema, type PageImageSlot } from "@repo/contracts";
+import {
+  type BrandSlot,
+  EditorLinkSchema,
+  ImageAddressSchema,
+  MAX_IMAGE_BYTES,
+  type OrderImagesBody,
+  PageImagesSchema,
+  type PageImageSlot,
+  type RemoveImageBody,
+} from "@repo/contracts";
 import { z } from "zod";
 
 import { read, readPages, refusal } from "./editor-calls";
@@ -14,58 +23,51 @@ export async function readPageImages(pageId: string | undefined) {
   return { pages, page, images };
 }
 
-const sendFile = async (method: "POST" | "PUT", path: string, file: File) => {
+const sendFile = async <Data extends z.ZodType>(method: "POST" | "PUT", path: string, file: File, data: Data) => {
   if (file.size > MAX_IMAGE_BYTES) return TOO_LARGE;
   const headers = { "content-type": "application/octet-stream" };
-  return refusal(await fetch(path, { method, headers, body: file }));
+  return refusal(await fetch(path, { method, headers, body: file }), data);
 };
 
-// -----
-// One request for each file, in the order picked, so the images keep that order.
-// The first refusal stops the rest.
-// -----
-const addFiles = async (path: string, files: File[]) => {
-  for (const file of files) {
-    const refused = await sendFile("POST", path, file);
-    if (refused) return `${file.name}: ${refused}`;
-  }
-  return null;
+const sendJson = async <Data extends z.ZodType>(
+  method: "PATCH" | "DELETE",
+  path: string,
+  data: Data,
+  body?: string,
+) => {
+  const headers = { "content-type": "application/json" };
+  return refusal(await fetch(path, { method, headers, body: body ?? null }), data);
 };
 
-const removeAt = async (path: string, address?: string) => {
-  const body = address ? JSON.stringify({ address }) : null;
-  return refusal(await fetch(path, { method: "DELETE", headers: { "content-type": "application/json" }, body }));
-};
+const removal = (address: string) => JSON.stringify({ address } satisfies RemoveImageBody);
 
 const linkPath = (pageId: string, linkId: string) => `/api/pages/${pageId}/links/${linkId}`;
 
 export const setLinkImage = (pageId: string, linkId: string, file: File) =>
-  sendFile("PUT", `${linkPath(pageId, linkId)}/image`, file);
+  sendFile("PUT", `${linkPath(pageId, linkId)}/image`, file, EditorLinkSchema);
 
-export const resetLinkImage = (pageId: string, linkId: string) => removeAt(`${linkPath(pageId, linkId)}/image`);
+export const resetLinkImage = (pageId: string, linkId: string) =>
+  sendJson("DELETE", `${linkPath(pageId, linkId)}/image`, EditorLinkSchema);
 
-export const addLinkImages = (pageId: string, linkId: string, files: File[]) =>
-  addFiles(`${linkPath(pageId, linkId)}/images`, files);
+export const addLinkImage = (pageId: string, linkId: string, file: File) =>
+  sendFile("POST", `${linkPath(pageId, linkId)}/images`, file, EditorLinkSchema);
 
-export const orderLinkImages = async (pageId: string, linkId: string, order: string[]) =>
-  refusal(
-    await fetch(`${linkPath(pageId, linkId)}/images`, {
-      method: "PATCH",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ order }),
-    }),
-  );
+export const orderLinkImages = (pageId: string, linkId: string, order: string[]) => {
+  const body = JSON.stringify({ order } satisfies OrderImagesBody);
+  return sendJson("PATCH", `${linkPath(pageId, linkId)}/images`, EditorLinkSchema, body);
+};
 
 export const removeLinkImage = (pageId: string, linkId: string, address: string) =>
-  removeAt(`${linkPath(pageId, linkId)}/images`, address);
+  sendJson("DELETE", `${linkPath(pageId, linkId)}/images`, EditorLinkSchema, removal(address));
 
 export const setBrandImage = (pageId: string, slot: BrandSlot, file: File) =>
-  sendFile("PUT", `/api/pages/${pageId}/brand/${slot}`, file);
+  sendFile("PUT", `/api/pages/${pageId}/brand/${slot}`, file, ImageAddressSchema);
 
-export const removeBrandImage = (pageId: string, slot: BrandSlot) => removeAt(`/api/pages/${pageId}/brand/${slot}`);
+export const removeBrandImage = (pageId: string, slot: BrandSlot) =>
+  sendJson("DELETE", `/api/pages/${pageId}/brand/${slot}`, ImageAddressSchema);
 
-export const addPageImages = (pageId: string, slot: PageImageSlot, files: File[]) =>
-  addFiles(`/api/pages/${pageId}/images/${slot}`, files);
+export const addPageImage = (pageId: string, slot: PageImageSlot, file: File) =>
+  sendFile("POST", `/api/pages/${pageId}/images/${slot}`, file, PageImagesSchema);
 
 export const removePageImage = (pageId: string, slot: PageImageSlot, address: string) =>
-  removeAt(`/api/pages/${pageId}/images/${slot}`, address);
+  sendJson("DELETE", `/api/pages/${pageId}/images/${slot}`, PageImagesSchema, removal(address));

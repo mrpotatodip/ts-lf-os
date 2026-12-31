@@ -2,7 +2,7 @@ import { useNavigate } from "@tanstack/react-router";
 import type { FormEvent } from "react";
 
 import {
-  addLinkImages,
+  addLinkImage,
   createLink,
   deleteLink,
   orderLinkImages,
@@ -45,7 +45,7 @@ export function useLinkChanges(pageId: string) {
     reorder: (order: string[]) => change(() => orderLinks(pageId, order)),
     setImage: (linkId: string, file: File) => change(() => setLinkImage(pageId, linkId, file)),
     resetImage: (linkId: string) => change(() => resetLinkImage(pageId, linkId)),
-    addImage: (linkId: string, file: File) => change(() => addLinkImages(pageId, linkId, [file])),
+    addImage: (linkId: string, file: File) => change(() => addLinkImage(pageId, linkId, file)),
     orderImages: (linkId: string, order: string[]) => change(() => orderLinkImages(pageId, linkId, order)),
     removeImage: async (linkId: string, address: string) => {
       const refused = await change(() => removeLinkImage(pageId, linkId, address));

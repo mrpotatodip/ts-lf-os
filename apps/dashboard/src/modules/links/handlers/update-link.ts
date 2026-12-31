@@ -6,7 +6,9 @@ import { z } from "zod";
 import type { AppDeps } from "#/app";
 import { type DbError, dbQuery, Refused } from "#/lib/effect-runner";
 
-import { editorLink, storedChange } from "./editor-link";
+import { editorLink } from "#/lib/editor-link";
+
+import { storedChange } from "./editor-link";
 
 export type LinkAddress = { readonly pageId: string; readonly linkId: string };
 

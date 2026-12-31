@@ -5,7 +5,9 @@ import { Effect } from "effect";
 import type { AppDeps } from "#/app";
 import { type DbError, dbQuery } from "#/lib/effect-runner";
 
-import { editorLink, storedChange } from "./editor-link";
+import { editorLink } from "#/lib/editor-link";
+
+import { storedChange } from "./editor-link";
 
 export const createLinkSvc = (
   deps: AppDeps,

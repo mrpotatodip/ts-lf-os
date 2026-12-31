@@ -212,7 +212,7 @@ describe("email verification", () => {
 
     const verified = await post("email-verification", { token: tokenMailedTo("eve@example.com") });
 
-    expect(verified).toStrictEqual({ status: 200, body: { data: { ok: true }, error: null } });
+    expect(verified).toStrictEqual({ status: 201, body: { data: { ok: true }, error: null } });
     expect((await signIn("eve@example.com")).status).toBe(201);
   });
 

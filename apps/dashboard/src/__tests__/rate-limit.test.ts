@@ -106,7 +106,7 @@ afterAll(async () => {
 
 describe("reset emails to one address", () => {
   it.each(["ana@example.com", "nobody@example.com"])("stop after three in an hour, for %s", async (email) => {
-    expect(await statuses(3, (turn) => askForReset(email, `198.51.100.${turn}`))).toStrictEqual([200, 200, 200]);
+    expect(await statuses(3, (turn) => askForReset(email, `198.51.100.${turn}`))).toStrictEqual([201, 201, 201]);
 
     expect(await askForReset(email, "198.51.100.9")).toStrictEqual(TOO_MANY);
     expect(sent.filter((to) => to === email).length).toBeLessThanOrEqual(3);
@@ -117,13 +117,13 @@ describe("reset emails to one address", () => {
     await statuses(4, () => askForReset("later@example.com", "203.0.113.1"));
     vi.setSystemTime(Date.now() + 61 * 60 * 1000);
 
-    expect((await askForReset("later@example.com", "203.0.113.1")).status).toBe(200);
+    expect((await askForReset("later@example.com", "203.0.113.1")).status).toBe(201);
   });
 });
 
 describe("requests from one address on the network", () => {
   it.each<[string, number, number, (turn: number, ip: string) => Promise<{ status: number }>]>([
-    ["asking for reset emails", 10, 200, (turn, ip) => askForReset(`someone${turn}@example.com`, ip)],
+    ["asking for reset emails", 10, 201, (turn, ip) => askForReset(`someone${turn}@example.com`, ip)],
     ["trying reset tokens", 10, 400, (_, ip) => setPassword(ip)],
     ["signing up", 20, 400, (_, ip) => signUp(ip)],
     ["signing in", 20, 401, (turn, ip) => signIn(`guess${turn}@example.com`, ip)],

@@ -5,7 +5,7 @@ import { hashPassword } from "better-auth/crypto";
 import { Effect } from "effect";
 
 import type { AppDeps } from "#/app";
-import { type DbError, dbQuery, Refused } from "#/lib/effect-runner";
+import { type DbError, dbQuery, Refused, storageCall } from "#/lib/effect-runner";
 import { sendVerificationLink } from "#/lib/verification-email";
 
 const REFUSALS = {
@@ -17,12 +17,12 @@ const REFUSALS = {
 
 export const signUpSvc = (deps: AppDeps, body: SignUpBody): Effect.Effect<{ emailSent: boolean }, DbError | Refused> =>
   Effect.gen(function* () {
-    const passwordHash = yield* Effect.promise(() => hashPassword(body.password));
+    const passwordHash = yield* storageCall(() => hashPassword(body.password));
     const { inviteCode, username, email } = body;
     const outcome = yield* dbQuery(() => deps.db((on) => signUp(on, { inviteCode, username, email, passwordHash })));
     if (outcome !== "created") return yield* new Refused(REFUSALS[outcome]);
     const { auth } = deps;
-    const token = yield* Effect.promise(() => createEmailVerificationToken(auth.secret, email));
+    const token = yield* storageCall(() => createEmailVerificationToken(auth.secret, email));
     // -----
     // The Account exists whether or not the email goes out: a failed send is
     // answered, not failed, and signing in sends a new link.

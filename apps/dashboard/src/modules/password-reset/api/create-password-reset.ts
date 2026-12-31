@@ -14,5 +14,5 @@ export default new Hono<AppEnv>().post("/", requireOwnOrigin, limitByIp("reset-r
   const { email } = await parseBody(c.req.raw, CreatePasswordResetBodySchema);
   const later: Later = (task) => c.executionCtx.waitUntil(task);
   await runEffect(requestPasswordResetSvc(c.get("deps"), email, later));
-  return c.json({ data: { ok: true }, error: null });
+  return c.json({ data: { ok: true }, error: null }, 201);
 });

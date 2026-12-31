@@ -9,12 +9,15 @@ export class Refused extends Data.TaggedError("Refused")<{
   code: string;
   message: string;
 }> {}
-export class StorageError extends Data.TaggedError("StorageError")<{ cause: unknown }> {}
 
-export type AppFailure = DbError | Refused | StorageError;
+export type AppFailure = DbError | Refused;
 
-export const storageCall = <Result>(run: () => Promise<Result>): Effect.Effect<Result, StorageError> =>
-  Effect.tryPromise({ try: run, catch: (cause) => new StorageError({ cause }) });
+// -----
+// A call to storage or a library fails as a query does: the boundary answers
+// both the same (Effect 2.2).
+// -----
+export const storageCall = <Result>(run: () => Promise<Result>): Effect.Effect<Result, DbError> =>
+  Effect.tryPromise({ try: run, catch: (cause) => new DbError({ cause }) });
 
 export const dbQuery = <Result>(run: () => Promise<Result>): Effect.Effect<Result, DbError> =>
   Effect.tryPromise({ try: run, catch: (cause) => new DbError({ cause }) });
@@ -26,7 +29,6 @@ function toAppError(failure: AppFailure): AppError {
     case "Refused":
       return new AppError(failure.status, failure.code, failure.message);
     case "DbError":
-    case "StorageError":
       return internalError();
   }
 }
