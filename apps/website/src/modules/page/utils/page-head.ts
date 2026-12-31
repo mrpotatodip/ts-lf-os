@@ -20,6 +20,8 @@ const previewMeta = (page: Page) => {
     { property: "og:image", content: image },
     { name: "twitter:card", content: "summary_large_image" },
     { name: "twitter:creator", content: "@lynkfire" },
+    { name: "twitter:site:id", content: "1467726470533754880" },
+    { name: "twitter:creator:id", content: "1467726470533754880" },
     { name: "twitter:title", content: title },
     { name: "twitter:description", content: description },
     { name: "twitter:image", content: image },
