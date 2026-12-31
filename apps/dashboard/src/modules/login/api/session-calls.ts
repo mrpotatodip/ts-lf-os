@@ -1,5 +1,7 @@
-import { type CreateSessionBody, FailureAnswerSchema, OkSchema, SessionSchema } from "@repo/contracts";
+import { type CreateSessionBody, OkSchema, SessionSchema } from "@repo/contracts";
 import { z } from "zod";
+
+import { readFailure } from "#/lib/read-failure";
 
 const SessionAnswerSchema = z.object({ data: SessionSchema });
 const SignedOutAnswerSchema = z.object({ data: OkSchema });
@@ -23,7 +25,7 @@ export async function createSession(body: CreateSessionBody): Promise<string | n
     SessionAnswerSchema.parse(await response.json());
     return null;
   }
-  return FailureAnswerSchema.parse(await response.json()).error.code;
+  return (await readFailure(response)).code;
 }
 
 export async function deleteSession(): Promise<void> {

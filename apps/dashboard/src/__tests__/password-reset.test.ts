@@ -9,6 +9,7 @@ import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest
 
 import { type AppDeps, buildWorker } from "#/app";
 
+import { SAMPLE } from "./firebase-sample";
 import { noImages } from "./no-images";
 
 const migrationsFolder = fileURLToPath(new URL("../../../../packages/db/migrations", import.meta.url));
@@ -17,16 +18,6 @@ const ORIGIN = "http://localhost";
 const client = new PGlite();
 const db = drizzle(client, { schema, casing: "snake_case" });
 
-// -----
-// The sample in the README of github.com/firebase/scrypt: a public test
-// vector, not the hash parameters of any real project.
-// -----
-const SAMPLE = {
-  signerKey: "jxspr8Ki0RYycVU8zykbdLGjFQ3McFUH0uiiTvC8pVMXAn210wjLNmdZJzxUECKbm0QsEmYUSDzZvpjeJ9WmXA==",
-  saltSeparator: "Bw==",
-  rounds: 8,
-  memCost: 14,
-};
 const OLD_PASSWORD = "user1password";
 const HASHED = {
   salt: "42xEC+ixf3L2lw==",

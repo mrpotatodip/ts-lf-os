@@ -1,10 +1,7 @@
-import {
-  type CreatePasswordResetBody,
-  FailureAnswerSchema,
-  OkSchema,
-  type UpdatePasswordResetBody,
-} from "@repo/contracts";
+import { type CreatePasswordResetBody, OkSchema, type UpdatePasswordResetBody } from "@repo/contracts";
 import { z } from "zod";
+
+import { readFailure } from "#/lib/read-failure";
 
 const SentAnswerSchema = z.object({ data: OkSchema });
 
@@ -21,7 +18,7 @@ async function send(method: "POST" | "PATCH", body: CreatePasswordResetBody | Up
     SentAnswerSchema.parse(await response.json());
     return null;
   }
-  return FailureAnswerSchema.parse(await response.json()).error.message;
+  return (await readFailure(response)).message;
 }
 
 export const createPasswordReset = (body: CreatePasswordResetBody) => send("POST", body);

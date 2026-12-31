@@ -1,12 +1,13 @@
 import {
   EditorLinkSchema,
-  FailureAnswerSchema,
   OkSchema,
   type OrderLinksBody,
   OwnPageListItemSchema,
   type UpdateLinkBody,
 } from "@repo/contracts";
 import { z } from "zod";
+
+import { readFailure } from "#/lib/read-failure";
 
 const PagesAnswerSchema = z.object({ data: OwnPageListItemSchema.array() });
 const LinksAnswerSchema = z.object({ data: EditorLinkSchema.array() });
@@ -37,7 +38,7 @@ const send = (method: string, path: string, body?: UpdateLinkBody | OrderLinksBo
     body: body ? JSON.stringify(body) : null,
   });
 
-const refusalMessage = async (response: Response) => FailureAnswerSchema.parse(await response.json()).error.message;
+const refusalMessage = async (response: Response) => (await readFailure(response)).message;
 
 // -----
 // Each change answers the message of a refusal, or null when it was made. An

@@ -5,6 +5,7 @@ import { DashboardIcon } from "#/modules/dashboard";
 
 import { type LinkChanges, useDragOrder } from "../hooks";
 import type { LinkAction } from "../utils/link-actions";
+import { linkName, linkTileBackground } from "../utils/link-tile";
 
 type EditorLinkListProps = { links: EditorLink[]; site: string; active: string | undefined; changes: LinkChanges };
 
@@ -35,18 +36,12 @@ export function EditorLinkList({ links, site, active, changes }: EditorLinkListP
   return (
     <ul className="flex flex-col gap-3">
       {links.map((link, index) => {
-        const name = link.label || link.description || "(no label)";
-        const image = link.images[0] ?? link.image;
-        const picture = image ? new URL(image, site).href : null;
+        const name = linkName(link);
         return (
           <li
             key={link.id}
             {...drag.itemProps(index)}
-            style={{
-              backgroundImage: picture
-                ? `linear-gradient(rgba(233,233,239,0.3), rgba(233,233,239,0.4)), url("${picture}")`
-                : undefined,
-            }}
+            style={{ backgroundImage: linkTileBackground(link, site) }}
             className={`group relative flex shrink-0 cursor-grab items-start rounded-md bg-gray-200/60 bg-cover bg-center px-2 py-3 hover:h-[80px] ${link.id === active ? "h-[80px] border-2 border-gray-600" : "h-[70px]"}`}
           >
             <span
