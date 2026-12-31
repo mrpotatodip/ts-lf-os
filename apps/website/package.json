@@ -1,0 +1,38 @@
+{
+  "name": "website",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev --port 3100 --strictPort",
+    "build": "vite build",
+    "build:test": "CLOUDFLARE_ENV=test vite build",
+    "build:live": "CLOUDFLARE_ENV=live vite build",
+    "deploy:test": "pnpm build:test && wrangler deploy",
+    "deploy:live": "pnpm build:live && wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@repo/contracts": "workspace:*",
+    "@repo/db": "workspace:*",
+    "@tanstack/react-router": "^1.170.44",
+    "@tanstack/react-start": "^1.169.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.47.0",
+    "@electric-sql/pglite": "0.6.4",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.0.1",
+    "drizzle-orm": "0.45.2",
+    "typescript": "^5.4.5",
+    "vite": "^8.0.0",
+    "vitest": "^4.1.7",
+    "wrangler": "^4.147.0"
+  }
+}

@@ -1,0 +1,51 @@
+import { fileURLToPath } from "node:url";
+
+import { PGlite } from "@electric-sql/pglite";
+import { type OnDb, schema } from "@repo/db";
+import { drizzle } from "drizzle-orm/pglite";
+import { migrate } from "drizzle-orm/pglite/migrator";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+
+import { buildWorker } from "#/app";
+
+const migrationsFolder = fileURLToPath(new URL("../../../../packages/db/migrations", import.meta.url));
+const env = { HYPERDRIVE: { connectionString: "unused" } };
+const page = () => new Response("page");
+
+const client = new PGlite();
+const db = drizzle(client, { schema, casing: "snake_case" });
+
+const get = (onDb: OnDb, url: string) =>
+  buildWorker(page, () => ({ db: onDb }))(new Request(`http://localhost${url}`), env);
+
+beforeAll(async () => {
+  await migrate(db, { migrationsFolder });
+});
+
+afterAll(async () => {
+  await client.close();
+});
+
+describe("GET /-/health", () => {
+  it("answers ok after reading the database", async () => {
+    const response = await get((run) => run(db), "/-/health");
+
+    expect(response.status).toBe(200);
+    expect(await response.text()).toBe('{"data":{"database":"ok"},"error":null}');
+  });
+
+  it("answers 503 without the cause when the database cannot be read", async () => {
+    const response = await get(() => Promise.reject(new Error("password authentication failed")), "/-/health");
+
+    expect(response.status).toBe(503);
+    expect(await response.text()).toBe(
+      '{"data":null,"error":{"code":"DATABASE_UNAVAILABLE","message":"The database cannot be read"}}',
+    );
+  });
+
+  it("leaves other addresses to the pages", async () => {
+    const response = await get((run) => run(db), "/someone");
+
+    expect(await response.text()).toBe("page");
+  });
+});

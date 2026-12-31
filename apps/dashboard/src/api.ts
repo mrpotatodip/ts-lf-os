@@ -1,0 +1,33 @@
+import { Hono } from "hono";
+
+import type { AppDeps, Bindings } from "#/app";
+import { AppError } from "#/lib/errors";
+import health from "#/modules/health";
+import type { AppEnv } from "#/types/app-env";
+
+// -----
+// Every JSON response is the envelope: `{ data, error: null }` on success and
+// `{ data: null, error: { code, message } }` on failure. An error that is not
+// an AppError answers 500 without its message, which may hold internals.
+// -----
+export const buildApi = (resolveDeps: (env: Bindings) => AppDeps) => {
+  const api = new Hono<AppEnv>().basePath("/api");
+
+  api.use("*", async (c, next) => {
+    c.set("deps", resolveDeps(c.env));
+    await next();
+  });
+
+  api.route("/health", health);
+
+  api.notFound((c) => c.json({ data: null, error: { code: "NOT_FOUND", message: "Not found" } }, 404));
+
+  api.onError((err, c) => {
+    if (err instanceof AppError) {
+      return c.json({ data: null, error: { code: err.code, message: err.message } }, err.status);
+    }
+    return c.json({ data: null, error: { code: "INTERNAL_ERROR", message: "Something went wrong" } }, 500);
+  });
+
+  return api;
+};

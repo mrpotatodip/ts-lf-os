@@ -17,6 +17,7 @@ As elise-os: pnpm workspace, TanStack Start and Hono on Workers, Effect 4, Zod c
 
 ```bash
 pnpm install
+pnpm dev      # pglite database on :54329, website on :3100, dashboard on :3101
 pnpm check    # format, lint, standards, typecheck and tests; the pre-commit hook and CI run the same
 pnpm format
 ```

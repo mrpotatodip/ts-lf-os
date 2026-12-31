@@ -4,8 +4,6 @@
 
 **Doesn't cover:** shapes one app uses alone, such as a database row or an outside service's answer. Those stay in that app.
 
-Ported from ts-elise-lab (ADR 0004).
-
 | # | Section |
 |---|---|
 | 1 | [Contracts: Role in the workspace](#1-contracts-role-in-the-workspace) |
@@ -17,7 +15,7 @@ Ported from ts-elise-lab (ADR 0004).
 
 ## 1. Contracts: Role in the workspace
 
-**1.1 `[House]` Every route's request and success body has its schema here,** shared by `apps/elise-pos-api` and the web app. The API validates requests with them, and the web app parses answers with them.
+**1.1 `[House]` Every route's request and success body has its schema here,** shared by the Worker that serves it and the screens that call it. The Worker validates requests with them, and the screens parse answers with them.
 
 **1.2 `[House]` Contracts depend on `zod` and nothing else:** no database package, `hono`, `react`, module or app. The arrow only goes the other way.
 
@@ -27,9 +25,9 @@ Ported from ts-elise-lab (ADR 0004).
 
 ## 2. Contracts: Layout
 
-**2.1 `[House]` One folder per entity,** singular and kebab-case: `src/me/`, `src/store/`, each with `dto.ts` (schemas and types) and an `index.ts` barrel. `src/index.ts` re-exports each barrel with `export *`.
+**2.1 `[House]` One folder per entity,** singular and kebab-case, such as `src/health/`, each with `dto.ts` (schemas and types) and an `index.ts` barrel. `src/index.ts` re-exports each barrel with `export *`.
 
-**2.2 `[Lint]` Import from `@repo/contracts` only,** never a file inside it (core-and-modules 2.2).
+**2.2 `[Lint]` Import from `@repo/contracts` only,** never a file inside it (`no-restricted-imports`).
 
 ---
 
@@ -41,7 +39,7 @@ Ported from ts-elise-lab (ADR 0004).
 
 **3.3 `[House]` Put in the contract the validation both sides need** (`z.uuid()`, `.trim().min(1)`). No `z.any()`.
 
-**3.4 `[House]` Contracts describe the wire, not the database.** An amount is an integer in minor units. A moment travels as an ISO string, and a schema never uses `z.date()`.
+**3.4 `[House]` Contracts describe the wire, not the database.** A moment travels as an ISO string, and a schema never uses `z.date()`.
 
 **3.5 `[House]` Apps import contract schemas; they don't retype them.** Build on one with `.extend()`, `.pick()` or `.array()`.
 
@@ -51,4 +49,4 @@ Ported from ts-elise-lab (ADR 0004).
 
 **4.1 `[House]` A contract change is a change to every consumer.** Typecheck every workspace.
 
-**4.2 `[House]` Ship in an order that never breaks the live pair.** A new response field is optional until the API that sends it is deployed. A removed one stops being read first. A new enum value reaches the web app before the API sends it. A tighter request rule reaches the web app's form first.
+**4.2 `[House]` Ship in an order that never breaks the live pair.** A new response field is optional until the Worker that sends it is deployed. A removed one stops being read first. A new enum value reaches the screens before the Worker sends it. A tighter request rule reaches the form first.

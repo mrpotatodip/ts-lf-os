@@ -59,6 +59,14 @@ export default defineConfig({
   },
   overrides: [
     // -----
+    // TanStack Router types the app by augmenting its `Register` interface,
+    // which a `type` cannot do.
+    // -----
+    {
+      files: ["apps/*/src/router.tsx"],
+      rules: { "typescript/consistent-type-definitions": "off" },
+    },
+    // -----
     // A module's handlers and queries return effects and never run one
     // (Effect 4).
     // -----
@@ -69,6 +77,44 @@ export default defineConfig({
         "anti-slop-effect/no-run-effect-in-effect-layers": "error",
         "anti-slop-effect/require-effect-return-type": "error",
       },
+    },
+    // -----
+    // The shared runner is the one file that runs an effect (Effect 3.1).
+    // -----
+    {
+      files: ["apps/dashboard/src/lib/effect-runner.ts"],
+      rules: { "anti-slop-effect/no-effect-run-outside-runner": "off" },
+    },
+    // -----
+    // The web apps (React 8.1). A Worker's entry and a route of the Hono API
+    // are read by their default export.
+    // -----
+    {
+      files: ["apps/*/src/**"],
+      plugins: ["typescript", "unicorn", "oxc", "promise", "node", "react", "jsx-a11y", "import"],
+      rules: {
+        "react/react-in-jsx-scope": "off",
+        "import/no-default-export": "error",
+        "no-restricted-imports": [
+          "error",
+          {
+            patterns: [FORBID_DEEP_IMPORT],
+            paths: [
+              {
+                name: "react",
+                importNames: ["useEffect", "useLayoutEffect", "useInsertionEffect"],
+                message: "Derive during render or act in the event handler (React 5.1).",
+              },
+              { name: "hono/client", message: "Parse answers with a contract, not the RPC client (Hono JS 2.3)." },
+            ],
+          },
+        ],
+      },
+    },
+    {
+      files: ["apps/*/src/server.ts", "apps/dashboard/src/modules/*/index.ts", "apps/dashboard/src/modules/*/api/*.ts"],
+      plugins: ["import"],
+      rules: { "import/no-default-export": "off" },
     },
     {
       files: ["**/__tests__/**"],

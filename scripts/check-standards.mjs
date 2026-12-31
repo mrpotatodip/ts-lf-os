@@ -14,11 +14,7 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 // Rules for code that does not exist yet (the file says so at the top).
-const SKIPPED_DOCS = new Set(
-  ["contracts", "database", "effect", "env", "hono", "react", "shared-packages", "worker-frontend"].map(
-    (scope) => `docs/standards/${scope}.md`,
-  ),
-);
+const SKIPPED_DOCS = new Set(["env", "shared-packages"].map((scope) => `docs/standards/${scope}.md`));
 
 const EXAMPLES = new Set();
 

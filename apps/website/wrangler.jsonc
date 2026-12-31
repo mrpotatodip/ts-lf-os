@@ -1,0 +1,26 @@
+{
+  "name": "ts-lf-os-website",
+  "main": "src/server.ts",
+  "compatibility_date": "2026-09-15",
+  // node-postgres uses Node's APIs.
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  // Local dev. The id is a placeholder; the local string is the pglite server of `pnpm --filter @repo/db dev`.
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "00000000000000000000000000000000",
+      "localConnectionString": "postgres://postgres:postgres@127.0.0.1:54329/postgres",
+    },
+  ],
+  // Bindings are not inherited: each environment names its own. Replace each placeholder id with the
+  // Hyperdrive config of that environment's Neon database before its first deploy.
+  "env": {
+    "test": {
+      "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "11111111111111111111111111111111" }],
+    },
+    "live": {
+      "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "22222222222222222222222222222222" }],
+    },
+  },
+}

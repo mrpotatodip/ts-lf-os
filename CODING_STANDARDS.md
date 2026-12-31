@@ -18,7 +18,7 @@ Reviewers read [General](docs/standards/general.md) and the scope files that mat
 
 Each scope is its own file under `docs/standards/` with one top-level `#` heading, and every section heading inside it starts with the scope name. Add a new scope as its own file and a row in this table.
 
-Every scope except General is copied from elise-os and still names its files, tenants and modules. Follow the pattern, not the names. Fit a file to this repo when the first code in its scope lands, and remove it from `SKIPPED_DOCS` in the same change.
+Env and Shared packages are copied from elise-os and still name its files, tenants and modules. Follow the pattern, not the names. Fit a file to this repo when the first code in its scope lands, and remove it from `SKIPPED_DOCS` in the same change.
 
 A rule that names a file or a function names one that exists. `scripts/check-standards.mjs` runs in `pnpm check` and the pre-commit hook. A name that is only an example goes on the script's `EXAMPLES` list.
 

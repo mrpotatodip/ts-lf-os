@@ -1,0 +1,7 @@
+import { onConnection } from "@repo/db";
+
+import type { AppDeps, Bindings } from "#/app";
+
+export const depsFromEnv = (env: Bindings): AppDeps => ({
+  db: (run) => onConnection(env.HYPERDRIVE.connectionString, run),
+});

@@ -1,10 +1,10 @@
 # Effect
 
-**Covers:** any file that builds or runs an `Effect`, and `apps/elise-pos-api/src/lib/effect-runner.ts`, which holds the shared error tags and the runner.
+**Covers:** any file that builds or runs an `Effect`, and `apps/dashboard/src/lib/effect-runner.ts`, which holds the shared error tags and the runner.
 
-**Doesn't cover:** code that doesn't import `effect`, such as `@repo/db`, the core and the modules. It follows its own scope.
+**Doesn't cover:** code that doesn't import `effect`, such as `@repo/db` and the website. It follows its own scope.
 
-Ported from ts-elise-lab (ADR 0004). elise-os runs Effect 4 everywhere. Check the v4 docs (`/docs/v4/`) before copying an example.
+Effect 4 is in use. Check the v4 docs (`/docs/v4/`) before copying an example.
 
 | # | Section |
 |---|---|
@@ -31,7 +31,7 @@ Ported from ts-elise-lab (ADR 0004). elise-os runs Effect 4 everywhere. Check th
 
 **2.1 `[Lint]` Every expected error is a tagged class** made with `Data.TaggedError`, and the class name is the tag (`anti-slop-effect/require-tagged-error-name`). Fail with `return yield* new Tag()` (`anti-slop-effect/require-return-yield-error`).
 
-**2.2 `[House]` The runner file holds a small, shared set of tags:** `NotFound`, `Refused` (a 4xx with its code and message) and `DbError` (keeps its `cause`). A new tag joins only when the boundary must handle it differently, and it breaks the `switch` in `toAppError` until mapped.
+**2.2 `[House]` The runner file holds a small, shared set of tags:** `Refused` (a status with its code and message) and `DbError` (keeps its `cause`). A new tag joins only when the boundary must handle it differently, and it breaks the `switch` in `toAppError` until mapped.
 
 **2.3 `[Lint]` Handle errors by tag** with `Effect.catchTag`, never catch them all (`anti-slop-effect/no-effect-catch-all`).
 
@@ -57,4 +57,4 @@ Ported from ts-elise-lab (ADR 0004). elise-os runs Effect 4 everywhere. Check th
 
 **4.3 `[Lint]` A service never runs an effect** (`anti-slop-effect/no-run-effect-in-effect-layers`).
 
-**4.4 `[House]` Pass dependencies as arguments** (`AppDeps`, `tx`, the staff context). No `Layer` or `Context.Service` until many effects need one, so a test passes a stub with no module mocking.
+**4.4 `[House]` Pass dependencies as arguments** (`AppDeps`, `tx`). No `Layer` or `Context.Service` until many effects need one, so a test passes a stub with no module mocking.
