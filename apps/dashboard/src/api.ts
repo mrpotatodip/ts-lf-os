@@ -5,6 +5,7 @@ import { AppError } from "#/lib/errors";
 import admin from "#/modules/admin";
 import emailVerification from "#/modules/email-verification";
 import health from "#/modules/health";
+import links from "#/modules/links";
 import session from "#/modules/session";
 import signUp from "#/modules/sign-up";
 import type { AppEnv } from "#/types/app-env";
@@ -25,6 +26,7 @@ export const buildApi = (resolveDeps: (env: Bindings) => AppDeps) => {
   api.route("/admin", admin);
   api.route("/email-verification", emailVerification);
   api.route("/health", health);
+  api.route("/pages", links);
   api.route("/session", session);
   api.route("/sign-up", signUp);
 

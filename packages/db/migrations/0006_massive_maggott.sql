@@ -1,0 +1,1 @@
+ALTER TABLE "links" ADD COLUMN "hidden" boolean DEFAULT false NOT NULL;

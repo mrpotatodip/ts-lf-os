@@ -29,6 +29,7 @@ const deps: AppDeps = {
       sent.push({ to, subject, text });
     },
   },
+  websiteUrl: "unused",
 };
 const worker = buildWorker(
   () => new Response("page"),
@@ -46,6 +47,7 @@ const post = async (path: string, body: Record<string, string>, headers: Record<
       HYPERDRIVE: { connectionString: "unused" },
       EMAIL: { send: () => Promise.resolve({ messageId: "unused" }) },
       DASHBOARD_URL: ORIGIN,
+      WEBSITE_URL: "unused",
       AUTH_SECRET: "unused",
       FIREBASE_SCRYPT_SIGNER_KEY: "unused",
       FIREBASE_SCRYPT_SALT_SEPARATOR: "unused",

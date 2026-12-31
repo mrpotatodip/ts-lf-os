@@ -55,7 +55,7 @@ describe("the Link move", () => {
         startsAt: new Date("2026-01-02T03:04:05.000Z"),
         endsAt: null,
       },
-      { position: 1, size: 2, type: "link", label: "", image: "", url: "", animation: "none", startsAt: null },
+      { position: 1, size: 2, type: "link", label: "", image: "", url: "", animation: "none", hidden: false },
     ]);
   });
 });

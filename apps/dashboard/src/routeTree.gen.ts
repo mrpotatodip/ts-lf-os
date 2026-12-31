@@ -14,6 +14,7 @@ import { Route as DbRouteImport } from './routes/db'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as VerifyEmailRouteImport } from './routes/verify-email'
+import { Route as DbContentRouteImport } from './routes/db_.content'
 import { Route as DbAdminAdminSearchRouteImport } from './routes/db_.admin.admin-search'
 
 const IndexRoute = IndexRouteImport.update({
@@ -41,6 +42,11 @@ const VerifyEmailRoute = VerifyEmailRouteImport.update({
   path: '/verify-email',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DbContentRoute = DbContentRouteImport.update({
+  id: '/db_/content',
+  path: '/db/content',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DbAdminAdminSearchRoute = DbAdminAdminSearchRouteImport.update({
   id: '/db_/admin/admin-search',
   path: '/db/admin/admin-search',
@@ -53,6 +59,7 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/verify-email': typeof VerifyEmailRoute
+  '/db/content': typeof DbContentRoute
   '/db/admin/admin-search': typeof DbAdminAdminSearchRoute
 }
 export interface FileRoutesByTo {
@@ -61,6 +68,7 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/verify-email': typeof VerifyEmailRoute
+  '/db/content': typeof DbContentRoute
   '/db/admin/admin-search': typeof DbAdminAdminSearchRoute
 }
 export interface FileRoutesById {
@@ -70,6 +78,7 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/verify-email': typeof VerifyEmailRoute
+  '/db_/content': typeof DbContentRoute
   '/db_/admin/admin-search': typeof DbAdminAdminSearchRoute
 }
 export interface FileRouteTypes {
@@ -80,6 +89,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/register'
     | '/verify-email'
+    | '/db/content'
     | '/db/admin/admin-search'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -88,6 +98,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/register'
     | '/verify-email'
+    | '/db/content'
     | '/db/admin/admin-search'
   id:
     | '__root__'
@@ -96,6 +107,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/register'
     | '/verify-email'
+    | '/db_/content'
     | '/db_/admin/admin-search'
   fileRoutesById: FileRoutesById
 }
@@ -105,6 +117,7 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   RegisterRoute: typeof RegisterRoute
   VerifyEmailRoute: typeof VerifyEmailRoute
+  DbContentRoute: typeof DbContentRoute
   DbAdminAdminSearchRoute: typeof DbAdminAdminSearchRoute
 }
 
@@ -145,6 +158,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VerifyEmailRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/db_/content': {
+      id: '/db_/content'
+      path: '/db/content'
+      fullPath: '/db/content'
+      preLoaderRoute: typeof DbContentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/db_/admin/admin-search': {
       id: '/db_/admin/admin-search'
       path: '/db/admin/admin-search'
@@ -161,6 +181,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   RegisterRoute: RegisterRoute,
   VerifyEmailRoute: VerifyEmailRoute,
+  DbContentRoute: DbContentRoute,
   DbAdminAdminSearchRoute: DbAdminAdminSearchRoute,
 }
 export const routeTree = rootRouteImport

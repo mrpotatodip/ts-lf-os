@@ -1,4 +1,4 @@
-import { index, integer, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
+import { boolean, index, integer, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
 
 import { pages } from "./page.ts";
 
@@ -22,6 +22,7 @@ export const links = pgTable(
     animation: text().notNull().default("none"),
     startsAt: timestamp({ withTimezone: true }),
     endsAt: timestamp({ withTimezone: true }),
+    hidden: boolean().notNull().default(false),
   },
   (table) => [index("links_page_position").on(table.pageId, table.position)],
 );

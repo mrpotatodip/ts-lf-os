@@ -41,6 +41,7 @@ const deps: AppDeps = {
     firebaseScrypt: SAMPLE,
     sendEmail: () => Promise.resolve(),
   },
+  websiteUrl: "unused",
 };
 const worker = buildWorker(
   () => new Response("page"),
@@ -58,6 +59,7 @@ const call = async (method: string, path: string, cookie = "", body?: string, or
       HYPERDRIVE: { connectionString: "unused" },
       EMAIL: { send: () => Promise.resolve({ messageId: "unused" }) },
       DASHBOARD_URL: ORIGIN,
+      WEBSITE_URL: "unused",
       AUTH_SECRET: "unused",
       FIREBASE_SCRYPT_SIGNER_KEY: "unused",
       FIREBASE_SCRYPT_SALT_SEPARATOR: "unused",

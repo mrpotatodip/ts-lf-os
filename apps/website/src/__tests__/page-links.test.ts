@@ -196,6 +196,7 @@ describe("Links on a Page", () => {
     ["over", "link", { endsAt: past }],
     ["over", "text", { endsAt: past }],
     ["not yet started", "mallow", { startsAt: future }],
+    ["switched off", "link", { hidden: true }],
   ])("sends nothing about a block that is %s (%s)", async (state, type, times) => {
     const username = `link-hidden-${type}-${state.replaceAll(" ", "-")}`;
     await addPage(username, [{ type, label: "Fixture hidden", ...times }]);

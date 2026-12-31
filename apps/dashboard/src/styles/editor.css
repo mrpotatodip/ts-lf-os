@@ -1,0 +1,137 @@
+.editor {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.editor header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.editor-columns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.editor-panel {
+  width: 360px;
+}
+
+.editor button,
+.editor input,
+.editor select,
+.editor textarea {
+  padding: 6px 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+  font: inherit;
+}
+
+.editor-list {
+  padding: 0;
+  list-style: none;
+}
+
+.editor-list li {
+  margin-bottom: 8px;
+  padding: 8px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.editor-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.editor .editor-name {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  border: 0;
+  text-align: left;
+  cursor: grab;
+}
+
+.editor-name img {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.editor-name span {
+  overflow-wrap: anywhere;
+}
+
+.editor-hidden {
+  opacity: 0.4;
+}
+
+.editor-form,
+.editor-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.editor-form {
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.editor-form .editor-check {
+  flex-direction: row;
+  align-items: center;
+}
+
+.editor-color {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.editor-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.editor .editor-swatches button {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+}
+
+.editor-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.editor-error {
+  color: #b91c1c;
+}
+
+.editor-preview {
+  flex: 1;
+  min-width: 320px;
+  overflow: auto;
+}
+
+.editor-preview iframe {
+  display: block;
+  width: 1000px;
+  height: 1300px;
+  border: 1px solid #e5e7eb;
+  zoom: 0.6;
+}

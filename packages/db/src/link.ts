@@ -28,6 +28,7 @@ export async function readLinks(db: Db, username: string) {
     .where(
       and(
         eq(sql`lower(${pages.username})`, sql`lower(${username})`),
+        eq(links.hidden, false),
         or(isNull(links.startsAt), lte(links.startsAt, sql`now()`)),
         or(isNull(links.endsAt), gt(links.endsAt, sql`now()`), eq(links.type, "mallow")),
       ),

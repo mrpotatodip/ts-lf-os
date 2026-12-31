@@ -42,6 +42,10 @@ export function linkFields(record: Profile["links"][number]) {
     animation: link.link_animation,
     startsAt: momentOf(link.startsAt),
     endsAt: momentOf(link.endsAt),
+    // -----
+    // The current Page shows every Link, whatever its `online` field says.
+    // -----
+    hidden: false,
   };
   const unreadableTimes = [link.startsAt, link.endsAt].filter((time) => time && !momentOf(time));
   return { fields, stored: link.link, address, unreadableTimes };

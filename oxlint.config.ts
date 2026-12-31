@@ -137,5 +137,15 @@ export default defineConfig({
         ],
       },
     },
+    // -----
+    // The editor's preview frames the public website, which is another origin,
+    // so `allow-same-origin` cannot reach the dashboard. Without it the framed
+    // Page cannot load its own scripts and would not look as it does to a visitor.
+    // -----
+    {
+      files: ["apps/dashboard/src/modules/editor/components/editor-preview.tsx"],
+      plugins: ["react"],
+      rules: { "react/iframe-missing-sandbox": "off" },
+    },
   ],
 });

@@ -1,6 +1,8 @@
 export * from "./admin.ts";
+export * from "./arrange-links.ts";
 export * from "./connect.ts";
 export * from "./database.ts";
+export * from "./edit-link.ts";
 export * from "./health.ts";
 export * from "./import-account.ts";
 export * from "./import-invite-code.ts";
@@ -8,6 +10,8 @@ export * from "./import-page.ts";
 export * from "./import-pro.ts";
 export * from "./invite-code.ts";
 export * from "./link.ts";
+export * from "./own-page.ts";
+export * from "./owns-page.ts";
 export * from "./page.ts";
 export * from "./password-hash.ts";
 export * from "./schema/index.ts";

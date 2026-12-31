@@ -1,5 +1,5 @@
 {
-  "id": "354ab176-6d84-496f-a31a-7e488c64ccde",
+  "id": "4390c774-8f4a-4ebf-a53c-97a32e2edbb6",
   "prevId": "b1a02029-5c7c-4386-ab26-360e5e5e2864",
   "version": "7",
   "dialect": "postgresql",
@@ -613,6 +613,13 @@
           "type": "timestamp with time zone",
           "primaryKey": false,
           "notNull": false
+        },
+        "hidden": {
+          "name": "hidden",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
         }
       },
       "indexes": {
@@ -702,13 +709,6 @@
           "notNull": true,
           "default": "''"
         },
-        "tags": {
-          "name": "tags",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "''"
-        },
         "avatar_images": {
           "name": "avatar_images",
           "type": "text[]",
@@ -729,13 +729,6 @@
           "primaryKey": false,
           "notNull": true,
           "default": "'light'"
-        },
-        "screen": {
-          "name": "screen",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "'live'"
         },
         "background_color": {
           "name": "background_color",
@@ -868,10 +861,6 @@
         "pages_theme_known": {
           "name": "pages_theme_known",
           "value": "\"pages\".\"theme\" in ('light', 'dark')"
-        },
-        "pages_screen_known": {
-          "name": "pages_screen_known",
-          "value": "\"pages\".\"screen\" in ('live', 'preview')"
         }
       },
       "isRLSEnabled": false
