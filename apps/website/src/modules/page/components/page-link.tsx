@@ -1,12 +1,13 @@
-import type { Link } from "@repo/contracts";
+import type { Link, PageFont } from "@repo/contracts";
 
+import { fontClass } from "../utils/font-class";
 import { linkSizeClass } from "../utils/link-size-class";
 import { PageLinkCountdown } from "./page-link-countdown";
 import { PageLinkImage } from "./page-link-image";
 
-type PageLinkProps = { link: Link; loadedAt: string };
+type PageLinkProps = { link: Link; font: PageFont; loadedAt: string };
 
-export function PageLink({ link, loadedAt }: PageLinkProps) {
+export function PageLink({ link, font, loadedAt }: PageLinkProps) {
   const sizeClass = linkSizeClass(link.size);
   if (!sizeClass) return null;
 
@@ -50,7 +51,10 @@ export function PageLink({ link, loadedAt }: PageLinkProps) {
           </div>
         )}
         <section className="absolute bottom-0 py-2 text-black dark:text-white">
-          <h2 style={{ color: link.labelColor }} className="boxLabel scroll-m-20 font-extrabold tracking-wider">
+          <h2
+            style={{ color: link.labelColor }}
+            className={`boxLabel scroll-m-20 tracking-wider ${fontClass(font, "font-extrabold")}`}
+          >
             {link.label}
           </h2>
           {isMallow ? (
@@ -58,7 +62,7 @@ export function PageLink({ link, loadedAt }: PageLinkProps) {
           ) : (
             <p
               style={{ color: link.descriptionColor }}
-              className="boxDescription scroll-m-20 text-[70%] leading-normal font-light tracking-wider"
+              className={`boxDescription scroll-m-20 text-[70%] leading-normal tracking-wider ${fontClass(font, "font-light")}`}
             >
               {link.description}
             </p>

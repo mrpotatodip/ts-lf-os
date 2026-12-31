@@ -4,4 +4,5 @@ import type { AppDeps, Bindings } from "#/app";
 
 export const depsFromEnv = (env: Bindings): AppDeps => ({
   db: (run) => onConnection(env.HYPERDRIVE.connectionString, run),
+  analyticsId: env.LYNKFIRE_ANALYTICS_ID,
 });

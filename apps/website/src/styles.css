@@ -1,8 +1,15 @@
 @import "tailwindcss";
 
+@source "../../../packages/contracts/src/page";
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
+  --font-OpenSans: "Open Sans", sans-serif;
+  --font-Profile_Playfair: "Playfair Display", serif;
+  --font-Profile_SpaceMono: "Space Mono", monospace;
+  --font-Profile_Montserrat: "Montserrat", sans-serif;
+  --font-Profile_Silkscreen: "Silkscreen", sans-serif;
   --animate-heartbeat: heartbeat 1.5s ease-in-out infinite;
 
   @keyframes heartbeat {

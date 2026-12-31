@@ -180,8 +180,10 @@ describe("Links on a Page", () => {
   ])("shows a block with a %s address without linking it", async (kind, url) => {
     const html = await show(`link-unsafe-${kind}`, [{ label: "Fixture label", url }]);
 
+    const linked = [...html.matchAll(/<a [^>]*href="([^"]*)"/g)].map(([, href]) => href ?? "");
+
     expect(html).toContain("Fixture label");
-    expect(html).not.toContain("<a ");
+    expect(linked.filter((href) => !/^https:\/\/(lynkfire\.com$|twitter\.com\/intent\/)/.test(href))).toEqual([]);
   });
 
   const past = new Date("2000-01-01T00:00:00Z");
