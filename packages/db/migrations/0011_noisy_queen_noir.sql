@@ -1,0 +1,2 @@
+ALTER TABLE "pages" ADD COLUMN "is_primary" boolean DEFAULT false NOT NULL;--> statement-breakpoint
+CREATE UNIQUE INDEX "pages_one_primary_each_account" ON "pages" USING btree ("account_id") WHERE "pages"."is_primary";

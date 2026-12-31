@@ -63,7 +63,7 @@ async function insertAccount(db: Db, id: string, request: SignUp): Promise<void>
 export async function insertFirstPage(db: Db, accountId: string, username: string): Promise<void> {
   const [page] = await db
     .insert(pages)
-    .values({ accountId, username, displayName: username })
+    .values({ accountId, username, displayName: username, isPrimary: true })
     .onConflictDoNothing()
     .returning({ id: pages.id });
   if (!page) throw new Refusal("username-taken");

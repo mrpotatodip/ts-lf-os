@@ -16,7 +16,7 @@ export async function copyPage(db: Db, sourcePageId: string, username: string): 
     const { id: _id, createdAt: _createdAt, ...design } = source;
     const [added] = await tx
       .insert(pages)
-      .values({ ...design, username, displayName: username, tag: `@${username}` })
+      .values({ ...design, username, displayName: username, tag: `@${username}`, isPrimary: false })
       .onConflictDoNothing()
       .returning({ id: pages.id });
     if (!added) return "username-taken";

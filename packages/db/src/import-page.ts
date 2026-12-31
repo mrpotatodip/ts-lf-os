@@ -1,6 +1,6 @@
 import { isDeepStrictEqual } from "node:util";
 
-import { asc, eq, sql } from "drizzle-orm";
+import { and, asc, eq, ne, sql } from "drizzle-orm";
 
 import type { Db } from "./database.ts";
 import { links, pages } from "./schema/index.ts";
@@ -22,11 +22,12 @@ export async function importPage(db: Db, imported: ImportedPage): Promise<PageOu
       .select()
       .from(pages)
       .where(eq(sql`lower(${pages.username})`, sql`lower(${row.username})`));
+    if (existing && existing.accountId !== row.accountId) return "username-taken";
+    if (row.isPrimary) await unmarkPrimary(tx, row.accountId, row.username);
     if (!existing) {
       await insertLinks(tx, await insertPage(tx, row), linkList);
       return "created";
     }
-    if (existing.accountId !== row.accountId) return "username-taken";
 
     const { id, createdAt: _createdAt, ...stored } = existing;
     const samePage = isDeepStrictEqual(stored, row);
@@ -38,6 +39,14 @@ export async function importPage(db: Db, imported: ImportedPage): Promise<PageOu
     }
     return samePage && sameLinks ? "unchanged" : "updated";
   });
+}
+
+async function unmarkPrimary(db: Db, accountId: string, keptUsername: string): Promise<void> {
+  const others = ne(sql`lower(${pages.username})`, sql`lower(${keptUsername})`);
+  await db
+    .update(pages)
+    .set({ isPrimary: false })
+    .where(and(eq(pages.accountId, accountId), eq(pages.isPrimary, true), others));
 }
 
 async function insertPage(db: Db, row: PageRow): Promise<string> {

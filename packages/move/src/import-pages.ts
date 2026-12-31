@@ -59,7 +59,7 @@ export async function importPages(db: Db, exportText: string, resolutionsText = 
     const username = targets.get(source);
     if (username === undefined) continue;
     const { page, links } = pageFields(accountId, username, profile);
-    const outcome = await importPage(db, page);
+    const outcome = await importPage(db, { ...page, isPrimary: source === accounts.get(accountId) });
     if (outcome === "username-taken") {
       report.failures.push({ collection: "Profile", id: source, reason: "Username belongs to another Account" });
       continue;

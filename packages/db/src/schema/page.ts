@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { check, jsonb, pgTable, text, timestamp, uniqueIndex, uuid } from "drizzle-orm/pg-core";
+import { boolean, check, jsonb, pgTable, text, timestamp, uniqueIndex, uuid } from "drizzle-orm/pg-core";
 
 type StoredFont = { family?: string; weight?: string; style?: string };
 
@@ -35,10 +35,14 @@ export const pages = pgTable(
     mallowUsername: text().notNull().default(""),
     dripWallet: text().notNull().default(""),
     dripUsername: text().notNull().default(""),
+    isPrimary: boolean().notNull().default(false),
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
   },
   (table) => [
     uniqueIndex("pages_username_lower_unique").on(sql`lower(${table.username})`),
+    uniqueIndex("pages_one_primary_each_account")
+      .on(table.accountId)
+      .where(sql`${table.isPrimary}`),
     check("pages_theme_known", sql`${table.theme} in ('light', 'dark')`),
     check("pages_screen_known", sql`${table.screen} in ('live', 'preview')`),
   ],

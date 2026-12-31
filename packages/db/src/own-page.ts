@@ -1,4 +1,4 @@
-import { asc, eq } from "drizzle-orm";
+import { asc, desc, eq } from "drizzle-orm";
 
 import type { Db } from "./database.ts";
 import { pages } from "./schema/index.ts";
@@ -8,5 +8,5 @@ export async function listOwnPages(db: Db, accountId: string) {
     .select({ id: pages.id, username: pages.username })
     .from(pages)
     .where(eq(pages.accountId, accountId))
-    .orderBy(asc(pages.createdAt));
+    .orderBy(desc(pages.isPrimary), asc(pages.createdAt));
 }

@@ -123,7 +123,14 @@ beforeAll(async () => {
   if (!owner) throw new Error("No Account");
   const [page] = await db
     .insert(schema.pages)
-    .values({ accountId: owner.id, username: "AnaFixture", displayName: "Ana Fixture", tag: "@ana", ...DESIGN })
+    .values({
+      accountId: owner.id,
+      username: "AnaFixture",
+      displayName: "Ana Fixture",
+      tag: "@ana",
+      isPrimary: true,
+      ...DESIGN,
+    })
     .returning({ id: schema.pages.id });
   if (!page) throw new Error("No Page was added");
   anaPage = page.id;
