@@ -1,25 +1,21 @@
-import { useRouter } from "@tanstack/react-router";
 import { type FormEvent, useState } from "react";
 
-import { createLink, deleteLink, orderLinks, updateLink } from "../api";
+import {
+  addLinkImages,
+  createLink,
+  deleteLink,
+  orderLinks,
+  removeLinkImage,
+  resetLinkImage,
+  setLinkImage,
+  updateLink,
+} from "../api";
 import { linkBody } from "../utils/link-form";
-
-const FAILED = "Something went wrong. Please try again.";
+import { useSaving } from "./use-saving";
 
 export function useLinkChanges(pageId: string) {
-  const router = useRouter();
-  const [failure, setFailure] = useState<string | null>(null);
   const [editing, setEditing] = useState<string | null>(null);
-  const [isSaving, setSaving] = useState(false);
-  const [version, setVersion] = useState(0);
-
-  const change = async (request: () => Promise<string | null>) => {
-    setSaving(true);
-    setFailure(await request().catch(() => FAILED));
-    await router.invalidate();
-    setVersion((current) => current + 1);
-    setSaving(false);
-  };
+  const { failure, isSaving, version, change } = useSaving();
 
   return {
     failure,
@@ -41,6 +37,10 @@ export function useLinkChanges(pageId: string) {
     setHidden: (linkId: string, hidden: boolean) => change(() => updateLink(pageId, linkId, { hidden })),
     remove: (linkId: string) => change(() => deleteLink(pageId, linkId)),
     reorder: (order: string[]) => change(() => orderLinks(pageId, order)),
+    setImage: (linkId: string, file: File) => change(() => setLinkImage(pageId, linkId, file)),
+    resetImage: (linkId: string) => change(() => resetLinkImage(pageId, linkId)),
+    addImages: (linkId: string, files: File[]) => change(() => addLinkImages(pageId, linkId, files)),
+    removeImage: (linkId: string, address: string) => change(() => removeLinkImage(pageId, linkId, address)),
   };
 }
 

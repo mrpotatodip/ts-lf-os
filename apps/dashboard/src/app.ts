@@ -4,11 +4,22 @@ import { buildApi } from "#/api";
 import type { AuthSettings } from "#/lib/auth";
 import type { EmailBinding } from "#/lib/email";
 
-export type AppDeps = { readonly db: OnDb; readonly auth: AuthSettings; readonly websiteUrl: string };
+export type ImageBucket = {
+  put(key: string, value: ArrayBuffer, options: { httpMetadata: { contentType: string } }): Promise<object | null>;
+  delete(key: string): Promise<void>;
+};
+
+export type AppDeps = {
+  readonly db: OnDb;
+  readonly auth: AuthSettings;
+  readonly websiteUrl: string;
+  readonly images: ImageBucket;
+};
 
 export type Bindings = {
   HYPERDRIVE: { readonly connectionString: string };
   EMAIL: EmailBinding;
+  IMAGES: ImageBucket;
   DASHBOARD_URL: string;
   WEBSITE_URL: string;
   AUTH_SECRET: string;

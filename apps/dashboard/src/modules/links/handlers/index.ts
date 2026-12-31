@@ -1,4 +1,3 @@
-export * from "./check-own-page";
 export * from "./create-link";
 export * from "./list-links";
 export * from "./list-pages";

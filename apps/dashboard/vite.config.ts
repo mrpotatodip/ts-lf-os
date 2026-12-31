@@ -5,5 +5,9 @@ import { defineConfig } from "vite";
 
 export default defineConfig({
   resolve: { tsconfigPaths: true },
-  plugins: [cloudflare({ viteEnvironment: { name: "ssr" } }), tanstackStart(), viteReact()],
+  plugins: [
+    cloudflare({ viteEnvironment: { name: "ssr" }, persistState: { path: "../../.wrangler/state" } }),
+    tanstackStart(),
+    viteReact(),
+  ],
 });

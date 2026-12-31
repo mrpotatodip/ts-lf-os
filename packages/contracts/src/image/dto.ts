@@ -1,0 +1,14 @@
+import { z } from "zod";
+
+export const ImageKeySchema = z.string().regex(/^pages\/[\da-f-]{36}\/[\w-]+\.(?:jpg|png|gif|webp)$/);
+
+export const PageImageSlotSchema = z.enum(["avatar", "cover"]);
+
+export const PageImagesSchema = z.object({ avatar: z.string().array(), cover: z.string().array() });
+
+export const RemoveImageBodySchema = z.object({ address: z.string().min(1) });
+
+export type ImageKey = z.infer<typeof ImageKeySchema>;
+export type PageImageSlot = z.infer<typeof PageImageSlotSchema>;
+export type PageImages = z.infer<typeof PageImagesSchema>;
+export type RemoveImageBody = z.infer<typeof RemoveImageBodySchema>;

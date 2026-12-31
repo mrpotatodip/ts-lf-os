@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { LinkChanges } from "../hooks";
 import { moveItem } from "../utils/move-item";
 import { EditorLinkForm } from "./editor-link-form";
+import { EditorLinkImages } from "./editor-link-images";
 
 type EditorLinkListProps = { links: EditorLink[]; site: string; changes: LinkChanges };
 
@@ -53,13 +54,16 @@ export function EditorLinkList({ links, site, changes }: EditorLinkListProps) {
               </button>
             </div>
             {changes.editing === link.id ? (
-              <EditorLinkForm
-                key={JSON.stringify(link)}
-                link={link}
-                isSaving={changes.isSaving}
-                onSave={changes.save(link.id)}
-                onCancel={() => changes.edit(null)}
-              />
+              <>
+                {link.type === "section" ? null : <EditorLinkImages link={link} site={site} changes={changes} />}
+                <EditorLinkForm
+                  key={JSON.stringify({ ...link, image: "", images: [] })}
+                  link={link}
+                  isSaving={changes.isSaving}
+                  onSave={changes.save(link.id)}
+                  onCancel={() => changes.edit(null)}
+                />
+              </>
             ) : null}
           </li>
         );

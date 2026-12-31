@@ -8,10 +8,13 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import { buildWorker } from "#/app";
 
+import { noImages } from "./no-images";
+
 const migrationsFolder = fileURLToPath(new URL("../../../../packages/db/migrations", import.meta.url));
 const env = {
   HYPERDRIVE: { connectionString: "unused" },
   EMAIL: { send: () => Promise.resolve({ messageId: "unused" }) },
+  IMAGES: noImages,
   DASHBOARD_URL: "unused",
   WEBSITE_URL: "unused",
   AUTH_SECRET: "unused",
@@ -32,7 +35,10 @@ const client = new PGlite();
 const db = drizzle(client, { schema, casing: "snake_case" });
 
 const get = (onDb: OnDb, url: string) =>
-  buildWorker(page, () => ({ db: onDb, auth, websiteUrl: "unused" }))(new Request(`http://localhost${url}`), env);
+  buildWorker(page, () => ({ db: onDb, auth, websiteUrl: "unused", images: noImages }))(
+    new Request(`http://localhost${url}`),
+    env,
+  );
 
 beforeAll(async () => {
   await migrate(db, { migrationsFolder });

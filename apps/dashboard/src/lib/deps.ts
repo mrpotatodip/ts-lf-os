@@ -6,6 +6,7 @@ import { sendEmailOn } from "#/lib/email";
 export const depsFromEnv = (env: Bindings): AppDeps => ({
   db: (run) => onConnection(env.HYPERDRIVE.connectionString, run),
   websiteUrl: env.WEBSITE_URL,
+  images: env.IMAGES,
   auth: {
     url: env.DASHBOARD_URL,
     secret: env.AUTH_SECRET,

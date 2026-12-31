@@ -2,9 +2,13 @@ import { Hono } from "hono";
 
 import type { AppDeps, Bindings } from "#/app";
 import { AppError } from "#/lib/errors";
+import { requireOwnOrigin } from "#/lib/origin";
+import { requireAccount } from "#/lib/require-account";
+import { requireOwnPage } from "#/lib/require-own-page";
 import admin from "#/modules/admin";
 import emailVerification from "#/modules/email-verification";
 import health from "#/modules/health";
+import images from "#/modules/images";
 import links from "#/modules/links";
 import session from "#/modules/session";
 import signUp from "#/modules/sign-up";
@@ -26,6 +30,9 @@ export const buildApi = (resolveDeps: (env: Bindings) => AppDeps) => {
   api.route("/admin", admin);
   api.route("/email-verification", emailVerification);
   api.route("/health", health);
+  api.use("/pages/*", requireOwnOrigin, requireAccount);
+  api.use("/pages/:pageId/*", requireOwnPage);
+  api.route("/pages", images);
   api.route("/pages", links);
   api.route("/session", session);
   api.route("/sign-up", signUp);
