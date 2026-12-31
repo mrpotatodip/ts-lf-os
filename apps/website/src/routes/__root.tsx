@@ -1,7 +1,7 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
-import { PageNotFound } from "#/modules/page";
+import { PageError, PageNotFound } from "#/modules/page";
 import styles from "#/styles.css?url";
 
 export const Route = createRootRoute({
@@ -16,6 +16,7 @@ export const Route = createRootRoute({
   shellComponent: RootDocument,
   component: Outlet,
   notFoundComponent: PageNotFound,
+  errorComponent: PageError,
 });
 
 function RootDocument({ children }: { children: ReactNode }) {

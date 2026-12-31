@@ -14,14 +14,22 @@ import { pickImage } from "../utils/pick-image";
 
 const DEFAULT_AVATAR = "/default/default-avatar.png";
 
+// -----
+// The router sends an error's message to the browser, so a database error is
+// replaced before it leaves the server.
+// -----
+const unreadable = (): never => {
+  throw new Error("The Page cannot be read");
+};
+
 export const fetchPage = createServerFn({ method: "GET" })
   .validator(z.string())
   .handler(async ({ data: username, context }) => {
     if (!context) throw new Error("The request has no dependencies");
     const { db, analyticsId }: AppDeps = context;
-    const page = await db((open) => readPage(open, username));
+    const page = await db((open) => readPage(open, username)).catch(unreadable);
     if (!page) throw notFound();
-    const links = await db((open) => readLinks(open, username));
+    const links = await db((open) => readLinks(open, username)).catch(unreadable);
     return PageSchema.parse({
       ...page,
       previewImage: PageImageSchema.catch(DEFAULT_AVATAR).parse(page.avatarImages[0] ?? DEFAULT_AVATAR),
