@@ -60,7 +60,7 @@ async function insertAccount(db: Db, id: string, request: SignUp): Promise<void>
   await db.insert(account).values({ id, userId: id, accountId: id, providerId: "credential", password: passwordHash });
 }
 
-export async function insertFirstPage(db: Db, accountId: string, username: string): Promise<void> {
+export async function insertFirstPage(db: Db, accountId: string, username: string): Promise<string> {
   const [page] = await db
     .insert(pages)
     .values({ accountId, username, displayName: username, isPrimary: true })
@@ -68,6 +68,31 @@ export async function insertFirstPage(db: Db, accountId: string, username: strin
     .returning({ id: pages.id });
   if (!page) throw new Refusal("username-taken");
   await db.insert(links).values(firstLinks(page.id));
+  return page.id;
+}
+
+export type FirstPageOutcome = { readonly id: string } | "has-page" | "username-taken";
+
+// -----
+// A moved Account can have no Page. It gets the one a new Account starts with,
+// tagged as the current app tags it.
+// -----
+export async function addFirstPage(db: Db, accountId: string, username: string): Promise<FirstPageOutcome> {
+  try {
+    return await db.transaction(async (tx) => {
+      const [own] = await tx.select({ id: pages.id }).from(pages).where(eq(pages.accountId, accountId)).limit(1);
+      if (own) return "has-page";
+      const id = await insertFirstPage(tx, accountId, username);
+      await tx
+        .update(pages)
+        .set({ tag: `@${username}` })
+        .where(eq(pages.id, id));
+      return { id };
+    });
+  } catch (error) {
+    if (error instanceof Refusal && error.reason === "username-taken") return "username-taken";
+    throw error;
+  }
 }
 
 export async function signUp(db: Db, request: SignUp): Promise<SignUpOutcome> {

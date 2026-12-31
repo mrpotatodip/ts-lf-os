@@ -10,7 +10,9 @@ export const Route = createFileRoute("/db")({
   validateSearch: z.object({ page: z.string().optional().catch(undefined) }),
   search: { middlewares: [retainSearchParams(["page"])] },
   beforeLoad: async () => {
-    if (!(await readSession())) throw redirect({ to: "/login" });
+    const session = await readSession();
+    if (!session) throw redirect({ to: "/login" });
+    return { session };
   },
   loaderDeps: ({ search }) => ({ page: search.page }),
   loader: ({ deps }) => readPageImages(deps.page),

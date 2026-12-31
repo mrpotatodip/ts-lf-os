@@ -35,6 +35,15 @@ export const NewUsernameSchema = z
       .refine((name) => !RESERVED_USERNAMES.has(name), "That Username is not allowed"),
   );
 
+// -----
+// A Username the Account already holds keeps its spelling, capitals included.
+// -----
+export const KeptUsernameSchema = z
+  .string()
+  .max(50)
+  .regex(/^[\w-]+$/)
+  .refine((name) => !RESERVED_USERNAMES.has(name.toLowerCase()));
+
 const PASSWORD_LENGTH = "Use a password of 8 to 128 characters";
 
 export const NewPasswordSchema = z.string().min(8, PASSWORD_LENGTH).max(128, PASSWORD_LENGTH);

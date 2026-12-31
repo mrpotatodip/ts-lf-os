@@ -1,7 +1,12 @@
 import { asc, desc, eq } from "drizzle-orm";
 
 import type { Db } from "./database.ts";
-import { pages } from "./schema/index.ts";
+import { pages, user } from "./schema/index.ts";
+
+export async function readAccountName(db: Db, accountId: string): Promise<string> {
+  const [row] = await db.select({ name: user.name }).from(user).where(eq(user.id, accountId));
+  return row?.name ?? "";
+}
 
 export async function listOwnPages(db: Db, accountId: string) {
   return db

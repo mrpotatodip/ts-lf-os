@@ -94,7 +94,7 @@ describe("sign-in", () => {
     const answer = await signIn("Ana@Example.com", PASSWORD);
 
     expect(answer.status).toBe(201);
-    expect(answer.body).toStrictEqual({ data: { email: "ana@example.com" }, error: null });
+    expect(answer.body).toStrictEqual({ data: { email: "ana@example.com", name: "" }, error: null });
     expect(answer.headers.get("set-cookie")).toMatch(/HttpOnly/u);
   });
 
