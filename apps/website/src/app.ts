@@ -5,7 +5,7 @@ export type AppDeps = { readonly db: OnDb };
 
 export type Bindings = { HYPERDRIVE: { readonly connectionString: string } };
 
-export type RenderPage = (request: Request) => Response | Promise<Response>;
+export type RenderPage = (request: Request, deps: AppDeps) => Response | Promise<Response>;
 
 const UNAVAILABLE = { code: "DATABASE_UNAVAILABLE", message: "The database cannot be read" };
 
@@ -26,5 +26,5 @@ export const buildWorker =
     if (request.method === "GET" && new URL(request.url).pathname === "/-/health") {
       return answerHealth(resolveDeps(env).db);
     }
-    return renderPage(request);
+    return renderPage(request, resolveDeps(env));
   };

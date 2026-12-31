@@ -1,6 +1,9 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
+import { PageNotFound } from "#/modules/page";
+import styles from "#/styles.css?url";
+
 export const Route = createRootRoute({
   head: () => ({
     meta: [
@@ -8,10 +11,11 @@ export const Route = createRootRoute({
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Lynkfire" },
     ],
+    links: [{ rel: "stylesheet", href: styles }],
   }),
   shellComponent: RootDocument,
   component: Outlet,
-  notFoundComponent: NotFound,
+  notFoundComponent: PageNotFound,
 });
 
 function RootDocument({ children }: { children: ReactNode }) {
@@ -26,8 +30,4 @@ function RootDocument({ children }: { children: ReactNode }) {
       </body>
     </html>
   );
-}
-
-function NotFound() {
-  return <p>Page not found</p>;
 }

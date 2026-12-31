@@ -12,8 +12,15 @@
     {
       "idx": 1,
       "version": "7",
-      "when": 1798685740511,
-      "tag": "0001_accounts",
+      "when": 1798685951763,
+      "tag": "0001_pages",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798686156687,
+      "tag": "0002_accounts",
       "breakpoints": true
     }
   ]
