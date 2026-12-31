@@ -8,6 +8,13 @@
       "when": 1798685251299,
       "tag": "0000_health_checks",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798685951763,
+      "tag": "0001_pages",
+      "breakpoints": true
     }
   ]
 }

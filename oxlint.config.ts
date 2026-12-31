@@ -59,11 +59,11 @@ export default defineConfig({
   },
   overrides: [
     // -----
-    // TanStack Router types the app by augmenting its `Register` interface,
-    // which a `type` cannot do.
+    // TanStack Router and Start type the app by augmenting their `Register`
+    // interface, which a `type` cannot do.
     // -----
     {
-      files: ["apps/*/src/router.tsx"],
+      files: ["apps/*/src/router.tsx", "apps/website/src/lib/render-page.ts"],
       rules: { "typescript/consistent-type-definitions": "off" },
     },
     // -----
