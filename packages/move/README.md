@@ -17,8 +17,60 @@ Scripts that move data from the current app to Neon. They are safe to run again.
    The script only reads. It writes a new file, readable by you only, and refuses to overwrite one.
 4. Move the Accounts: `pnpm --filter @repo/move accounts <auth.json> <connection-string>`.
 5. Move the Pages: `pnpm --filter @repo/move pages <firestore.json> <connection-string> [resolutions.json]`.
+6. Estimate the image copy: `pnpm --filter @repo/move images estimate <settings.json>`. Show the result to the owner and get an answer.
+7. Copy the images: `pnpm --filter @repo/move images copy <settings.json>`.
 
 A script exits with 1 when something was left out. Read its report.
+
+## The images
+
+The settings file holds keys. Keep it outside this repo, readable by you only (`chmod 600`):
+
+```json
+{
+  "connectionString": "",
+  "firebaseBucket": "",
+  "r2AccountId": "",
+  "r2Bucket": "",
+  "r2AccessKeyId": "",
+  "r2SecretAccessKey": ""
+}
+```
+
+- `firebaseBucket` is the bucket's name, without `gs://`.
+- The R2 keys come from an R2 API token with Object Read & Write on that one bucket.
+- The script gets Google access tokens from `gcloud auth print-access-token`, so sign in with `gcloud auth login` as someone who may list and read the bucket. It only reads from Google.
+
+`estimate` lists both buckets and reads the database. It downloads and writes nothing. `copy` copies every image in the Firebase bucket, also one no Page shows, then rewrites the stored addresses. After a stop or a failure, run it again: it downloads only what R2 does not hold, and a changed file gets a new key.
+
+The report holds Usernames and file addresses, so keep it outside this repo.
+
+| Key | Meaning |
+|---|---|
+| `files`, `toDownload`, `shownByNoPage` | Estimate: counts and bytes |
+| `egressUsd` | Estimate: the Google egress for `toDownload` |
+| `copied`, `alreadyCopied`, `rewritten` | Counts |
+| `missing` | A Page shows a file the Firebase bucket does not hold |
+| `firebaseAddresses` | An address that still points at Firebase after the copy. A Link's own address is listed and never changed |
+| `skipped` | A file that was not copied: not a JPEG, PNG, GIF or WebP image, or no Page holds or shows it |
+| `failures` | A file that could not be downloaded or stored. Run again |
+
+## Cost of the copy
+
+Worked out on 2026-12-31 from list prices, for 92 GB. `estimate` gives the figure for the real files.
+
+| Cost | Amount |
+|---|---|
+| Google egress, once | about US$10 to US$11 (92 GB as 85.7 or 92 GiB at US$0.12 per GiB) |
+| The same, downloading to Australia | about US$16 to US$17 (US$0.19 per GiB) |
+| Google operations, once | cents: US$0.005 per 1,000 listings, US$0.0004 per 1,000 downloads |
+| R2 uploads and ingress | nothing below 1,000,000 uploads a month |
+| R2 storage, each month | about US$1.23 (82 GB above the free 10 GB at US$0.015), US$1.52 at US$0.0185 |
+| R2 egress | nothing |
+
+A rehearsal into another R2 bucket downloads everything again, so it costs the egress again. R2's US$0.0185 rate applies to new subscriptions from 2027-01-01 and to existing pay-as-you-go ones from 2027-03-15.
+
+Prices: [Google Cloud Storage](https://cloud.google.com/storage/pricing), [Firebase](https://firebase.google.com/pricing) and [R2](https://developers.cloudflare.com/r2/pricing/).
 
 ## The Firestore export file
 
@@ -47,4 +99,4 @@ A key is the Username as exported. A string is the new Username (lowercase lette
 
 ## When to run
 
-The move takes each Page from the export, so it replaces edits made to a moved Page in the new app. Run it for rehearsals and for the final copy, never after the switch. Image addresses are copied as they are, so run the image move again after this one.
+The move takes each Page from the export, so it replaces edits made to a moved Page in the new app. Run it for rehearsals and for the final copy, never after the switch. Image addresses are copied as they are, so run `images copy` again after this one.

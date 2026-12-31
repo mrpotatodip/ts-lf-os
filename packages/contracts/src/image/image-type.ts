@@ -1,4 +1,4 @@
-type ImageType = { readonly extension: string; readonly contentType: string };
+export type ImageType = { readonly extension: string; readonly contentType: string };
 
 const startsWith = (bytes: Uint8Array, signature: string, offset = 0) =>
   [...signature].every((letter, index) => bytes[offset + index] === letter.charCodeAt(0));

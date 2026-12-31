@@ -12,6 +12,7 @@ export * from "./import-pro.ts";
 export * from "./invite-code.ts";
 export * from "./link.ts";
 export * from "./link-image.ts";
+export * from "./move-images.ts";
 export * from "./own-page.ts";
 export * from "./owns-page.ts";
 export * from "./page.ts";

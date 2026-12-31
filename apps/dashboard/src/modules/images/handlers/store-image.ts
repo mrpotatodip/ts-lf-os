@@ -1,10 +1,8 @@
-import { IMAGE_PATH } from "@repo/contracts";
+import { IMAGE_PATH, imageType } from "@repo/contracts";
 import { Effect } from "effect";
 
 import type { AppDeps } from "#/app";
 import { Refused, type StorageError, storageCall } from "#/lib/effect-runner";
-
-import { imageType } from "./image-type";
 
 const UNSUPPORTED = {
   status: 415,

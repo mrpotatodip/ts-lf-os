@@ -13,6 +13,7 @@ Uploaded and moved images are objects in one R2 bucket for each environment. Bot
 - Key: `pages/{pageId}/{name}.{ext}`, where `ext` is `jpg`, `png`, `gif` or `webp`. `ImageKeySchema` in `@repo/contracts` is the rule.
 - `pageId` is the Page the file was uploaded for. A copied Page may show a file under another Page's key.
 - `name` is `{slot}-{random UUID}`. The slots in use are `avatar`, `cover` and `link`. Logo, favicon and background uploads use `logo`, `favicon` and `background`.
+- A moved file's `name` is `{slot}-{UUID from its old path}-{12 characters from its content}`. `pageId` is the Page whose Username names its old folder, else the first Page that shows it.
 - Stored in the database: `/-/images/{key}` (`IMAGE_PATH` and the key). It is relative, so the same rows work on every domain.
 - The object's `httpMetadata.contentType` is set from the file's first bytes. The website answers with it.
 
