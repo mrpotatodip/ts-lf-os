@@ -13,6 +13,8 @@
       "localConnectionString": "postgres://postgres:postgres@127.0.0.1:54329/postgres",
     },
   ],
+  // Uploaded images, served under `/-/images/`. The dashboard writes the same bucket (`docs/images.md`).
+  "r2_buckets": [{ "binding": "IMAGES", "bucket_name": "ts-lf-os-images-local" }],
   // Lynkfire's own Google Analytics ID. Empty loads none.
   "vars": { "LYNKFIRE_ANALYTICS_ID": "" },
   // Bindings and vars are not inherited: each environment names its own. Each id is the Hyperdrive config
@@ -21,10 +23,12 @@
     "test": {
       "vars": { "LYNKFIRE_ANALYTICS_ID": "" },
       "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "c208f75df8d144bdaf528e9e0f3c453d" }],
+      "r2_buckets": [{ "binding": "IMAGES", "bucket_name": "ts-lf-os-images-test" }],
     },
     "live": {
       "vars": { "LYNKFIRE_ANALYTICS_ID": "" },
       "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "e678d487c5304c41846c50ab82175ea4" }],
+      "r2_buckets": [{ "binding": "IMAGES", "bucket_name": "ts-lf-os-images-live" }],
     },
   },
 }

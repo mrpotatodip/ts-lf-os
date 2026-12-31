@@ -10,6 +10,8 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import { type AppDeps, buildWorker } from "#/app";
 
+import { noImages } from "./no-images";
+
 const migrationsFolder = fileURLToPath(new URL("../../../../packages/db/migrations", import.meta.url));
 const ORIGIN = "http://localhost";
 
@@ -30,6 +32,7 @@ const deps: AppDeps = {
     },
   },
   websiteUrl: "unused",
+  images: noImages,
 };
 const worker = buildWorker(
   () => new Response("page"),
@@ -46,6 +49,7 @@ const post = async (path: string, body: Record<string, string>, headers: Record<
     {
       HYPERDRIVE: { connectionString: "unused" },
       EMAIL: { send: () => Promise.resolve({ messageId: "unused" }) },
+      IMAGES: noImages,
       DASHBOARD_URL: ORIGIN,
       WEBSITE_URL: "unused",
       AUTH_SECRET: "unused",

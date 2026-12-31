@@ -11,6 +11,8 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { type AppDeps, buildWorker } from "#/app";
 import { authOn } from "#/lib/auth";
 
+import { noImages } from "./no-images";
+
 const migrationsFolder = fileURLToPath(new URL("../../../../packages/db/migrations", import.meta.url));
 const ORIGIN = "http://localhost";
 
@@ -42,6 +44,7 @@ const deps: AppDeps = {
     sendEmail: () => Promise.resolve(),
   },
   websiteUrl: "unused",
+  images: noImages,
 };
 const worker = buildWorker(
   () => new Response("page"),
@@ -58,6 +61,7 @@ const call = async (method: string, body?: Record<string, string>, headers: Reco
     {
       HYPERDRIVE: { connectionString: "unused" },
       EMAIL: { send: () => Promise.resolve({ messageId: "unused" }) },
+      IMAGES: noImages,
       DASHBOARD_URL: ORIGIN,
       WEBSITE_URL: "unused",
       AUTH_SECRET: "unused",

@@ -16,6 +16,8 @@ import { Route as RegisterRouteImport } from './routes/register'
 import { Route as VerifyEmailRouteImport } from './routes/verify-email'
 import { Route as DbContentRouteImport } from './routes/db_.content'
 import { Route as DbAdminAdminSearchRouteImport } from './routes/db_.admin.admin-search'
+import { Route as DbPageUploadAvatarMultiRouteImport } from './routes/db_.page.upload-avatar-multi'
+import { Route as DbPageUploadCoverMultiRouteImport } from './routes/db_.page.upload-cover-multi'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,6 +54,16 @@ const DbAdminAdminSearchRoute = DbAdminAdminSearchRouteImport.update({
   path: '/db/admin/admin-search',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DbPageUploadAvatarMultiRoute = DbPageUploadAvatarMultiRouteImport.update({
+  id: '/db_/page/upload-avatar-multi',
+  path: '/db/page/upload-avatar-multi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DbPageUploadCoverMultiRoute = DbPageUploadCoverMultiRouteImport.update({
+  id: '/db_/page/upload-cover-multi',
+  path: '/db/page/upload-cover-multi',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -61,6 +73,8 @@ export interface FileRoutesByFullPath {
   '/verify-email': typeof VerifyEmailRoute
   '/db/content': typeof DbContentRoute
   '/db/admin/admin-search': typeof DbAdminAdminSearchRoute
+  '/db/page/upload-avatar-multi': typeof DbPageUploadAvatarMultiRoute
+  '/db/page/upload-cover-multi': typeof DbPageUploadCoverMultiRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -70,6 +84,8 @@ export interface FileRoutesByTo {
   '/verify-email': typeof VerifyEmailRoute
   '/db/content': typeof DbContentRoute
   '/db/admin/admin-search': typeof DbAdminAdminSearchRoute
+  '/db/page/upload-avatar-multi': typeof DbPageUploadAvatarMultiRoute
+  '/db/page/upload-cover-multi': typeof DbPageUploadCoverMultiRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -80,6 +96,8 @@ export interface FileRoutesById {
   '/verify-email': typeof VerifyEmailRoute
   '/db_/content': typeof DbContentRoute
   '/db_/admin/admin-search': typeof DbAdminAdminSearchRoute
+  '/db_/page/upload-avatar-multi': typeof DbPageUploadAvatarMultiRoute
+  '/db_/page/upload-cover-multi': typeof DbPageUploadCoverMultiRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -91,6 +109,8 @@ export interface FileRouteTypes {
     | '/verify-email'
     | '/db/content'
     | '/db/admin/admin-search'
+    | '/db/page/upload-avatar-multi'
+    | '/db/page/upload-cover-multi'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -100,6 +120,8 @@ export interface FileRouteTypes {
     | '/verify-email'
     | '/db/content'
     | '/db/admin/admin-search'
+    | '/db/page/upload-avatar-multi'
+    | '/db/page/upload-cover-multi'
   id:
     | '__root__'
     | '/'
@@ -109,6 +131,8 @@ export interface FileRouteTypes {
     | '/verify-email'
     | '/db_/content'
     | '/db_/admin/admin-search'
+    | '/db_/page/upload-avatar-multi'
+    | '/db_/page/upload-cover-multi'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -119,6 +143,8 @@ export interface RootRouteChildren {
   VerifyEmailRoute: typeof VerifyEmailRoute
   DbContentRoute: typeof DbContentRoute
   DbAdminAdminSearchRoute: typeof DbAdminAdminSearchRoute
+  DbPageUploadAvatarMultiRoute: typeof DbPageUploadAvatarMultiRoute
+  DbPageUploadCoverMultiRoute: typeof DbPageUploadCoverMultiRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -172,6 +198,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DbAdminAdminSearchRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/db_/page/upload-avatar-multi': {
+      id: '/db_/page/upload-avatar-multi'
+      path: '/db/page/upload-avatar-multi'
+      fullPath: '/db/page/upload-avatar-multi'
+      preLoaderRoute: typeof DbPageUploadAvatarMultiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/db_/page/upload-cover-multi': {
+      id: '/db_/page/upload-cover-multi'
+      path: '/db/page/upload-cover-multi'
+      fullPath: '/db/page/upload-cover-multi'
+      preLoaderRoute: typeof DbPageUploadCoverMultiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -183,6 +223,8 @@ const rootRouteChildren: RootRouteChildren = {
   VerifyEmailRoute: VerifyEmailRoute,
   DbContentRoute: DbContentRoute,
   DbAdminAdminSearchRoute: DbAdminAdminSearchRoute,
+  DbPageUploadAvatarMultiRoute: DbPageUploadAvatarMultiRoute,
+  DbPageUploadCoverMultiRoute: DbPageUploadCoverMultiRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

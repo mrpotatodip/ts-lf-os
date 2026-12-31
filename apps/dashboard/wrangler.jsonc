@@ -16,6 +16,9 @@
       "localConnectionString": "postgres://postgres:postgres@127.0.0.1:54329/postgres",
     },
   ],
+  // Uploaded images. Locally a simulated bucket under `.wrangler/`, shared with the website, which serves
+  // them. The key layout is in `docs/images.md`.
+  "r2_buckets": [{ "binding": "IMAGES", "bucket_name": "ts-lf-os-images-local" }],
   // Email Service. Locally nothing is sent: the message is printed and saved to a file.
   "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["noreply@lynkfire.com"] }],
   // Bindings are not inherited: each environment names its own. Each id is the Hyperdrive config of that
@@ -23,11 +26,13 @@
   "env": {
     "test": {
       "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "c208f75df8d144bdaf528e9e0f3c453d" }],
+      "r2_buckets": [{ "binding": "IMAGES", "bucket_name": "ts-lf-os-images-test" }],
       "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["noreply@lynkfire.com"] }],
     },
     "live": {
       "vars": { "DASHBOARD_URL": "https://dashboard.lynkfire.com", "WEBSITE_URL": "https://lynkfire.com" },
       "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "e678d487c5304c41846c50ab82175ea4" }],
+      "r2_buckets": [{ "binding": "IMAGES", "bucket_name": "ts-lf-os-images-live" }],
       "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["noreply@lynkfire.com"] }],
     },
   },

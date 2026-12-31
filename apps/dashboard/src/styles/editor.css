@@ -122,6 +122,38 @@
   color: #b91c1c;
 }
 
+.editor-images {
+  margin-top: 12px;
+}
+
+.editor-thumbnails {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+}
+
+.editor .editor-thumbnails li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+}
+
+.editor-thumbnails img {
+  width: 80px;
+  height: 80px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.editor-upload {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
 .editor-preview {
   flex: 1;
   min-width: 320px;

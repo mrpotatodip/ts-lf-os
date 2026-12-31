@@ -11,6 +11,8 @@ import { z } from "zod";
 
 import { type AppDeps, buildWorker } from "#/app";
 
+import { noImages } from "./no-images";
+
 const migrationsFolder = fileURLToPath(new URL("../../../../packages/db/migrations", import.meta.url));
 const ORIGIN = "http://localhost";
 const WEBSITE = "http://website.localhost";
@@ -43,6 +45,7 @@ const deps: AppDeps = {
     sendEmail: () => Promise.resolve(),
   },
   websiteUrl: WEBSITE,
+  images: noImages,
 };
 const worker = buildWorker(
   () => new Response("page"),
@@ -51,6 +54,7 @@ const worker = buildWorker(
 const env = {
   HYPERDRIVE: { connectionString: "unused" },
   EMAIL: { send: () => Promise.resolve({ messageId: "unused" }) },
+  IMAGES: noImages,
   DASHBOARD_URL: ORIGIN,
   WEBSITE_URL: WEBSITE,
   AUTH_SECRET: "unused",
