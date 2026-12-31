@@ -1,0 +1,35 @@
+{
+  "name": "ts-lf-os",
+  "packageManager": "pnpm@10.13.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --recursive --parallel --if-present dev",
+    "build": "pnpm --recursive --if-present build",
+    "check": "node scripts/check.mjs",
+    "lint": "oxlint --no-error-on-unmatched-pattern apps packages",
+    "env:check": "node scripts/env-schema.mjs check",
+    "typecheck": "pnpm --recursive --if-present typecheck",
+    "test": "pnpm --recursive --if-present test",
+    "format": "oxfmt --write \"**/*.{ts,tsx,js,mjs,css}\"",
+    "format:check": "oxfmt --check \"**/*.{ts,tsx,js,mjs,css}\"",
+    "lint:branch": "node scripts/lint-branch-name.mjs",
+    "standards:check": "node scripts/check-standards.mjs",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@oxlint/plugins": "1.79.0",
+    "husky": "^9.1.7",
+    "oxfmt": "0.80.0",
+    "oxlint": "1.79.0",
+    "typescript": "^5.4.5",
+    "varlock": "1.26.0",
+    "vitest": "^4.1.7"
+  },
+  "pnpm": {
+    "overrides": {
+      "drizzle-orm": "0.45.2",
+      "zod": "4.4.3"
+    }
+  }
+}
