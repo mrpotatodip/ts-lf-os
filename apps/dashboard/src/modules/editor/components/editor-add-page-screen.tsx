@@ -8,7 +8,7 @@ import { EditorPanelHeader } from "./editor-panel-header";
 const route = getRouteApi("/db/pro/add-profile");
 
 export function EditorAddPageScreen() {
-  const { page, design } = route.useLoaderData();
+  const { pages, page, design } = route.useLoaderData();
 
   if (!page || !design) return <DashboardWorkspace section="pro" />;
 
@@ -18,7 +18,7 @@ export function EditorAddPageScreen() {
         title="New Profile"
         subtitle="Adding new profile will replicate your existing profile setup."
       />
-      <EditorAddPageForm key={page.id} page={page} isPro={design.isPro} />
+      <EditorAddPageForm pages={pages} isPro={design.isPro} />
     </DashboardWorkspace>
   );
 }
