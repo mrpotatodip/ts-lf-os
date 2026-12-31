@@ -1,6 +1,7 @@
 export * from "./admin.ts";
 export * from "./arrange-links.ts";
 export * from "./connect.ts";
+export * from "./copy-page.ts";
 export * from "./database.ts";
 export * from "./design.ts";
 export * from "./edit-link.ts";

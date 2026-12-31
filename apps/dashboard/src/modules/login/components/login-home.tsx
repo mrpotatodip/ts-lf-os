@@ -12,7 +12,7 @@ export function LoginHome() {
       <a href="/db/pro/upload-logo">Logo</a> <a href="/db/pro/upload-favicon">Favicon</a>{" "}
       <a href="/db/pro/meta-tags">Page details</a> <a href="/db/pro/fonts-username">Username Font</a>{" "}
       <a href="/db/pro/fonts-bio">Bio Font</a> <a href="/db/pro/fonts-links">Links Font</a>{" "}
-      <a href="/db/pro/google-analytics-4">Google Analytics 4</a>
+      <a href="/db/pro/google-analytics-4">Google Analytics 4</a> <a href="/db/pro/add-profile">Add Page</a>
       <LoginSignOut />
     </main>
   );

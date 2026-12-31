@@ -6,6 +6,7 @@ import { useSaving } from "../hooks";
 import { designBody } from "../utils/design-body";
 import { type DesignSection, EditorDesignFields } from "./editor-design-fields";
 import { EditorPreview } from "./editor-preview";
+import { EditorProOnly } from "./editor-pro-only";
 import { EditorSingleImage, type ImageSection } from "./editor-single-image";
 
 type EditorDesignPanelProps = {
@@ -43,13 +44,7 @@ export function EditorDesignPanel({ section, page, design }: EditorDesignPanelPr
           </p>
         ) : null}
         {PRO_SECTIONS.has(section) && !design.isPro ? (
-          <p>
-            You need a{" "}
-            <a href="https://www.patreon.com/lynkfire" target="_blank" rel="noreferrer">
-              Pro Account
-            </a>{" "}
-            to use this feature.
-          </p>
+          <EditorProOnly />
         ) : section === "background" || section === "logo" || section === "favicon" ? (
           <EditorSingleImage section={section} page={page} design={design} isSaving={isSaving} change={change} />
         ) : (

@@ -1,3 +1,4 @@
+export * from "./editor-add-page-screen";
 export * from "./editor-design-screen";
 export * from "./editor-images-screen";
 export * from "./editor-screen";

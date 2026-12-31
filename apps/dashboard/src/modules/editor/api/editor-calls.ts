@@ -43,6 +43,18 @@ export async function createLink(pageId: string) {
   return { addedId: AddedAnswerSchema.parse(await response.json()).data.id, failure: null };
 }
 
+const CopiedAnswerSchema = z.object({ data: OwnPageListItemSchema });
+
+export async function copyPage(sourcePageId: string, username: string) {
+  const response = await fetch(`/api/pages/${sourcePageId}/copies`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ username }),
+  });
+  if (!response.ok) return { addedId: null, failure: await refusal(response) };
+  return { addedId: CopiedAnswerSchema.parse(await response.json()).data.id, failure: null };
+}
+
 export const updateLink = async (pageId: string, linkId: string, body: UpdateLinkBody) =>
   refusal(await send("PATCH", `/api/pages/${pageId}/links/${linkId}`, body));
 

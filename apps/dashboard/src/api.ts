@@ -11,6 +11,7 @@ import emailVerification from "#/modules/email-verification";
 import health from "#/modules/health";
 import images from "#/modules/images";
 import links from "#/modules/links";
+import pageCopies from "#/modules/page-copies";
 import passwordReset from "#/modules/password-reset";
 import session from "#/modules/session";
 import signUp from "#/modules/sign-up";
@@ -37,6 +38,7 @@ export const buildApi = (resolveDeps: (env: Bindings) => AppDeps) => {
   api.route("/pages", design);
   api.route("/pages", images);
   api.route("/pages", links);
+  api.route("/pages", pageCopies);
   api.route("/password-reset", passwordReset);
   api.route("/session", session);
   api.route("/sign-up", signUp);

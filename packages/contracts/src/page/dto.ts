@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { NewUsernameSchema } from "../sign-up/dto.ts";
+
 export const LinkColorSchema = z.string().regex(/^#(?:[\da-f]{3}){1,2}$/i);
 
 export const LinkUrlSchema = z.url({ protocol: /^(https?|mailto|tel)$/ });
@@ -87,6 +89,9 @@ export const PageSchema = z.object({
   loadedAt: z.iso.datetime(),
 });
 
+export const CopyPageBodySchema = z.object({ username: NewUsernameSchema });
+
+export type CopyPageBody = z.infer<typeof CopyPageBodySchema>;
 export type Link = z.infer<typeof LinkSchema>;
 export type Screen = z.infer<typeof ScreenSchema>;
 export type PageFont = z.infer<typeof PageFontSchema>;

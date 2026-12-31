@@ -26,6 +26,7 @@ import { Route as DbPageThemeRouteImport } from './routes/db_.page.theme'
 import { Route as DbPageUploadAvatarMultiRouteImport } from './routes/db_.page.upload-avatar-multi'
 import { Route as DbPageUploadBackgroundRouteImport } from './routes/db_.page.upload-background'
 import { Route as DbPageUploadCoverMultiRouteImport } from './routes/db_.page.upload-cover-multi'
+import { Route as DbProAddProfileRouteImport } from './routes/db_.pro.add-profile'
 import { Route as DbProFontsBioRouteImport } from './routes/db_.pro.fonts-bio'
 import { Route as DbProFontsLinksRouteImport } from './routes/db_.pro.fonts-links'
 import { Route as DbProFontsUsernameRouteImport } from './routes/db_.pro.fonts-username'
@@ -122,6 +123,11 @@ const DbPageUploadCoverMultiRoute = DbPageUploadCoverMultiRouteImport.update({
   path: '/db/page/upload-cover-multi',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DbProAddProfileRoute = DbProAddProfileRouteImport.update({
+  id: '/db_/pro/add-profile',
+  path: '/db/pro/add-profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DbProFontsBioRoute = DbProFontsBioRouteImport.update({
   id: '/db_/pro/fonts-bio',
   path: '/db/pro/fonts-bio',
@@ -186,6 +192,7 @@ export interface FileRoutesByFullPath {
   '/db/page/upload-avatar-multi': typeof DbPageUploadAvatarMultiRoute
   '/db/page/upload-background': typeof DbPageUploadBackgroundRoute
   '/db/page/upload-cover-multi': typeof DbPageUploadCoverMultiRoute
+  '/db/pro/add-profile': typeof DbProAddProfileRoute
   '/db/pro/fonts-bio': typeof DbProFontsBioRoute
   '/db/pro/fonts-links': typeof DbProFontsLinksRoute
   '/db/pro/fonts-username': typeof DbProFontsUsernameRoute
@@ -214,6 +221,7 @@ export interface FileRoutesByTo {
   '/db/page/upload-avatar-multi': typeof DbPageUploadAvatarMultiRoute
   '/db/page/upload-background': typeof DbPageUploadBackgroundRoute
   '/db/page/upload-cover-multi': typeof DbPageUploadCoverMultiRoute
+  '/db/pro/add-profile': typeof DbProAddProfileRoute
   '/db/pro/fonts-bio': typeof DbProFontsBioRoute
   '/db/pro/fonts-links': typeof DbProFontsLinksRoute
   '/db/pro/fonts-username': typeof DbProFontsUsernameRoute
@@ -243,6 +251,7 @@ export interface FileRoutesById {
   '/db_/page/upload-avatar-multi': typeof DbPageUploadAvatarMultiRoute
   '/db_/page/upload-background': typeof DbPageUploadBackgroundRoute
   '/db_/page/upload-cover-multi': typeof DbPageUploadCoverMultiRoute
+  '/db_/pro/add-profile': typeof DbProAddProfileRoute
   '/db_/pro/fonts-bio': typeof DbProFontsBioRoute
   '/db_/pro/fonts-links': typeof DbProFontsLinksRoute
   '/db_/pro/fonts-username': typeof DbProFontsUsernameRoute
@@ -273,6 +282,7 @@ export interface FileRouteTypes {
     | '/db/page/upload-avatar-multi'
     | '/db/page/upload-background'
     | '/db/page/upload-cover-multi'
+    | '/db/pro/add-profile'
     | '/db/pro/fonts-bio'
     | '/db/pro/fonts-links'
     | '/db/pro/fonts-username'
@@ -301,6 +311,7 @@ export interface FileRouteTypes {
     | '/db/page/upload-avatar-multi'
     | '/db/page/upload-background'
     | '/db/page/upload-cover-multi'
+    | '/db/pro/add-profile'
     | '/db/pro/fonts-bio'
     | '/db/pro/fonts-links'
     | '/db/pro/fonts-username'
@@ -329,6 +340,7 @@ export interface FileRouteTypes {
     | '/db_/page/upload-avatar-multi'
     | '/db_/page/upload-background'
     | '/db_/page/upload-cover-multi'
+    | '/db_/pro/add-profile'
     | '/db_/pro/fonts-bio'
     | '/db_/pro/fonts-links'
     | '/db_/pro/fonts-username'
@@ -358,6 +370,7 @@ export interface RootRouteChildren {
   DbPageUploadAvatarMultiRoute: typeof DbPageUploadAvatarMultiRoute
   DbPageUploadBackgroundRoute: typeof DbPageUploadBackgroundRoute
   DbPageUploadCoverMultiRoute: typeof DbPageUploadCoverMultiRoute
+  DbProAddProfileRoute: typeof DbProAddProfileRoute
   DbProFontsBioRoute: typeof DbProFontsBioRoute
   DbProFontsLinksRoute: typeof DbProFontsLinksRoute
   DbProFontsUsernameRoute: typeof DbProFontsUsernameRoute
@@ -490,6 +503,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DbPageUploadCoverMultiRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/db_/pro/add-profile': {
+      id: '/db_/pro/add-profile'
+      path: '/db/pro/add-profile'
+      fullPath: '/db/pro/add-profile'
+      preLoaderRoute: typeof DbProAddProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/db_/pro/fonts-bio': {
       id: '/db_/pro/fonts-bio'
       path: '/db/pro/fonts-bio'
@@ -574,6 +594,7 @@ const rootRouteChildren: RootRouteChildren = {
   DbPageUploadAvatarMultiRoute: DbPageUploadAvatarMultiRoute,
   DbPageUploadBackgroundRoute: DbPageUploadBackgroundRoute,
   DbPageUploadCoverMultiRoute: DbPageUploadCoverMultiRoute,
+  DbProAddProfileRoute: DbProAddProfileRoute,
   DbProFontsBioRoute: DbProFontsBioRoute,
   DbProFontsLinksRoute: DbProFontsLinksRoute,
   DbProFontsUsernameRoute: DbProFontsUsernameRoute,
