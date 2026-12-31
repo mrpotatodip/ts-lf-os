@@ -78,4 +78,17 @@ describe("the Page move", () => {
       },
     ]);
   });
+
+  it.each([
+    ["url(https://images.example.com/bg.png)", "https://images.example.com/bg.png"],
+    ['url("https://images.example.com/bg.png")', "https://images.example.com/bg.png"],
+    ["url(false)", ""],
+    ["url()", ""],
+  ])("takes the address out of the background %s", async (stored, address) => {
+    const page = { ...ANA_PAGE, css: { bg: { backgroundColor: "", backgroundImage: stored } } };
+
+    await importPages(moved.db, exportOf({ Profile: { AnaArt: page } }));
+
+    expect(await moved.pages()).toMatchObject([{ backgroundImage: address }]);
+  });
 });
