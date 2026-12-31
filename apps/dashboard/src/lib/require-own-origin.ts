@@ -11,6 +11,8 @@ import type { AppEnv } from "#/types/app-env";
 export const requireOwnOrigin = createMiddleware<AppEnv>(async (c, next) => {
   const reads = c.req.method === "GET" || c.req.method === "HEAD";
   const own = new URL(c.get("deps").auth.url).origin;
-  if (!reads && c.req.header("origin") !== own) throw new AppError(403, "WRONG_ORIGIN", "Refused");
+  if (!reads && c.req.header("origin") !== own) {
+    throw new AppError(403, "FOREIGN_ORIGIN", "This request came from another site");
+  }
   await next();
 });

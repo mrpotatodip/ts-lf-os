@@ -40,8 +40,15 @@
     {
       "idx": 5,
       "version": "7",
-      "when": 1798690186192,
-      "tag": "0005_neat_exiles",
+      "when": 1798690202240,
+      "tag": "0005_admin_invite_codes",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798690652180,
+      "tag": "0006_massive_maggott",
       "breakpoints": true
     }
   ]

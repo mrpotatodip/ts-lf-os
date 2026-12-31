@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as DbRouteImport } from './routes/db'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as DbContentRouteImport } from './routes/db_.content'
+import { Route as DbAdminAdminSearchRouteImport } from './routes/db_.admin.admin-search'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +35,25 @@ const DbContentRoute = DbContentRouteImport.update({
   path: '/db/content',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DbAdminAdminSearchRoute = DbAdminAdminSearchRouteImport.update({
+  id: '/db_/admin/admin-search',
+  path: '/db/admin/admin-search',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/db': typeof DbRoute
   '/login': typeof LoginRoute
   '/db/content': typeof DbContentRoute
+  '/db/admin/admin-search': typeof DbAdminAdminSearchRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/db': typeof DbRoute
   '/login': typeof LoginRoute
   '/db/content': typeof DbContentRoute
+  '/db/admin/admin-search': typeof DbAdminAdminSearchRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +61,20 @@ export interface FileRoutesById {
   '/db': typeof DbRoute
   '/login': typeof LoginRoute
   '/db_/content': typeof DbContentRoute
+  '/db_/admin/admin-search': typeof DbAdminAdminSearchRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/db' | '/login' | '/db/content'
+  fullPaths: '/' | '/db' | '/login' | '/db/content' | '/db/admin/admin-search'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/db' | '/login' | '/db/content'
-  id: '__root__' | '/' | '/db' | '/login' | '/db_/content'
+  to: '/' | '/db' | '/login' | '/db/content' | '/db/admin/admin-search'
+  id:
+    | '__root__'
+    | '/'
+    | '/db'
+    | '/login'
+    | '/db_/content'
+    | '/db_/admin/admin-search'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +82,7 @@ export interface RootRouteChildren {
   DbRoute: typeof DbRoute
   LoginRoute: typeof LoginRoute
   DbContentRoute: typeof DbContentRoute
+  DbAdminAdminSearchRoute: typeof DbAdminAdminSearchRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -99,6 +115,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DbContentRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/db_/admin/admin-search': {
+      id: '/db_/admin/admin-search'
+      path: '/db/admin/admin-search'
+      fullPath: '/db/admin/admin-search'
+      preLoaderRoute: typeof DbAdminAdminSearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -107,6 +130,7 @@ const rootRouteChildren: RootRouteChildren = {
   DbRoute: DbRoute,
   LoginRoute: LoginRoute,
   DbContentRoute: DbContentRoute,
+  DbAdminAdminSearchRoute: DbAdminAdminSearchRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

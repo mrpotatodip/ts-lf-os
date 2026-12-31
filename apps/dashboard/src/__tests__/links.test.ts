@@ -373,7 +373,7 @@ describe("a request from another origin", () => {
       body: {},
     });
 
-    expect(answer).toMatchObject({ status: 403, body: { error: { code: "WRONG_ORIGIN" } } });
+    expect(answer).toMatchObject({ status: 403, body: { error: { code: "FOREIGN_ORIGIN" } } });
     expect(await labels()).toStrictEqual([]);
   });
 });
