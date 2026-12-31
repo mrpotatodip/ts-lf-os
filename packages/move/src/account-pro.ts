@@ -1,7 +1,6 @@
 import { type Db, importPro } from "@repo/db";
 import { z } from "zod";
 
-import type { Listing } from "./page-owners.ts";
 import type { PageImportReport } from "./report.ts";
 
 const ProSchema = z
@@ -14,35 +13,29 @@ export type OwnedPage = { readonly username: string; readonly accountId: string 
 
 type ProRecords = { [username: string]: z.core.util.JSONType };
 
+export type AccountPro = {
+  readonly accountId: string;
+  readonly username: string;
+  readonly record: z.core.util.JSONType;
+};
+
 // -----
 // Pro is the Account's: it is read from the Account's own first Page. The
-// record of an extra Page is never read.
+// record of an extra Page is never read, so pass the Account's own Pages only.
 // -----
-function firstPages(
-  owned: OwnedPage[],
-  listings: Map<string, Listing>,
-  accounts: Map<string, string>,
-  records: ProRecords,
-) {
-  const own = owned.filter(({ username }) => !listings.has(username) && Object.hasOwn(records, username));
-  const named = own.filter(({ username, accountId }) => username === accounts.get(accountId));
+export function readAccountPros(own: OwnedPage[], accounts: Map<string, string>, records: ProRecords): AccountPro[] {
+  const recorded = own.filter(({ username }) => Object.hasOwn(records, username));
+  const named = recorded.filter(({ username, accountId }) => username === accounts.get(accountId));
   const first = new Map<string, string>();
-  for (const { accountId, username } of [...named, ...own]) {
+  for (const { accountId, username } of [...named, ...recorded]) {
     if (!first.has(accountId)) first.set(accountId, username);
   }
-  return first;
+  return [...first].map(([accountId, username]) => ({ accountId, username, record: records[username] ?? null }));
 }
 
-export async function importAccountPro(
-  db: Db,
-  owned: OwnedPage[],
-  listings: Map<string, Listing>,
-  accounts: Map<string, string>,
-  records: ProRecords,
-  report: PageImportReport,
-) {
-  for (const [accountId, username] of firstPages(owned, listings, accounts, records)) {
-    const { isActive, via } = ProSchema.parse(records[username]);
+export async function importAccountPro(db: Db, pros: AccountPro[], report: PageImportReport) {
+  for (const { accountId, username, record } of pros) {
+    const { isActive, via } = ProSchema.parse(record);
     const known = ViaSchema.safeParse(via);
     if (!known.success) {
       report.notices.push({ collection: "Pro", id: username, reason: `unknown Pro reason "${via}" left as default` });

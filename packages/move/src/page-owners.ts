@@ -23,17 +23,18 @@ export function readListings(roles: { [primary: string]: z.core.util.JSONType })
 // A Page's own record names its owner. Roles is used only when that record
 // names no moved Account, and a disagreement is left for the owner to check.
 // -----
-export function ownerOf(
+export function ownerOf(profileUid: string, listing: Listing | undefined, accounts: Map<string, string>) {
+  if (accounts.has(profileUid)) return profileUid;
+  return listing && accounts.has(listing.uid) ? listing.uid : undefined;
+}
+
+export function noteDisputedListing(
   username: string,
-  profileUid: string,
+  owner: string,
   listing: Listing | undefined,
-  accounts: Map<string, string>,
   report: PageImportReport,
-): string | undefined {
-  if (!accounts.has(profileUid)) return listing && accounts.has(listing.uid) ? listing.uid : undefined;
-  if (listing && listing.uid !== profileUid) {
-    const reason = `lists ${username}, which belongs to another Account`;
-    report.notices.push({ collection: "Roles", id: listing.primary, reason });
-  }
-  return profileUid;
+) {
+  if (!listing || listing.uid === owner) return;
+  const reason = `lists ${username}, which belongs to another Account`;
+  report.notices.push({ collection: "Roles", id: listing.primary, reason });
 }

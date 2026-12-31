@@ -1,11 +1,11 @@
 import { LinkSizeSchema } from "@repo/contracts";
 import { type Db, importPage, readAccountNames } from "@repo/db";
 
-import { importAccountPro } from "./account-pro.ts";
+import { importAccountPro, readAccountPros } from "./account-pro.ts";
 import { parseFirestoreExport, ProfileSchema } from "./firestore-export.ts";
-import { importInviteCodes } from "./invite-codes.ts";
+import { inviteCodeImporter } from "./invite-codes.ts";
 import { pageFields } from "./page-fields.ts";
-import { ownerOf, readListings } from "./page-owners.ts";
+import { noteDisputedListing, ownerOf, readListings } from "./page-owners.ts";
 import { emptyReport, type PageImportReport } from "./report.ts";
 import { planUsernames } from "./usernames.ts";
 
@@ -36,11 +36,13 @@ function readOwnedPages(
       report.failures.push({ collection: "Profile", id: username, reason: "not a Page record" });
       return [];
     }
-    const accountId = ownerOf(username, record.data.uid, listings.get(username), accounts, report);
+    const listing = listings.get(username);
+    const accountId = ownerOf(record.data.uid, listing, accounts);
     if (accountId === undefined) {
       report.failures.push({ collection: "Profile", id: username, reason: "no Account" });
       return [];
     }
+    noteDisputedListing(username, accountId, listing, report);
     return [{ username, accountId, profile: record.data }];
   });
 }
@@ -66,7 +68,8 @@ export async function importPages(db: Db, exportText: string, resolutionsText = 
     report.pages[outcome] += 1;
     reportLinks(report, username, links);
   }
-  await importAccountPro(db, owned, listings, accounts, Pro, report);
-  await importInviteCodes(db, Codes, Referal, accounts, report);
+  const own = owned.filter(({ username }) => !listings.has(username));
+  await importAccountPro(db, readAccountPros(own, accounts, Pro), report);
+  await inviteCodeImporter(db, accounts, report)(Codes, Referal);
   return report;
 }
