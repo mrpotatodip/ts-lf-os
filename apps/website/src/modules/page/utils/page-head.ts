@@ -1,5 +1,7 @@
 import type { Page } from "@repo/contracts";
 
+import { analyticsScripts } from "#/modules/shared";
+
 import { pageAddress, siteAddress } from "./page-address";
 
 const FONT_FILES =
@@ -25,18 +27,6 @@ const previewMeta = (page: Page) => {
     { name: "twitter:title", content: title },
     { name: "twitter:description", content: description },
     { name: "twitter:image", content: image },
-  ];
-};
-
-const analyticsScripts = (ids: Page["analyticsIds"]) => {
-  const [first] = ids;
-  if (!first) return [];
-  const configure = ids.map((id) => `gtag("config",${JSON.stringify(id)});`).join("");
-  return [
-    { src: `https://www.googletagmanager.com/gtag/js?id=${first}`, async: true },
-    {
-      children: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());${configure}`,
-    },
   ];
 };
 

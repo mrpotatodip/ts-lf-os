@@ -12,6 +12,7 @@ export type ImageSource = { get(key: string): Promise<StoredImage | null> };
 export type AppDeps = {
   readonly db: OnDb;
   readonly analyticsId?: string | undefined;
+  readonly homeAnalyticsId?: string | undefined;
   readonly images?: ImageSource | undefined;
 };
 
@@ -19,6 +20,7 @@ export type Bindings = {
   HYPERDRIVE: { readonly connectionString: string };
   IMAGES?: ImageSource;
   LYNKFIRE_ANALYTICS_ID?: string;
+  LYNKFIRE_HOME_ANALYTICS_ID?: string;
 };
 
 export type RenderPage = (request: Request, deps: AppDeps) => Response | Promise<Response>;

@@ -1,8 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { HOME_META, HomeScreen } from "#/modules/home";
+import { fetchHome, HOME_META, HomeScreen } from "#/modules/home";
+import { analyticsScripts } from "#/modules/shared";
 
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: HOME_META }),
+  loader: () => fetchHome(),
+  head: ({ loaderData }) => ({ meta: HOME_META, scripts: analyticsScripts(loaderData?.analyticsIds ?? []) }),
   component: HomeScreen,
 });

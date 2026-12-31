@@ -90,6 +90,18 @@ describe("GET /", () => {
     expect(missing).toEqual([]);
   });
 
+  it("counts visits with the configured Google Analytics ID", async () => {
+    const worker = buildWorker(renderPage, () => ({ db, homeAnalyticsId: "G-HOMEFIXTURE" }));
+    const html = await (await worker(new Request("http://localhost/"), env)).text();
+
+    expect(html).toContain('src="https://www.googletagmanager.com/gtag/js?id=G-HOMEFIXTURE"');
+    expect(html).toContain('gtag("config","G-HOMEFIXTURE");');
+  });
+
+  it("loads no analytics when no ID is configured", async () => {
+    expect(await readHtml()).not.toContain("googletagmanager");
+  });
+
   it("describes the page for search and link previews", async () => {
     const html = await readHtml();
 
