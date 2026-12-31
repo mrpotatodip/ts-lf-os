@@ -13,6 +13,7 @@ export async function readPage(db: Db, username: string) {
       avatarImages: pages.avatarImages,
       coverImages: pages.coverImages,
       theme: pages.theme,
+      screen: pages.screen,
       backgroundColor: pages.backgroundColor,
       backgroundImage: pages.backgroundImage,
       fonts: pages.fonts,

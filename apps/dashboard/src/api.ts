@@ -6,6 +6,7 @@ import { requireOwnOrigin } from "#/lib/origin";
 import { requireAccount } from "#/lib/require-account";
 import { requireOwnPage } from "#/lib/require-own-page";
 import admin from "#/modules/admin";
+import design from "#/modules/design";
 import emailVerification from "#/modules/email-verification";
 import health from "#/modules/health";
 import images from "#/modules/images";
@@ -32,6 +33,7 @@ export const buildApi = (resolveDeps: (env: Bindings) => AppDeps) => {
   api.route("/health", health);
   api.use("/pages/*", requireOwnOrigin, requireAccount);
   api.use("/pages/:pageId/*", requireOwnPage);
+  api.route("/pages", design);
   api.route("/pages", images);
   api.route("/pages", links);
   api.route("/session", session);

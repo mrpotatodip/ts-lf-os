@@ -1,14 +1,14 @@
-import type { Link, PageFont } from "@repo/contracts";
+import type { Link, PageFont, Screen } from "@repo/contracts";
 
 import { fontClass } from "../utils/font-class";
 import { linkSizeClass } from "../utils/link-size-class";
 import { PageLinkCountdown } from "./page-link-countdown";
 import { PageLinkImage } from "./page-link-image";
 
-type PageLinkProps = { link: Link; font: PageFont; loadedAt: string };
+type PageLinkProps = { link: Link; font: PageFont; loadedAt: string; screen: Screen };
 
-export function PageLink({ link, font, loadedAt }: PageLinkProps) {
-  const sizeClass = linkSizeClass(link.size);
+export function PageLink({ link, font, loadedAt, screen }: PageLinkProps) {
+  const sizeClass = linkSizeClass(link.size, screen);
   if (!sizeClass) return null;
 
   const isSection = link.type === "section";
@@ -20,9 +20,7 @@ export function PageLink({ link, font, loadedAt }: PageLinkProps) {
   const animationClass = link.animation === "heartbeat" ? "motion-safe:animate-heartbeat" : "";
 
   return (
-    <section
-      className={`group relative overflow-hidden rounded-2xl text-xl ${sizeClass} ${hoverClass} ${animationClass}`}
-    >
+    <section className={`group relative overflow-hidden rounded-2xl ${sizeClass} ${hoverClass} ${animationClass}`}>
       {isSection ? null : (
         <div className={`h-full ${isStill ? "" : "transition duration-200 ease-linear group-hover:scale-105"}`}>
           <PageLinkImage image={link.image} images={link.images} alt={name} />
