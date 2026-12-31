@@ -40,12 +40,12 @@ const analyticsScripts = (ids: Page["analyticsIds"]) => {
   ];
 };
 
-export const pageHead = (page: Page) => ({
+export const pageHead = (page: Page, isPreview: boolean) => ({
   meta: previewMeta(page),
   links: [
     ...(page.favicon ? [{ rel: "icon", href: page.favicon }] : []),
     { rel: "apple-touch-icon", href: page.avatar },
     { rel: "stylesheet", href: FONT_FILES },
   ],
-  scripts: analyticsScripts(page.analyticsIds),
+  scripts: isPreview ? [] : analyticsScripts(page.analyticsIds),
 });

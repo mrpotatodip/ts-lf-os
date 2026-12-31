@@ -6,8 +6,8 @@
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
   // Secrets are listed in `.env.schema`. Set each with `wrangler secret put <NAME> --env <env>`,
-  // and DASHBOARD_URL the same way for `test`.
-  "vars": { "DASHBOARD_URL": "http://localhost:3101" },
+  // and DASHBOARD_URL and WEBSITE_URL the same way for `test`.
+  "vars": { "DASHBOARD_URL": "http://localhost:3101", "WEBSITE_URL": "http://localhost:3100" },
   // Local dev. The id is a placeholder; the local string is the pglite server of `pnpm --filter @repo/db dev`.
   "hyperdrive": [
     {
@@ -23,7 +23,7 @@
       "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "c208f75df8d144bdaf528e9e0f3c453d" }],
     },
     "live": {
-      "vars": { "DASHBOARD_URL": "https://dashboard.lynkfire.com" },
+      "vars": { "DASHBOARD_URL": "https://dashboard.lynkfire.com", "WEBSITE_URL": "https://lynkfire.com" },
       "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "e678d487c5304c41846c50ab82175ea4" }],
     },
   },

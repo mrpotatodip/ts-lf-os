@@ -3,11 +3,12 @@ import type { OnDb } from "@repo/db";
 import { buildApi } from "#/api";
 import type { AuthSettings } from "#/lib/auth";
 
-export type AppDeps = { readonly db: OnDb; readonly auth: AuthSettings };
+export type AppDeps = { readonly db: OnDb; readonly auth: AuthSettings; readonly websiteUrl: string };
 
 export type Bindings = {
   HYPERDRIVE: { readonly connectionString: string };
   DASHBOARD_URL: string;
+  WEBSITE_URL: string;
   AUTH_SECRET: string;
   FIREBASE_SCRYPT_SIGNER_KEY: string;
   FIREBASE_SCRYPT_SALT_SEPARATOR: string;

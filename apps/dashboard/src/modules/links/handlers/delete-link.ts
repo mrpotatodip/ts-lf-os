@@ -1,0 +1,16 @@
+import { deleteLink } from "@repo/db";
+import { Effect } from "effect";
+import { z } from "zod";
+
+import type { AppDeps } from "#/app";
+import { type DbError, dbQuery, Refused } from "#/lib/effect-runner";
+
+import type { LinkAddress } from "./update-link";
+
+export const deleteLinkSvc = (deps: AppDeps, address: LinkAddress): Effect.Effect<void, DbError | Refused> =>
+  Effect.gen(function* () {
+    const removed =
+      z.uuid().safeParse(address.linkId).success &&
+      (yield* dbQuery(() => deps.db((db) => deleteLink(db, address.pageId, address.linkId))));
+    if (!removed) return yield* new Refused({ status: 404, code: "NOT_FOUND", message: "Not found" });
+  });

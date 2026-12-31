@@ -36,6 +36,7 @@ const HASHED = {
 const deps: AppDeps = {
   db: (run) => run(db),
   auth: { url: ORIGIN, secret: "made-up-secret-of-thirty-two-bytes", firebaseScrypt: SAMPLE },
+  websiteUrl: "unused",
 };
 const worker = buildWorker(
   () => new Response("page"),
@@ -52,6 +53,7 @@ const call = async (method: string, body?: Record<string, string>, headers: Reco
     {
       HYPERDRIVE: { connectionString: "unused" },
       DASHBOARD_URL: ORIGIN,
+      WEBSITE_URL: "unused",
       AUTH_SECRET: "unused",
       FIREBASE_SCRYPT_SIGNER_KEY: "unused",
       FIREBASE_SCRYPT_SALT_SEPARATOR: "unused",

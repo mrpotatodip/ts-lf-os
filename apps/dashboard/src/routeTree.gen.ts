@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DbRouteImport } from './routes/db'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as DbContentRouteImport } from './routes/db_.content'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,35 +29,44 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DbContentRoute = DbContentRouteImport.update({
+  id: '/db_/content',
+  path: '/db/content',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/db': typeof DbRoute
   '/login': typeof LoginRoute
+  '/db/content': typeof DbContentRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/db': typeof DbRoute
   '/login': typeof LoginRoute
+  '/db/content': typeof DbContentRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/db': typeof DbRoute
   '/login': typeof LoginRoute
+  '/db_/content': typeof DbContentRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/db' | '/login'
+  fullPaths: '/' | '/db' | '/login' | '/db/content'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/db' | '/login'
-  id: '__root__' | '/' | '/db' | '/login'
+  to: '/' | '/db' | '/login' | '/db/content'
+  id: '__root__' | '/' | '/db' | '/login' | '/db_/content'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DbRoute: typeof DbRoute
   LoginRoute: typeof LoginRoute
+  DbContentRoute: typeof DbContentRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -82,6 +92,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/db_/content': {
+      id: '/db_/content'
+      path: '/db/content'
+      fullPath: '/db/content'
+      preLoaderRoute: typeof DbContentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -89,6 +106,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DbRoute: DbRoute,
   LoginRoute: LoginRoute,
+  DbContentRoute: DbContentRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -12,6 +12,7 @@ const migrationsFolder = fileURLToPath(new URL("../../../../packages/db/migratio
 const env = {
   HYPERDRIVE: { connectionString: "unused" },
   DASHBOARD_URL: "unused",
+  WEBSITE_URL: "unused",
   AUTH_SECRET: "unused",
   FIREBASE_SCRYPT_SIGNER_KEY: "unused",
   FIREBASE_SCRYPT_SALT_SEPARATOR: "unused",
@@ -29,7 +30,7 @@ const client = new PGlite();
 const db = drizzle(client, { schema, casing: "snake_case" });
 
 const get = (onDb: OnDb, url: string) =>
-  buildWorker(page, () => ({ db: onDb, auth }))(new Request(`http://localhost${url}`), env);
+  buildWorker(page, () => ({ db: onDb, auth, websiteUrl: "unused" }))(new Request(`http://localhost${url}`), env);
 
 beforeAll(async () => {
   await migrate(db, { migrationsFolder });
