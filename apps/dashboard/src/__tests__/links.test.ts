@@ -36,7 +36,12 @@ const HASHED = {
 
 const deps: AppDeps = {
   db: (run) => run(db),
-  auth: { url: ORIGIN, secret: "made-up-secret-of-thirty-two-bytes", firebaseScrypt: SAMPLE },
+  auth: {
+    url: ORIGIN,
+    secret: "made-up-secret-of-thirty-two-bytes",
+    firebaseScrypt: SAMPLE,
+    sendEmail: () => Promise.resolve(),
+  },
   websiteUrl: WEBSITE,
 };
 const worker = buildWorker(
@@ -45,6 +50,7 @@ const worker = buildWorker(
 );
 const env = {
   HYPERDRIVE: { connectionString: "unused" },
+  EMAIL: { send: () => Promise.resolve({ messageId: "unused" }) },
   DASHBOARD_URL: ORIGIN,
   WEBSITE_URL: WEBSITE,
   AUTH_SECRET: "unused",

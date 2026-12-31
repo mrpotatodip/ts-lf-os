@@ -1,7 +1,7 @@
 import { Hono } from "hono";
 
+import { requireOwnOrigin } from "#/lib/origin";
 import { requireAccount } from "#/lib/require-account";
-import { requireOwnOrigin } from "#/lib/require-own-origin";
 import type { AppEnv } from "#/types/app-env";
 
 import { createLink, deleteLink, listLinks, listPages, orderLinks, requireOwnPage, updateLink } from "./api";

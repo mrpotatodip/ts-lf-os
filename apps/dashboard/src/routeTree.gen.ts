@@ -12,6 +12,8 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DbRouteImport } from './routes/db'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as RegisterRouteImport } from './routes/register'
+import { Route as VerifyEmailRouteImport } from './routes/verify-email'
 import { Route as DbContentRouteImport } from './routes/db_.content'
 import { Route as DbAdminAdminSearchRouteImport } from './routes/db_.admin.admin-search'
 
@@ -30,6 +32,16 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VerifyEmailRoute = VerifyEmailRouteImport.update({
+  id: '/verify-email',
+  path: '/verify-email',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DbContentRoute = DbContentRouteImport.update({
   id: '/db_/content',
   path: '/db/content',
@@ -45,6 +57,8 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/db': typeof DbRoute
   '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
+  '/verify-email': typeof VerifyEmailRoute
   '/db/content': typeof DbContentRoute
   '/db/admin/admin-search': typeof DbAdminAdminSearchRoute
 }
@@ -52,6 +66,8 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/db': typeof DbRoute
   '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
+  '/verify-email': typeof VerifyEmailRoute
   '/db/content': typeof DbContentRoute
   '/db/admin/admin-search': typeof DbAdminAdminSearchRoute
 }
@@ -60,19 +76,37 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/db': typeof DbRoute
   '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
+  '/verify-email': typeof VerifyEmailRoute
   '/db_/content': typeof DbContentRoute
   '/db_/admin/admin-search': typeof DbAdminAdminSearchRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/db' | '/login' | '/db/content' | '/db/admin/admin-search'
+  fullPaths:
+    | '/'
+    | '/db'
+    | '/login'
+    | '/register'
+    | '/verify-email'
+    | '/db/content'
+    | '/db/admin/admin-search'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/db' | '/login' | '/db/content' | '/db/admin/admin-search'
+  to:
+    | '/'
+    | '/db'
+    | '/login'
+    | '/register'
+    | '/verify-email'
+    | '/db/content'
+    | '/db/admin/admin-search'
   id:
     | '__root__'
     | '/'
     | '/db'
     | '/login'
+    | '/register'
+    | '/verify-email'
     | '/db_/content'
     | '/db_/admin/admin-search'
   fileRoutesById: FileRoutesById
@@ -81,6 +115,8 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DbRoute: typeof DbRoute
   LoginRoute: typeof LoginRoute
+  RegisterRoute: typeof RegisterRoute
+  VerifyEmailRoute: typeof VerifyEmailRoute
   DbContentRoute: typeof DbContentRoute
   DbAdminAdminSearchRoute: typeof DbAdminAdminSearchRoute
 }
@@ -108,6 +144,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/verify-email': {
+      id: '/verify-email'
+      path: '/verify-email'
+      fullPath: '/verify-email'
+      preLoaderRoute: typeof VerifyEmailRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/db_/content': {
       id: '/db_/content'
       path: '/db/content'
@@ -129,6 +179,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DbRoute: DbRoute,
   LoginRoute: LoginRoute,
+  RegisterRoute: RegisterRoute,
+  VerifyEmailRoute: VerifyEmailRoute,
   DbContentRoute: DbContentRoute,
   DbAdminAdminSearchRoute: DbAdminAdminSearchRoute,
 }

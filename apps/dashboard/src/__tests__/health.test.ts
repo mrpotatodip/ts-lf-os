@@ -11,6 +11,7 @@ import { buildWorker } from "#/app";
 const migrationsFolder = fileURLToPath(new URL("../../../../packages/db/migrations", import.meta.url));
 const env = {
   HYPERDRIVE: { connectionString: "unused" },
+  EMAIL: { send: () => Promise.resolve({ messageId: "unused" }) },
   DASHBOARD_URL: "unused",
   WEBSITE_URL: "unused",
   AUTH_SECRET: "unused",
@@ -23,6 +24,7 @@ const auth = {
   url: "http://localhost",
   secret: "unused",
   firebaseScrypt: { signerKey: "unused", saltSeparator: "unused", rounds: 8, memCost: 14 },
+  sendEmail: () => Promise.resolve(),
 };
 const page = () => new Response("page");
 

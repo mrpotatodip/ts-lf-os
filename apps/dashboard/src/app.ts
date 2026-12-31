@@ -2,11 +2,13 @@ import type { OnDb } from "@repo/db";
 
 import { buildApi } from "#/api";
 import type { AuthSettings } from "#/lib/auth";
+import type { EmailBinding } from "#/lib/email";
 
 export type AppDeps = { readonly db: OnDb; readonly auth: AuthSettings; readonly websiteUrl: string };
 
 export type Bindings = {
   HYPERDRIVE: { readonly connectionString: string };
+  EMAIL: EmailBinding;
   DASHBOARD_URL: string;
   WEBSITE_URL: string;
   AUTH_SECRET: string;
