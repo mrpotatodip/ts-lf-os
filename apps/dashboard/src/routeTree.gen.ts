@@ -25,12 +25,16 @@ import { Route as DbAdminAdminSearchRouteImport } from './routes/db.admin.admin-
 import { Route as DbContentIndexRouteImport } from './routes/db.content.index'
 import { Route as DbPageIndexRouteImport } from './routes/db.page.index'
 import { Route as DbPageAboutMeRouteImport } from './routes/db.page.about-me'
+import { Route as DbPageDeleteAvatarMultiRouteImport } from './routes/db.page.delete-avatar-multi'
+import { Route as DbPageDeleteCoverMultiRouteImport } from './routes/db.page.delete-cover-multi'
 import { Route as DbPageDisplayNameRouteImport } from './routes/db.page.display-name'
 import { Route as DbPageScreenRouteImport } from './routes/db.page.screen'
 import { Route as DbPageStylingBackgroundColorRouteImport } from './routes/db.page.styling-background-color'
 import { Route as DbPageThemeRouteImport } from './routes/db.page.theme'
+import { Route as DbPageUploadAvatarRouteImport } from './routes/db.page.upload-avatar'
 import { Route as DbPageUploadAvatarMultiRouteImport } from './routes/db.page.upload-avatar-multi'
 import { Route as DbPageUploadBackgroundRouteImport } from './routes/db.page.upload-background'
+import { Route as DbPageUploadCoverRouteImport } from './routes/db.page.upload-cover'
 import { Route as DbPageUploadCoverMultiRouteImport } from './routes/db.page.upload-cover-multi'
 import { Route as DbProIndexRouteImport } from './routes/db.pro.index'
 import { Route as DbProAddProfileRouteImport } from './routes/db.pro.add-profile'
@@ -126,6 +130,16 @@ const DbPageAboutMeRoute = DbPageAboutMeRouteImport.update({
   path: '/page/about-me',
   getParentRoute: () => DbRoute,
 } as any)
+const DbPageDeleteAvatarMultiRoute = DbPageDeleteAvatarMultiRouteImport.update({
+  id: '/page/delete-avatar-multi',
+  path: '/page/delete-avatar-multi',
+  getParentRoute: () => DbRoute,
+} as any)
+const DbPageDeleteCoverMultiRoute = DbPageDeleteCoverMultiRouteImport.update({
+  id: '/page/delete-cover-multi',
+  path: '/page/delete-cover-multi',
+  getParentRoute: () => DbRoute,
+} as any)
 const DbPageDisplayNameRoute = DbPageDisplayNameRouteImport.update({
   id: '/page/display-name',
   path: '/page/display-name',
@@ -147,6 +161,11 @@ const DbPageThemeRoute = DbPageThemeRouteImport.update({
   path: '/page/theme',
   getParentRoute: () => DbRoute,
 } as any)
+const DbPageUploadAvatarRoute = DbPageUploadAvatarRouteImport.update({
+  id: '/page/upload-avatar',
+  path: '/page/upload-avatar',
+  getParentRoute: () => DbRoute,
+} as any)
 const DbPageUploadAvatarMultiRoute = DbPageUploadAvatarMultiRouteImport.update({
   id: '/page/upload-avatar-multi',
   path: '/page/upload-avatar-multi',
@@ -155,6 +174,11 @@ const DbPageUploadAvatarMultiRoute = DbPageUploadAvatarMultiRouteImport.update({
 const DbPageUploadBackgroundRoute = DbPageUploadBackgroundRouteImport.update({
   id: '/page/upload-background',
   path: '/page/upload-background',
+  getParentRoute: () => DbRoute,
+} as any)
+const DbPageUploadCoverRoute = DbPageUploadCoverRouteImport.update({
+  id: '/page/upload-cover',
+  path: '/page/upload-cover',
   getParentRoute: () => DbRoute,
 } as any)
 const DbPageUploadCoverMultiRoute = DbPageUploadCoverMultiRouteImport.update({
@@ -242,12 +266,16 @@ export interface FileRoutesByFullPath {
   '/db/': typeof DbIndexRoute
   '/db/admin/admin-search': typeof DbAdminAdminSearchRoute
   '/db/page/about-me': typeof DbPageAboutMeRoute
+  '/db/page/delete-avatar-multi': typeof DbPageDeleteAvatarMultiRoute
+  '/db/page/delete-cover-multi': typeof DbPageDeleteCoverMultiRoute
   '/db/page/display-name': typeof DbPageDisplayNameRoute
   '/db/page/screen': typeof DbPageScreenRoute
   '/db/page/styling-background-color': typeof DbPageStylingBackgroundColorRoute
   '/db/page/theme': typeof DbPageThemeRoute
+  '/db/page/upload-avatar': typeof DbPageUploadAvatarRoute
   '/db/page/upload-avatar-multi': typeof DbPageUploadAvatarMultiRoute
   '/db/page/upload-background': typeof DbPageUploadBackgroundRoute
+  '/db/page/upload-cover': typeof DbPageUploadCoverRoute
   '/db/page/upload-cover-multi': typeof DbPageUploadCoverMultiRoute
   '/db/pro/add-profile': typeof DbProAddProfileRoute
   '/db/pro/fonts-bio': typeof DbProFontsBioRoute
@@ -278,12 +306,16 @@ export interface FileRoutesByTo {
   '/db': typeof DbIndexRoute
   '/db/admin/admin-search': typeof DbAdminAdminSearchRoute
   '/db/page/about-me': typeof DbPageAboutMeRoute
+  '/db/page/delete-avatar-multi': typeof DbPageDeleteAvatarMultiRoute
+  '/db/page/delete-cover-multi': typeof DbPageDeleteCoverMultiRoute
   '/db/page/display-name': typeof DbPageDisplayNameRoute
   '/db/page/screen': typeof DbPageScreenRoute
   '/db/page/styling-background-color': typeof DbPageStylingBackgroundColorRoute
   '/db/page/theme': typeof DbPageThemeRoute
+  '/db/page/upload-avatar': typeof DbPageUploadAvatarRoute
   '/db/page/upload-avatar-multi': typeof DbPageUploadAvatarMultiRoute
   '/db/page/upload-background': typeof DbPageUploadBackgroundRoute
+  '/db/page/upload-cover': typeof DbPageUploadCoverRoute
   '/db/page/upload-cover-multi': typeof DbPageUploadCoverMultiRoute
   '/db/pro/add-profile': typeof DbProAddProfileRoute
   '/db/pro/fonts-bio': typeof DbProFontsBioRoute
@@ -317,12 +349,16 @@ export interface FileRoutesById {
   '/db/': typeof DbIndexRoute
   '/db/admin/admin-search': typeof DbAdminAdminSearchRoute
   '/db/page/about-me': typeof DbPageAboutMeRoute
+  '/db/page/delete-avatar-multi': typeof DbPageDeleteAvatarMultiRoute
+  '/db/page/delete-cover-multi': typeof DbPageDeleteCoverMultiRoute
   '/db/page/display-name': typeof DbPageDisplayNameRoute
   '/db/page/screen': typeof DbPageScreenRoute
   '/db/page/styling-background-color': typeof DbPageStylingBackgroundColorRoute
   '/db/page/theme': typeof DbPageThemeRoute
+  '/db/page/upload-avatar': typeof DbPageUploadAvatarRoute
   '/db/page/upload-avatar-multi': typeof DbPageUploadAvatarMultiRoute
   '/db/page/upload-background': typeof DbPageUploadBackgroundRoute
+  '/db/page/upload-cover': typeof DbPageUploadCoverRoute
   '/db/page/upload-cover-multi': typeof DbPageUploadCoverMultiRoute
   '/db/pro/add-profile': typeof DbProAddProfileRoute
   '/db/pro/fonts-bio': typeof DbProFontsBioRoute
@@ -357,12 +393,16 @@ export interface FileRouteTypes {
     | '/db/'
     | '/db/admin/admin-search'
     | '/db/page/about-me'
+    | '/db/page/delete-avatar-multi'
+    | '/db/page/delete-cover-multi'
     | '/db/page/display-name'
     | '/db/page/screen'
     | '/db/page/styling-background-color'
     | '/db/page/theme'
+    | '/db/page/upload-avatar'
     | '/db/page/upload-avatar-multi'
     | '/db/page/upload-background'
+    | '/db/page/upload-cover'
     | '/db/page/upload-cover-multi'
     | '/db/pro/add-profile'
     | '/db/pro/fonts-bio'
@@ -393,12 +433,16 @@ export interface FileRouteTypes {
     | '/db'
     | '/db/admin/admin-search'
     | '/db/page/about-me'
+    | '/db/page/delete-avatar-multi'
+    | '/db/page/delete-cover-multi'
     | '/db/page/display-name'
     | '/db/page/screen'
     | '/db/page/styling-background-color'
     | '/db/page/theme'
+    | '/db/page/upload-avatar'
     | '/db/page/upload-avatar-multi'
     | '/db/page/upload-background'
+    | '/db/page/upload-cover'
     | '/db/page/upload-cover-multi'
     | '/db/pro/add-profile'
     | '/db/pro/fonts-bio'
@@ -431,12 +475,16 @@ export interface FileRouteTypes {
     | '/db/'
     | '/db/admin/admin-search'
     | '/db/page/about-me'
+    | '/db/page/delete-avatar-multi'
+    | '/db/page/delete-cover-multi'
     | '/db/page/display-name'
     | '/db/page/screen'
     | '/db/page/styling-background-color'
     | '/db/page/theme'
+    | '/db/page/upload-avatar'
     | '/db/page/upload-avatar-multi'
     | '/db/page/upload-background'
+    | '/db/page/upload-cover'
     | '/db/page/upload-cover-multi'
     | '/db/pro/add-profile'
     | '/db/pro/fonts-bio'
@@ -581,6 +629,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DbPageAboutMeRouteImport
       parentRoute: typeof DbRoute
     }
+    '/db/page/delete-avatar-multi': {
+      id: '/db/page/delete-avatar-multi'
+      path: '/page/delete-avatar-multi'
+      fullPath: '/db/page/delete-avatar-multi'
+      preLoaderRoute: typeof DbPageDeleteAvatarMultiRouteImport
+      parentRoute: typeof DbRoute
+    }
+    '/db/page/delete-cover-multi': {
+      id: '/db/page/delete-cover-multi'
+      path: '/page/delete-cover-multi'
+      fullPath: '/db/page/delete-cover-multi'
+      preLoaderRoute: typeof DbPageDeleteCoverMultiRouteImport
+      parentRoute: typeof DbRoute
+    }
     '/db/page/display-name': {
       id: '/db/page/display-name'
       path: '/page/display-name'
@@ -609,6 +671,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DbPageThemeRouteImport
       parentRoute: typeof DbRoute
     }
+    '/db/page/upload-avatar': {
+      id: '/db/page/upload-avatar'
+      path: '/page/upload-avatar'
+      fullPath: '/db/page/upload-avatar'
+      preLoaderRoute: typeof DbPageUploadAvatarRouteImport
+      parentRoute: typeof DbRoute
+    }
     '/db/page/upload-avatar-multi': {
       id: '/db/page/upload-avatar-multi'
       path: '/page/upload-avatar-multi'
@@ -621,6 +690,13 @@ declare module '@tanstack/react-router' {
       path: '/page/upload-background'
       fullPath: '/db/page/upload-background'
       preLoaderRoute: typeof DbPageUploadBackgroundRouteImport
+      parentRoute: typeof DbRoute
+    }
+    '/db/page/upload-cover': {
+      id: '/db/page/upload-cover'
+      path: '/page/upload-cover'
+      fullPath: '/db/page/upload-cover'
+      preLoaderRoute: typeof DbPageUploadCoverRouteImport
       parentRoute: typeof DbRoute
     }
     '/db/page/upload-cover-multi': {
@@ -742,12 +818,16 @@ interface DbRouteChildren {
   DbPreviewRoute: typeof DbPreviewRoute
   DbIndexRoute: typeof DbIndexRoute
   DbPageAboutMeRoute: typeof DbPageAboutMeRoute
+  DbPageDeleteAvatarMultiRoute: typeof DbPageDeleteAvatarMultiRoute
+  DbPageDeleteCoverMultiRoute: typeof DbPageDeleteCoverMultiRoute
   DbPageDisplayNameRoute: typeof DbPageDisplayNameRoute
   DbPageScreenRoute: typeof DbPageScreenRoute
   DbPageStylingBackgroundColorRoute: typeof DbPageStylingBackgroundColorRoute
   DbPageThemeRoute: typeof DbPageThemeRoute
+  DbPageUploadAvatarRoute: typeof DbPageUploadAvatarRoute
   DbPageUploadAvatarMultiRoute: typeof DbPageUploadAvatarMultiRoute
   DbPageUploadBackgroundRoute: typeof DbPageUploadBackgroundRoute
+  DbPageUploadCoverRoute: typeof DbPageUploadCoverRoute
   DbPageUploadCoverMultiRoute: typeof DbPageUploadCoverMultiRoute
   DbProAddProfileRoute: typeof DbProAddProfileRoute
   DbProFontsBioRoute: typeof DbProFontsBioRoute
@@ -771,12 +851,16 @@ const DbRouteChildren: DbRouteChildren = {
   DbPreviewRoute: DbPreviewRoute,
   DbIndexRoute: DbIndexRoute,
   DbPageAboutMeRoute: DbPageAboutMeRoute,
+  DbPageDeleteAvatarMultiRoute: DbPageDeleteAvatarMultiRoute,
+  DbPageDeleteCoverMultiRoute: DbPageDeleteCoverMultiRoute,
   DbPageDisplayNameRoute: DbPageDisplayNameRoute,
   DbPageScreenRoute: DbPageScreenRoute,
   DbPageStylingBackgroundColorRoute: DbPageStylingBackgroundColorRoute,
   DbPageThemeRoute: DbPageThemeRoute,
+  DbPageUploadAvatarRoute: DbPageUploadAvatarRoute,
   DbPageUploadAvatarMultiRoute: DbPageUploadAvatarMultiRoute,
   DbPageUploadBackgroundRoute: DbPageUploadBackgroundRoute,
+  DbPageUploadCoverRoute: DbPageUploadCoverRoute,
   DbPageUploadCoverMultiRoute: DbPageUploadCoverMultiRoute,
   DbProAddProfileRoute: DbProAddProfileRoute,
   DbProFontsBioRoute: DbProFontsBioRoute,
