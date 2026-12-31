@@ -38,10 +38,7 @@ const deps: AppDeps = {
   websiteUrl: "http://website.localhost",
   images: noImages,
 };
-const worker = buildWorker(
-  () => new Response("page"),
-  () => deps,
-);
+const worker = buildWorker(() => deps);
 
 const call = async (method: string, path: string, cookie = "", body?: string, origin = ORIGIN) => {
   const response = await worker(

@@ -9,7 +9,7 @@ Reviewers read [General](docs/standards/general.md) and the scope files that mat
 | [General](docs/standards/general.md) | All code in every app and package |
 | [Hono JS](docs/standards/hono.md) | Route code in the API |
 | [React](docs/standards/react.md) | The website and dashboard on TanStack Start |
-| [Worker frontend](docs/standards/worker-frontend.md) | The web apps on Workers |
+| [Worker frontend](docs/standards/worker-frontend.md) | The web apps and the API on Workers |
 | [Contracts](docs/standards/contracts.md) | Zod schemas shared by the API and the web apps |
 | [Shared packages](docs/standards/shared-packages.md) | Libraries under `packages/` that apps import |
 | [Effect](docs/standards/effect.md) | Code written with Effect 4 |

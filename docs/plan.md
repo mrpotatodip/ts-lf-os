@@ -37,7 +37,7 @@ Terms are in `GLOSSARY.md`.
 
 ## Shape
 
-- Two Workers: the public website, and the dashboard with its API. Both use one database package.
+- Three Workers: the public website, the dashboard, and its API, which the dashboard reaches over a service binding (ADR 0002). The website and the API use one database package.
 - Email from `@lynkfire.com` through Cloudflare Email Service. Check its limits before building.
 - Code lives in a public GitHub repo, `mrpotatodip/ts-lf-os`.
 

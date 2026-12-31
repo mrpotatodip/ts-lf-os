@@ -1,10 +1,10 @@
 # Images
 
-Uploaded and moved images are objects in one R2 bucket for each environment. Both Workers bind it as `IMAGES`: the dashboard writes and deletes, the website reads.
+Uploaded and moved images are objects in one R2 bucket for each environment. The API and the website Workers bind it as `IMAGES`: the API writes and deletes, the website reads.
 
 | Environment | Bucket |
 |---|---|
-| local | `ts-lf-os-images-local`, simulated under `.wrangler/state` and shared by both apps |
+| local | `ts-lf-os-images-local`, simulated under `.wrangler/state` and shared by the local Workers |
 | test | `ts-lf-os-images-test` |
 | live | `ts-lf-os-images-live` |
 

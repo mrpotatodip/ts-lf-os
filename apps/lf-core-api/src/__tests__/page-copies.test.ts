@@ -47,10 +47,7 @@ const deps: AppDeps = {
     },
   },
 };
-const worker = buildWorker(
-  () => new Response("page"),
-  () => deps,
-);
+const worker = buildWorker(() => deps);
 const env = {
   HYPERDRIVE: { connectionString: "unused" },
   EMAIL: { send: () => Promise.resolve({ messageId: "unused" }) },

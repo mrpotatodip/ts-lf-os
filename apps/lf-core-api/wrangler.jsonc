@@ -1,0 +1,42 @@
+{
+  "name": "ts-lf-os-core-api",
+  "main": "src/server.ts",
+  "compatibility_date": "2026-09-15",
+  // better-auth and node-postgres use Node's APIs.
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  // No public URL: the dashboard reaches the API over its service binding.
+  "workers_dev": false,
+  "preview_urls": false,
+  // Secrets are listed in `.env.schema`. Set each with `wrangler secret put <NAME> --env <env>`,
+  // and DASHBOARD_URL and WEBSITE_URL the same way for `test`.
+  "vars": { "DASHBOARD_URL": "http://localhost:3101", "WEBSITE_URL": "http://localhost:3100" },
+  // Local dev. The id is a placeholder; the local string is the pglite server of `pnpm --filter @repo/db dev`.
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "00000000000000000000000000000000",
+      "localConnectionString": "postgres://postgres:postgres@127.0.0.1:54329/postgres",
+    },
+  ],
+  // Uploaded images. Locally a simulated bucket under `.wrangler/`, shared with the website, which serves
+  // them. The key layout is in `docs/images.md`.
+  "r2_buckets": [{ "binding": "IMAGES", "bucket_name": "ts-lf-os-images-local" }],
+  // Email Service. Locally nothing is sent: the message is printed and saved to a file.
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["noreply@lynkfire.com"] }],
+  // Bindings are not inherited: each environment names its own. Each id is the Hyperdrive config of that
+  // environment's Neon database.
+  "env": {
+    "test": {
+      "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "c208f75df8d144bdaf528e9e0f3c453d" }],
+      "r2_buckets": [{ "binding": "IMAGES", "bucket_name": "ts-lf-os-images-test" }],
+      "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["noreply@lynkfire.com"] }],
+    },
+    "live": {
+      "vars": { "DASHBOARD_URL": "https://dashboard.lynkfire.com", "WEBSITE_URL": "https://lynkfire.com" },
+      "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "e678d487c5304c41846c50ab82175ea4" }],
+      "r2_buckets": [{ "binding": "IMAGES", "bucket_name": "ts-lf-os-images-live" }],
+      "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["noreply@lynkfire.com"] }],
+    },
+  },
+}

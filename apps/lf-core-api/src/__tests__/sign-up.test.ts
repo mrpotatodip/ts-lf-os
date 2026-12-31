@@ -34,10 +34,7 @@ const deps: AppDeps = {
   websiteUrl: "unused",
   images: noImages,
 };
-const worker = buildWorker(
-  () => new Response("page"),
-  () => deps,
-);
+const worker = buildWorker(() => deps);
 
 const post = async (path: string, body: Record<string, string>, headers: Record<string, string> = {}) => {
   const response = await worker(

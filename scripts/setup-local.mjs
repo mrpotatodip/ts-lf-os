@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// Writes apps/dashboard/.dev.vars for local development with made-up values.
+// Writes apps/lf-core-api/.dev.vars for local development with made-up values.
 // An existing file is left as it is.
 import { randomBytes } from "node:crypto";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 
-const target = fileURLToPath(new URL("../apps/dashboard/.dev.vars", import.meta.url));
+const target = fileURLToPath(new URL("../apps/lf-core-api/.dev.vars", import.meta.url));
 
 // The Firebase values only check passwords moved from the old app, which a
 // local database does not hold.
@@ -18,11 +18,11 @@ const values = {
 };
 
 if (fs.existsSync(target)) {
-  console.log("apps/dashboard/.dev.vars exists: left as it is");
+  console.log("apps/lf-core-api/.dev.vars exists: left as it is");
 } else {
   const text = Object.entries(values)
     .map(([key, value]) => `${key}=${value}\n`)
     .join("");
   fs.writeFileSync(target, text, { mode: 0o600 });
-  console.log("wrote apps/dashboard/.dev.vars with made-up local values");
+  console.log("wrote apps/lf-core-api/.dev.vars with made-up local values");
 }

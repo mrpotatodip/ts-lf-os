@@ -1,6 +1,6 @@
 # Effect
 
-**Covers:** any file that builds or runs an `Effect`, and `apps/dashboard/src/lib/effect-runner.ts`, which holds the shared error tags and the runner.
+**Covers:** any file that builds or runs an `Effect`, and `apps/lf-core-api/src/lib/effect-runner.ts`, which holds the shared error tags and the runner.
 
 **Doesn't cover:** code that doesn't import `effect`, such as `@repo/db` and the website. It follows its own scope.
 

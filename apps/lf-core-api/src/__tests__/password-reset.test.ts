@@ -42,10 +42,7 @@ const deps: AppDeps = {
   websiteUrl: "unused",
   images: noImages,
 };
-const worker = buildWorker(
-  () => new Response("page"),
-  () => deps,
-);
+const worker = buildWorker(() => deps);
 
 const context = {
   waitUntil: (task: Promise<void>) => void task,

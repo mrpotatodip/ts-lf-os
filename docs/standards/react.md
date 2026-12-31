@@ -1,6 +1,6 @@
 # React
 
-**Covers:** the `src/` of `apps/website` and `apps/dashboard`: feature modules (`src/modules/`), routes (`src/routes/`), and the app-wide folders.
+**Covers:** the `src/` of `apps/website` and `apps/dashboard`: feature modules (`src/modules/`), routes (`src/routes/`), and the app-wide folders. 6.2 and 6.3 also cover `apps/lf-core-api`.
 
 **Doesn't cover:** the Worker side (Worker frontend) and the API (Hono JS).
 
@@ -24,7 +24,7 @@
 ```
 {module}/
 ├── index.ts        # what routes and other modules use
-├── api/            # calls to the API (§3); in the dashboard, also its routes (Hono JS 1.1)
+├── api/            # calls to the API (§3); the API's routes are in apps/lf-core-api (Hono JS 1.1)
 ├── hooks/          # logic the components share
 ├── components/     # React components
 ├── utils/          # pure functions
