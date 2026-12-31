@@ -1,7 +1,11 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
+import { z } from "zod";
+
+import { EditorImageRemovalScreen, readPageImages } from "#/modules/editor";
 
 export const Route = createFileRoute("/db/page/delete-cover-multi")({
-  beforeLoad: () => {
-    throw redirect({ to: "/db/page/upload-cover-multi" });
-  },
+  validateSearch: z.object({ index: z.number().int().min(0).optional().catch(undefined) }),
+  loaderDeps: ({ search }) => ({ page: search.page }),
+  loader: ({ deps }) => readPageImages(deps.page),
+  component: () => <EditorImageRemovalScreen slot="cover" />,
 });
