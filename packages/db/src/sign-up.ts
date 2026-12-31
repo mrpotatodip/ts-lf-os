@@ -60,7 +60,7 @@ async function insertAccount(db: Db, id: string, request: SignUp): Promise<void>
   await db.insert(account).values({ id, userId: id, accountId: id, providerId: "credential", password: passwordHash });
 }
 
-async function insertFirstPage(db: Db, accountId: string, username: string): Promise<void> {
+export async function insertFirstPage(db: Db, accountId: string, username: string): Promise<void> {
   const [page] = await db
     .insert(pages)
     .values({ accountId, username, displayName: username })
