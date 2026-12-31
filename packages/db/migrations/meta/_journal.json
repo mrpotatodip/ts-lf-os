@@ -15,6 +15,13 @@
       "when": 1798685951763,
       "tag": "0001_pages",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798686136944,
+      "tag": "0002_links",
+      "breakpoints": true
     }
   ]
 }
