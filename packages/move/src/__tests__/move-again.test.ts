@@ -1,4 +1,4 @@
-import { pages } from "@repo/db";
+import { links, pages } from "@repo/db";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { importPages } from "../index.ts";
@@ -57,6 +57,17 @@ describe("moving the Pages again", () => {
     expect(report.pages).toStrictEqual({ total: 1, created: 0, updated: 1, unchanged: 0 });
     expect((await moved.pages()).map((page) => page.displayName)).toStrictEqual([name]);
     expect((await moved.links()).map((link) => link.label)).toStrictEqual(linkList.map((link) => link.label));
+  });
+
+  it("gives back the type and animation to a Link an earlier move had flattened", async () => {
+    const video = { ...first, link_type: "youtube", link_animation: "flash" };
+    await importPages(moved.db, exportWith("Ana", [video]));
+    await moved.db.update(links).set({ type: "link", animation: "none" });
+
+    const report = await importPages(moved.db, exportWith("Ana", [video]));
+
+    expect(report.pages).toStrictEqual({ total: 1, created: 0, updated: 1, unchanged: 0 });
+    expect(await moved.links()).toMatchObject([{ type: "youtube", animation: "flash" }]);
   });
 
   it("leaves a Page another Account holds under that Username, and reports it", async () => {

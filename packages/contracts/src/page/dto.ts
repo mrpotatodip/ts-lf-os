@@ -6,7 +6,10 @@ export const LinkColorSchema = z.string().regex(/^#(?:[\da-f]{3}){1,2}$/i);
 
 export const LinkUrlSchema = z.url({ protocol: /^(https?|mailto|tel)$/ });
 
-export const LinkAnimationSchema = z.enum(["none", "heartbeat"]);
+// -----
+// The current app stores an animation but never draws it, so a Page keeps each value and stays still.
+// -----
+export const LinkAnimationSchema = z.enum(["none", "heartbeat", "flash"]);
 
 export const PageThemeSchema = z.enum(["light", "dark"]);
 

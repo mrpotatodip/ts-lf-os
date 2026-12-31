@@ -17,10 +17,9 @@ export function PageLink({ link, font, loadedAt, screen }: PageLinkProps) {
   const hasAddress = !isStill && link.url !== "";
   const name = link.label || link.description;
   const hoverClass = isStill ? "" : "transition duration-200 ease-linear hover:scale-[1.02]";
-  const animationClass = link.animation === "heartbeat" ? "motion-safe:animate-heartbeat" : "";
 
   return (
-    <section className={`group relative overflow-hidden rounded-2xl ${sizeClass} ${hoverClass} ${animationClass}`}>
+    <section className={`group relative overflow-hidden rounded-2xl ${sizeClass} ${hoverClass}`}>
       {isSection ? null : (
         <div className={`h-full ${isStill ? "" : "transition duration-200 ease-linear group-hover:scale-105"}`}>
           <PageLinkImage image={link.image} images={link.images} alt={name} />

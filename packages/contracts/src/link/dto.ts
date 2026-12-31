@@ -6,7 +6,10 @@ export const OwnPageListItemSchema = z.object({ id: z.string(), username: z.stri
 
 export const LinkSizeSchema = z.literal([1, 2, 3, 4, 12, 22, 32, 42, 401]);
 
-export const LinkTypeSchema = z.enum(["link", "text", "section", "mallow"]);
+// -----
+// `popup`, `youtube` and `featured` are drawn as `link` is, as the current Page draws them.
+// -----
+export const LinkTypeSchema = z.enum(["link", "popup", "youtube", "text", "featured", "section", "mallow"]);
 
 const LinkMomentSchema = z.iso.datetime().nullable();
 

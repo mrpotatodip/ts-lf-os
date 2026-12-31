@@ -37,6 +37,14 @@ describe("the Link form", () => {
     });
   });
 
+  it.each(["popup", "youtube", "featured"])("keeps the %s type", (type) => {
+    expect(linkBody(form({ type }))).toMatchObject({ type });
+  });
+
+  it("keeps the flash animation", () => {
+    expect(linkBody(form({ animation: "flash" }))).toMatchObject({ animation: "flash" });
+  });
+
   it("keeps a schedule's moment through the creator's local time", () => {
     const shown = localMoment("2030-03-04T05:06:00.000Z");
 

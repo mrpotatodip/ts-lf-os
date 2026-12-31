@@ -210,18 +210,25 @@ describe("Links on a Page", () => {
     expect(html).toContain("Fixture running");
   });
 
-  it("animates a block with the heartbeat animation", async () => {
-    const html = await show("link-heartbeat", [{ label: "Fixture", animation: "heartbeat" }]);
-
-    expect(html).toContain("animate-heartbeat");
-  });
-
-  it("leaves a block still when it has no animation", async () => {
-    const html = await show("link-still", [{ label: "Fixture label", animation: "none" }]);
+  it.each(["popup", "youtube", "featured"])("shows a %s block as a link block", async (type) => {
+    const html = await show(`link-${type}`, [{ ...linkFields, type }]);
 
     expect(html).toContain("Fixture label");
-    expect(html).not.toContain("animate-");
+    expect(html).toContain("Fixture words");
+    expect(html).toContain('src="/fixtures/block.png"');
+    expect(html).toMatch(/<a [^>]*href="https:\/\/example\.com\/block"[^>]*target="_blank"/);
+    expect(html).not.toContain("<iframe");
   });
+
+  it.each(["none", "heartbeat", "flash"])(
+    "leaves a block with the %s animation still, as the current Page does",
+    async (animation) => {
+      const html = await show(`link-animation-${animation}`, [{ label: "Fixture label", animation }]);
+
+      expect(html).toContain("Fixture label");
+      expect(html).not.toContain("animate-");
+    },
+  );
 
   const images = ["/fixtures/multi-1.png", "/fixtures/multi-2.png"];
 

@@ -52,6 +52,20 @@ describe("the Link move", () => {
     ]);
   });
 
+  it.each(["popup", "youtube", "featured"])("keeps the %s type and says nothing about it", async (type) => {
+    const report = await move([{ ...DROP, link_type: type }]);
+
+    expect(await moved.links()).toMatchObject([{ type }]);
+    expect(report.notices).toStrictEqual([]);
+  });
+
+  it("keeps the flash animation and says nothing about it", async () => {
+    const report = await move([{ ...DROP, link_animation: "flash" }]);
+
+    expect(await moved.links()).toMatchObject([{ animation: "flash" }]);
+    expect(report.notices).toStrictEqual([]);
+  });
+
   it("keeps each Link's order, look and schedule, and shows it as the old Page did", async () => {
     await move([DROP, BARE]);
 

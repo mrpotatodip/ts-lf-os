@@ -27,7 +27,10 @@ export const links = pgTable(
   },
   (table) => [
     index("links_page_position").on(table.pageId, table.position),
-    check("links_type_known", sql`${table.type} in ('link', 'text', 'section', 'mallow')`),
-    check("links_animation_known", sql`${table.animation} in ('none', 'heartbeat')`),
+    check(
+      "links_type_known",
+      sql`${table.type} in ('link', 'popup', 'youtube', 'text', 'featured', 'section', 'mallow')`,
+    ),
+    check("links_animation_known", sql`${table.animation} in ('none', 'heartbeat', 'flash')`),
   ],
 );

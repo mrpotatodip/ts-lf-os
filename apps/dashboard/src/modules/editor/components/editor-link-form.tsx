@@ -12,7 +12,10 @@ type EditorLinkFormProps = {
 
 const TYPES: [LinkType, string][] = [
   ["link", "Link"],
+  ["popup", "Popup"],
+  ["youtube", "YouTube"],
   ["text", "Text"],
+  ["featured", "Featured"],
   ["section", "Section"],
   ["mallow", "Mallow"],
 ];
@@ -92,6 +95,7 @@ export function EditorLinkForm({ link, isSaving, onSave }: EditorLinkFormProps) 
         <select name="animation" defaultValue={link.animation}>
           <option value="none">None</option>
           <option value="heartbeat">Heartbeat</option>
+          {link.animation === "flash" ? <option value="flash">Flash</option> : null}
         </select>
       </label>
       <label>

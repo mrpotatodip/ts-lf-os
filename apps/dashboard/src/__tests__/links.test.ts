@@ -275,6 +275,20 @@ describe("changing a Link", () => {
     expect(await linksOf(anaPage, ana)).toStrictEqual(before);
   });
 
+  it.each(["popup", "youtube", "featured"])("sets the %s type", async (type) => {
+    const answer = await change({ type, url: "https://example.com/video" });
+
+    expect(answer).toMatchObject({ status: 200, body: { data: { type }, error: null } });
+    expect(await linksOf(anaPage, ana)).toMatchObject([{ type }]);
+  });
+
+  it("sets the flash animation", async () => {
+    const answer = await change({ animation: "flash" });
+
+    expect(answer).toMatchObject({ status: 200, body: { data: { animation: "flash" }, error: null } });
+    expect(await linksOf(anaPage, ana)).toMatchObject([{ animation: "flash" }]);
+  });
+
   it("can clear the address", async () => {
     await change({ url: "mailto:ada@example.com" });
 

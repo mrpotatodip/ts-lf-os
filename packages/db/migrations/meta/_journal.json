@@ -71,6 +71,13 @@
       "when": 1798708054388,
       "tag": "0009_lonely_swarm",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798714568961,
+      "tag": "0010_link_types_flash",
+      "breakpoints": true
     }
   ]
 }
