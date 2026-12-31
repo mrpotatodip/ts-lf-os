@@ -7,11 +7,11 @@
 - **[House]** Every env var a project reads has an entry in that project's `.env.schema` (varlock). The schema holds names, types and notes, never values and never defaults.
 - **[House]** To add one:
   1. Add it to the project's `.env.schema` with a description, a type, `@optional` if it may be unset, and `@sensitive` if it is a secret, token, password or database URL.
-  2. For a Worker, add it to its `Bindings` type too (`apps/dashboard/src/app.ts`).
+  2. For a Worker, add it to its `Bindings` type too (`apps/lf-core-api/src/app.ts`).
   3. Set it in your `.dev.vars` (a Worker) or `.env` (a package).
   4. Production: `wrangler secret put` for a secret, `wrangler.jsonc` `vars` for anything else.
-  5. Run `pnpm env:check <project>`. It prints nothing when the values are valid and names the bad keys when they are not. Try a missing key without touching a file: `AUTH_SECRET= pnpm env:check apps/dashboard`.
-  6. Start the project through `node ../../scripts/env-schema.mjs check .` in its `dev` script. The pre-commit hook runs `scripts/env-schema.mjs scan`, which fails on a staged file that holds a sensitive value.
+  5. Run `pnpm env:check <project>`. It prints nothing when the values are valid and names the bad keys when they are not. Try a missing key without touching a file: `AUTH_SECRET= pnpm env:check apps/lf-core-api`.
+  6. Start the project through `node ../../scripts/env-schema.mjs check .` in its `dev` script (the dashboard's `dev` script runs it on `apps/lf-core-api`, which it starts). The pre-commit hook runs `scripts/env-schema.mjs scan`, which fails on a staged file that holds a sensitive value.
 
 A database connection of a Worker is a Hyperdrive binding in `wrangler.jsonc`, not an env var.
 

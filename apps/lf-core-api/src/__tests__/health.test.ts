@@ -29,13 +29,12 @@ const auth = {
   firebaseScrypt: { signerKey: "unused", saltSeparator: "unused", rounds: 8, memCost: 14 },
   sendEmail: () => Promise.resolve(),
 };
-const page = () => new Response("page");
 
 const client = new PGlite();
 const db = drizzle(client, { schema, casing: "snake_case" });
 
 const get = (onDb: OnDb, url: string) =>
-  buildWorker(page, () => ({ db: onDb, auth, websiteUrl: "unused", images: noImages }))(
+  buildWorker(() => ({ db: onDb, auth, websiteUrl: "unused", images: noImages }))(
     new Request(`http://localhost${url}`),
     env,
   );
@@ -63,12 +62,6 @@ describe("GET /api/health", () => {
     expect(await response.text()).toBe(
       '{"data":null,"error":{"code":"DATABASE_UNAVAILABLE","message":"The database cannot be read"}}',
     );
-  });
-
-  it("leaves other addresses to the pages", async () => {
-    const response = await get((run) => run(db), "/someone");
-
-    expect(await response.text()).toBe("page");
   });
 
   it("answers an unknown API address in the envelope", async () => {

@@ -1,6 +1,6 @@
 # Hono JS
 
-**Covers:** the dashboard's API, under `/api` in `apps/dashboard`: files under a module's `api/`, each module's `index.ts`, the middleware in `src/lib/` and `src/api.ts`, where middleware, `onError` and mounts live.
+**Covers:** the dashboard's API, served under `/api` by `apps/lf-core-api`: files under a module's `api/`, each module's `index.ts`, the middleware in `src/lib/` and `src/api.ts`, where middleware, `onError` and mounts live.
 
 **Doesn't cover:** what services (`handlers/`) do with effects (`docs/standards/effect.md`), the queries behind them, which are in `@repo/db` (`docs/standards/database.md`), and the screens (React).
 

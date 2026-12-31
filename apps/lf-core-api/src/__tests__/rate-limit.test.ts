@@ -39,10 +39,7 @@ const deps: AppDeps = {
 // is shared.
 // -----
 const call = async (method: string, path: string, body: Record<string, string>, ip: string) => {
-  const worker = buildWorker(
-    () => new Response("page"),
-    () => deps,
-  );
+  const worker = buildWorker(() => deps);
   const response = await worker(
     new Request(`${ORIGIN}/api/${path}`, {
       method,

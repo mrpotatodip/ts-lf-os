@@ -82,11 +82,11 @@ export default defineConfig({
     // The shared runner is the one file that runs an effect (Effect 3.1).
     // -----
     {
-      files: ["apps/dashboard/src/lib/effect-runner.ts"],
+      files: ["apps/lf-core-api/src/lib/effect-runner.ts"],
       rules: { "anti-slop-effect/no-effect-run-outside-runner": "off" },
     },
     // -----
-    // The web apps (React 8.1). A Worker's entry and a route of the Hono API
+    // Every app (React 8.1). A Worker's entry and a route of the Hono API
     // are read by their default export.
     // -----
     {
@@ -112,7 +112,11 @@ export default defineConfig({
       },
     },
     {
-      files: ["apps/*/src/server.ts", "apps/dashboard/src/modules/*/index.ts", "apps/dashboard/src/modules/*/api/*.ts"],
+      files: [
+        "apps/*/src/server.ts",
+        "apps/lf-core-api/src/modules/*/index.ts",
+        "apps/lf-core-api/src/modules/*/api/*.ts",
+      ],
       plugins: ["import"],
       rules: { "import/no-default-export": "off" },
     },

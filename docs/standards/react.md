@@ -24,7 +24,7 @@
 ```
 {module}/
 ├── index.ts        # what routes and other modules use
-├── api/            # calls to the API (§3); in the dashboard, also its routes (Hono JS 1.1)
+├── api/            # calls to the API (§3); the API's routes are in apps/lf-core-api (Hono JS 1.1)
 ├── hooks/          # logic the components share
 ├── components/     # React components
 ├── utils/          # pure functions

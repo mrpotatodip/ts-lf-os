@@ -13,7 +13,7 @@
       "localConnectionString": "postgres://postgres:postgres@127.0.0.1:54329/postgres",
     },
   ],
-  // Uploaded images, served under `/-/images/`. The dashboard writes the same bucket (`docs/images.md`).
+  // Uploaded images, served under `/-/images/`. The API (`apps/lf-core-api`) writes the same bucket (`docs/images.md`).
   "r2_buckets": [{ "binding": "IMAGES", "bucket_name": "ts-lf-os-images-local" }],
   // Lynkfire's own Google Analytics IDs, one for Pages and one for the home page. Empty loads none.
   "vars": { "LYNKFIRE_ANALYTICS_ID": "", "LYNKFIRE_HOME_ANALYTICS_ID": "" },

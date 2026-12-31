@@ -1,0 +1,29 @@
+{
+  "name": "lf-core-api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy:test": "wrangler deploy --env test",
+    "deploy:live": "wrangler deploy --env live",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@repo/contracts": "workspace:*",
+    "@repo/db": "workspace:*",
+    "better-auth": "~1.6.35",
+    "effect": "4.2.1",
+    "hono": "^4.3.7",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.4",
+    "@repo/move": "workspace:*",
+    "@types/node": "^22.20.8",
+    "drizzle-orm": "0.45.2",
+    "typescript": "^5.4.5",
+    "vitest": "^4.1.7",
+    "wrangler": "^4.147.0"
+  }
+}
