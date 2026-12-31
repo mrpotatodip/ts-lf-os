@@ -3,6 +3,8 @@ import { boolean, check, index, pgTable, text, timestamp, uniqueIndex } from "dr
 
 const moment = () => timestamp({ withTimezone: true });
 
+export type ProVia = (typeof user.$inferSelect)["proVia"];
+
 export const user = pgTable(
   "user",
   {
@@ -12,7 +14,9 @@ export const user = pgTable(
     emailVerified: boolean().notNull().default(false),
     image: text(),
     isPro: boolean().notNull().default(false),
-    proVia: text().notNull().default("default"),
+    proVia: text({ enum: ["default", "patreon", "sponsor", "invited"] })
+      .notNull()
+      .default("default"),
     isAdmin: boolean().notNull().default(false),
     createdAt: moment().notNull().defaultNow(),
     updatedAt: moment().notNull().defaultNow(),

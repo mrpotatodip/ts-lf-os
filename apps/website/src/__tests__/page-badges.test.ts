@@ -1,7 +1,7 @@
 import { fileURLToPath } from "node:url";
 
 import { PGlite } from "@electric-sql/pglite";
-import { type OnDb, schema } from "@repo/db";
+import { type OnDb, type ProVia, schema } from "@repo/db";
 import { drizzle } from "drizzle-orm/pglite";
 import { migrate } from "drizzle-orm/pglite/migrator";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -49,7 +49,7 @@ afterAll(async () => {
 const creators = { mallowUsername: "ada-mallow", dripUsername: "ada-drip" };
 
 describe("badges", () => {
-  it.each([
+  it.each<[ProVia, string[]]>([
     ["default", ["Pro"]],
     ["patreon", ["Pro", "Patreon"]],
     ["sponsor", ["Pro", "Sponsor"]],

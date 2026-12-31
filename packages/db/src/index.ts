@@ -5,6 +5,7 @@ export * from "./copy-page.ts";
 export * from "./database.ts";
 export * from "./design.ts";
 export * from "./edit-link.ts";
+export type { LinkKey } from "./editor-link.ts";
 export * from "./health.ts";
 export * from "./image.ts";
 export * from "./import-account.ts";

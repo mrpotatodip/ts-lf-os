@@ -1,19 +1,17 @@
-import { and, asc, eq, getTableColumns, sql } from "drizzle-orm";
+import { asc, eq, sql } from "drizzle-orm";
 
 import type { Db } from "./database.ts";
+import { editorColumns, type LinkKey, linkMatching } from "./editor-link.ts";
 import { links } from "./schema/index.ts";
 
 export type LinkChange = Partial<Omit<typeof links.$inferInsert, "id" | "pageId" | "position">>;
-
-const { pageId: _pageId, position: _position, ...editorColumns } = getTableColumns(links);
 
 export async function readEditorLinks(db: Db, pageId: string) {
   return db.select(editorColumns).from(links).where(eq(links.pageId, pageId)).orderBy(asc(links.position));
 }
 
-export async function updateLink(db: Db, { pageId, linkId }: { pageId: string; linkId: string }, change: LinkChange) {
-  const its = and(eq(links.pageId, pageId), eq(links.id, linkId));
-  const [changed] = await db.update(links).set(change).where(its).returning(editorColumns);
+export async function updateLink(db: Db, key: LinkKey, change: LinkChange) {
+  const [changed] = await db.update(links).set(change).where(linkMatching(key)).returning(editorColumns);
   return changed;
 }
 

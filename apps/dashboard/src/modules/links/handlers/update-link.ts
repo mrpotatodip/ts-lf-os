@@ -1,5 +1,5 @@
 import type { EditorLink, UpdateLinkBody } from "@repo/contracts";
-import { updateLink } from "@repo/db";
+import { type LinkKey, updateLink } from "@repo/db";
 import { Effect } from "effect";
 import { z } from "zod";
 
@@ -10,11 +10,9 @@ import { editorLink } from "#/lib/editor-link";
 
 import { storedChange } from "./editor-link";
 
-export type LinkAddress = { readonly pageId: string; readonly linkId: string };
-
 export const updateLinkSvc = (
   deps: AppDeps,
-  address: LinkAddress,
+  address: LinkKey,
   body: UpdateLinkBody,
 ): Effect.Effect<EditorLink, DbError | Refused> =>
   Effect.gen(function* () {

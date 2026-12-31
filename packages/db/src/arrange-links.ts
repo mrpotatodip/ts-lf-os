@@ -1,11 +1,14 @@
 import { and, eq, sql } from "drizzle-orm";
 
 import type { Db } from "./database.ts";
+import { linkMatching } from "./editor-link.ts";
 import { links } from "./schema/index.ts";
 
 export async function deleteLink(db: Db, pageId: string, linkId: string) {
-  const its = and(eq(links.pageId, pageId), eq(links.id, linkId));
-  const [removed] = await db.delete(links).where(its).returning({ image: links.image, images: links.images });
+  const [removed] = await db
+    .delete(links)
+    .where(linkMatching({ pageId, linkId }))
+    .returning({ image: links.image, images: links.images });
   return removed;
 }
 

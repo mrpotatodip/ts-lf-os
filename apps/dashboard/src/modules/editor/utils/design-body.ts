@@ -1,3 +1,4 @@
+import type { DesignSection } from "./design-sections";
 import { formBody } from "./form-body";
 
 const FONT_SLOTS = new Map([
@@ -6,7 +7,7 @@ const FONT_SLOTS = new Map([
   ["fontLink", "link"],
 ]);
 
-export const designBody = (section: string, form: FormData) => {
+export const designBody = (section: DesignSection, form: FormData) => {
   const slot = FONT_SLOTS.get(section);
   return slot ? { fonts: { [slot]: formBody(form) } } : formBody(form);
 };

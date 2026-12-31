@@ -1,5 +1,5 @@
 import { DEFAULT_LINK_IMAGE, type EditorLink } from "@repo/contracts";
-import { addLinkImage, removeLinkImage, reorderLinkImages, replaceLinkImage } from "@repo/db";
+import { addLinkImage, type LinkKey, removeLinkImage, reorderLinkImages, replaceLinkImage } from "@repo/db";
 import { Effect } from "effect";
 import { z } from "zod";
 
@@ -12,9 +12,7 @@ import { storeImageSvc } from "./store-image";
 
 const NOT_FOUND = { status: 404, code: "NOT_FOUND", message: "Not found" } as const;
 
-export type LinkPlace = { readonly pageId: string; readonly linkId: string };
-
-const knownLink = (place: LinkPlace): Effect.Effect<LinkPlace, Refused> =>
+const knownLink = (place: LinkKey): Effect.Effect<LinkKey, Refused> =>
   Effect.gen(function* () {
     if (!z.uuid().safeParse(place.linkId).success) return yield* new Refused(NOT_FOUND);
     return place;
@@ -22,7 +20,7 @@ const knownLink = (place: LinkPlace): Effect.Effect<LinkPlace, Refused> =>
 
 export const setLinkImageSvc = (
   deps: AppDeps,
-  place: LinkPlace,
+  place: LinkKey,
   bytes: ArrayBuffer,
 ): Effect.Effect<EditorLink, DbError | Refused> =>
   Effect.gen(function* () {
@@ -37,7 +35,7 @@ export const setLinkImageSvc = (
     return editorLink(replaced.link);
   });
 
-export const resetLinkImageSvc = (deps: AppDeps, place: LinkPlace): Effect.Effect<EditorLink, DbError | Refused> =>
+export const resetLinkImageSvc = (deps: AppDeps, place: LinkKey): Effect.Effect<EditorLink, DbError | Refused> =>
   Effect.gen(function* () {
     const known = yield* knownLink(place);
     const replaced = yield* dbQuery(() => deps.db((db) => replaceLinkImage(db, known, DEFAULT_LINK_IMAGE)));
@@ -48,7 +46,7 @@ export const resetLinkImageSvc = (deps: AppDeps, place: LinkPlace): Effect.Effec
 
 export const addLinkImageSvc = (
   deps: AppDeps,
-  place: LinkPlace,
+  place: LinkKey,
   bytes: ArrayBuffer,
 ): Effect.Effect<EditorLink, DbError | Refused> =>
   Effect.gen(function* () {
@@ -66,7 +64,7 @@ const CHANGED = { status: 409, code: "IMAGES_CHANGED", message: "Your images cha
 
 export const reorderLinkImagesSvc = (
   deps: AppDeps,
-  place: LinkPlace,
+  place: LinkKey,
   order: string[],
 ): Effect.Effect<EditorLink, DbError | Refused> =>
   Effect.gen(function* () {
@@ -79,7 +77,7 @@ export const reorderLinkImagesSvc = (
 
 export const removeLinkImageSvc = (
   deps: AppDeps,
-  place: LinkPlace,
+  place: LinkKey,
   address: string,
 ): Effect.Effect<EditorLink, DbError | Refused> =>
   Effect.gen(function* () {

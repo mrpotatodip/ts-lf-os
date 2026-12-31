@@ -1,19 +1,14 @@
-import { and, arrayContains, eq, getTableColumns, sql } from "drizzle-orm";
+import { and, arrayContains, sql } from "drizzle-orm";
 
 import type { Db } from "./database.ts";
+import { editorColumns, type LinkKey, linkMatching } from "./editor-link.ts";
 import { links } from "./schema/index.ts";
-
-const { pageId: _pageId, position: _position, ...editorColumns } = getTableColumns(links);
-
-type LinkKey = { pageId: string; linkId: string };
-
-const its = ({ pageId, linkId }: LinkKey) => and(eq(links.pageId, pageId), eq(links.id, linkId));
 
 export async function replaceLinkImage(db: Db, key: LinkKey, address: string) {
   return db.transaction(async (tx) => {
-    const [before] = await tx.select({ image: links.image }).from(links).where(its(key)).for("update");
+    const [before] = await tx.select({ image: links.image }).from(links).where(linkMatching(key)).for("update");
     if (!before) return undefined;
-    const [link] = await tx.update(links).set({ image: address }).where(its(key)).returning(editorColumns);
+    const [link] = await tx.update(links).set({ image: address }).where(linkMatching(key)).returning(editorColumns);
     return link && { link, previous: before.image };
   });
 }
@@ -22,7 +17,7 @@ export async function addLinkImage(db: Db, key: LinkKey, address: string) {
   const [link] = await db
     .update(links)
     .set({ images: sql`array_append(${links.images}, ${address})` })
-    .where(its(key))
+    .where(linkMatching(key))
     .returning(editorColumns);
   return link;
 }
@@ -41,10 +36,10 @@ export async function reorderLinkImages(db: Db, key: LinkKey, order: string[]) {
   const [link] = await db
     .update(links)
     .set({ images: named })
-    .where(and(its(key), sameImages))
+    .where(and(linkMatching(key), sameImages))
     .returning(editorColumns);
   if (link) return { link };
-  const [found] = await db.select({ id: links.id }).from(links).where(its(key));
+  const [found] = await db.select({ id: links.id }).from(links).where(linkMatching(key));
   return found && { link: undefined };
 }
 
@@ -52,7 +47,7 @@ export async function removeLinkImage(db: Db, key: LinkKey, address: string) {
   const [link] = await db
     .update(links)
     .set({ images: sql`array_remove(${links.images}, ${address})` })
-    .where(and(its(key), arrayContains(links.images, [address])))
+    .where(and(linkMatching(key), arrayContains(links.images, [address])))
     .returning(editorColumns);
   return link;
 }

@@ -1,7 +1,7 @@
 import { eq, sql } from "drizzle-orm";
 
 import type { Db } from "./database.ts";
-import { pages, user } from "./schema/index.ts";
+import { pages, type ProVia, user } from "./schema/index.ts";
 
 export async function findAccountsByUsername(db: Db, username: string) {
   return db
@@ -11,7 +11,7 @@ export async function findAccountsByUsername(db: Db, username: string) {
     .where(eq(sql`lower(${pages.username})`, sql`lower(${username})`));
 }
 
-export type ProChange = { readonly isPro?: boolean | undefined; readonly proVia?: string | undefined };
+export type ProChange = { readonly isPro?: boolean | undefined; readonly proVia?: ProVia | undefined };
 
 export async function updatePro(db: Db, accountId: string, change: ProChange) {
   const [row] = await db
