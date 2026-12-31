@@ -25,6 +25,11 @@ const SCREEN_CLASSES = {
 export function PageProfile() {
   const page = route.useLoaderData();
   const { theme, toggle } = useTheme(page.theme);
+  // -----
+  // The editor's preview is narrower than a browser window, whatever the
+  // Page's Screen setting.
+  // -----
+  const screen = "preview" in route.useSearch() ? "preview" : page.screen;
 
   return (
     <main
@@ -35,7 +40,7 @@ export function PageProfile() {
       className={`${theme} bg-cover bg-fixed bg-center bg-no-repeat relative min-h-screen w-full overflow-x-scroll bg-white p-2 text-[hsl(222.2_84%_4.9%)] dark:bg-[hsl(222.2_84%_4.9%)] dark:text-[hsl(210_40%_98%)]`}
     >
       <PageThemeToggle theme={theme} onToggle={toggle} />
-      <div className={`m-auto my-8 flex flex-col ${SCREEN_CLASSES[page.screen].wrapper}`}>
+      <div className={`m-auto my-8 flex flex-col ${SCREEN_CLASSES[screen].wrapper}`}>
         <section className="rounded-b-2xl shadow-md shadow-black/10">
           <PageCover images={page.coverImages} username={page.username} />
           <PageAvatar image={page.avatar} username={page.username} badges={page.badges} />
@@ -60,9 +65,9 @@ export function PageProfile() {
             ) : null}
           </section>
         </section>
-        <section className={`flex flex-wrap ${SCREEN_CLASSES[page.screen].links}`}>
+        <section className={`flex flex-wrap ${SCREEN_CLASSES[screen].links}`}>
           {page.links.map((link) => (
-            <PageLink key={link.id} link={link} font={page.fonts.link} loadedAt={page.loadedAt} screen={page.screen} />
+            <PageLink key={link.id} link={link} font={page.fonts.link} loadedAt={page.loadedAt} screen={screen} />
           ))}
         </section>
         <PageLogo image={page.logo} username={page.username} />

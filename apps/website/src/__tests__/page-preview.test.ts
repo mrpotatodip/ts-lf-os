@@ -40,13 +40,24 @@ afterAll(async () => {
 });
 
 describe("a Page previewed by its editor", () => {
-  it("draws what a visitor sees", async () => {
+  it("is narrow whatever the Page's Screen setting", async () => {
     const preview = await open("PreviewFixture?preview");
 
     expect(preview.status).toBe(200);
     const drawn = await body(preview);
     expect(drawn).toContain("Fixture block");
+    expect(drawn).toContain("w-[320px] md:w-[510px]");
+    expect(drawn).not.toContain("md:w-[950px]");
+    expect(await body(await open("PreviewFixture"))).toContain("md:w-[950px]");
+  });
+
+  it("draws what a visitor of a narrow Page sees", async () => {
+    await db.update(schema.pages).set({ screen: "preview" });
+
+    const drawn = await body(await open("PreviewFixture?preview"));
+
     expect(drawn).toBe(await body(await open("PreviewFixture")));
+    await db.update(schema.pages).set({ screen: "live" });
   });
 
   it("counts no visit", async () => {
