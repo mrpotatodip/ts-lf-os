@@ -1,7 +1,7 @@
-import { createFileRoute, useLoaderData } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 
-import { createEmailVerification, SignUpScreenVerification } from "#/modules/sign-up-screen";
+import { createEmailVerification, SignUpScreenVerifyEmail } from "#/modules/sign-up-screen";
 
 export const Route = createFileRoute("/verify-email")({
   ssr: false,
@@ -11,10 +11,5 @@ export const Route = createFileRoute("/verify-email")({
   // A failed call shows the same error as a refused token, never success.
   // -----
   loader: async ({ deps }) => ({ isVerified: await createEmailVerification(deps.token).catch(() => false) }),
-  component: VerifyEmail,
+  component: SignUpScreenVerifyEmail,
 });
-
-function VerifyEmail() {
-  const { isVerified } = useLoaderData({ from: "/verify-email" });
-  return <SignUpScreenVerification isVerified={isVerified} />;
-}
