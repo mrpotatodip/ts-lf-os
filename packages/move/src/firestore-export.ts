@@ -6,6 +6,15 @@ const images = z.string().array().catch([]);
 
 const imageField = z.object({ image: text, images }).catch({ image: "", images: [] });
 
+// -----
+// The current app stores a background as the CSS value `url(…)`, and writes
+// `url(false)` for none.
+// -----
+const backgroundImage = text.transform((stored) => {
+  const address = /^url\(\s*["']?(.*?)["']?\s*\)$/.exec(stored)?.[1] ?? stored;
+  return address === "false" ? "" : address;
+});
+
 export const ProfileSchema = z.object({
   uid: text,
   info: z.object({ name: text, tag: text }).catch({ name: "", tag: "" }),
@@ -14,7 +23,7 @@ export const ProfileSchema = z.object({
   avatar: imageField,
   cover: imageField,
   css: z
-    .object({ bg: z.object({ backgroundColor: text, backgroundImage: text }) })
+    .object({ bg: z.object({ backgroundColor: text, backgroundImage }) })
     .catch({ bg: { backgroundColor: "", backgroundImage: "" } }),
   theme: z.enum(["light", "dark"]).catch("light"),
   screen: z.enum(["live", "preview"]).catch("live"),
