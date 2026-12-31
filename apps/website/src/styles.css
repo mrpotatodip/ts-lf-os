@@ -10,4 +10,18 @@
   --font-Profile_SpaceMono: "Space Mono", monospace;
   --font-Profile_Montserrat: "Montserrat", sans-serif;
   --font-Profile_Silkscreen: "Silkscreen", sans-serif;
+  --animate-heartbeat: heartbeat 1.5s ease-in-out infinite;
+
+  @keyframes heartbeat {
+    0%,
+    28%,
+    70%,
+    100% {
+      transform: scale(1);
+    }
+    14%,
+    42% {
+      transform: scale(1.03);
+    }
+  }
 }
