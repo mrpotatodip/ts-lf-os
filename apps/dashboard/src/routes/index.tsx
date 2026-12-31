@@ -1,9 +1,11 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
+
+import { LoginScreen, readSession } from "#/modules/login";
 
 export const Route = createFileRoute("/")({
-  component: Home,
+  ssr: false,
+  beforeLoad: async () => {
+    if (await readSession()) throw redirect({ to: "/db" });
+  },
+  component: LoginScreen,
 });
-
-function Home() {
-  return <h1>Lynkfire Dashboard</h1>;
-}

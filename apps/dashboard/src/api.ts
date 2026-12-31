@@ -3,6 +3,7 @@ import { Hono } from "hono";
 import type { AppDeps, Bindings } from "#/app";
 import { AppError } from "#/lib/errors";
 import health from "#/modules/health";
+import session from "#/modules/session";
 import type { AppEnv } from "#/types/app-env";
 
 // -----
@@ -19,6 +20,7 @@ export const buildApi = (resolveDeps: (env: Bindings) => AppDeps) => {
   });
 
   api.route("/health", health);
+  api.route("/session", session);
 
   api.notFound((c) => c.json({ data: null, error: { code: "NOT_FOUND", message: "Not found" } }, 404));
 

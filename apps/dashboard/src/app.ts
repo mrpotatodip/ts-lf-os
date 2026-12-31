@@ -1,10 +1,19 @@
 import type { OnDb } from "@repo/db";
 
 import { buildApi } from "#/api";
+import type { AuthSettings } from "#/lib/auth";
 
-export type AppDeps = { readonly db: OnDb };
+export type AppDeps = { readonly db: OnDb; readonly auth: AuthSettings };
 
-export type Bindings = { HYPERDRIVE: { readonly connectionString: string } };
+export type Bindings = {
+  HYPERDRIVE: { readonly connectionString: string };
+  DASHBOARD_URL: string;
+  AUTH_SECRET: string;
+  FIREBASE_SCRYPT_SIGNER_KEY: string;
+  FIREBASE_SCRYPT_SALT_SEPARATOR: string;
+  FIREBASE_SCRYPT_ROUNDS: string;
+  FIREBASE_SCRYPT_MEM_COST: string;
+};
 
 export type RenderPage = (request: Request) => Response | Promise<Response>;
 

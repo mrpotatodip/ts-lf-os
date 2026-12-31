@@ -26,7 +26,7 @@
 
 **2.2 `[House]` The browser never calls a service that needs a secret.** The Worker calls it, and the secret stays there.
 
-**2.3 `[House]` Declare every binding in `wrangler.jsonc` and in the app's `Bindings` type.** An env var also goes in the app's `.env.schema` (Env); the apps have none today.
+**2.3 `[House]` Declare every binding in `wrangler.jsonc` and in the app's `Bindings` type.** An env var also goes in the app's `.env.schema` (Env).
 
 ---
 

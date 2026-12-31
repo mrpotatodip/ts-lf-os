@@ -9,14 +9,27 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { buildWorker } from "#/app";
 
 const migrationsFolder = fileURLToPath(new URL("../../../../packages/db/migrations", import.meta.url));
-const env = { HYPERDRIVE: { connectionString: "unused" } };
+const env = {
+  HYPERDRIVE: { connectionString: "unused" },
+  DASHBOARD_URL: "unused",
+  AUTH_SECRET: "unused",
+  FIREBASE_SCRYPT_SIGNER_KEY: "unused",
+  FIREBASE_SCRYPT_SALT_SEPARATOR: "unused",
+  FIREBASE_SCRYPT_ROUNDS: "8",
+  FIREBASE_SCRYPT_MEM_COST: "14",
+};
+const auth = {
+  url: "http://localhost",
+  secret: "unused",
+  firebaseScrypt: { signerKey: "unused", saltSeparator: "unused", rounds: 8, memCost: 14 },
+};
 const page = () => new Response("page");
 
 const client = new PGlite();
 const db = drizzle(client, { schema, casing: "snake_case" });
 
 const get = (onDb: OnDb, url: string) =>
-  buildWorker(page, () => ({ db: onDb }))(new Request(`http://localhost${url}`), env);
+  buildWorker(page, () => ({ db: onDb, auth }))(new Request(`http://localhost${url}`), env);
 
 beforeAll(async () => {
   await migrate(db, { migrationsFolder });

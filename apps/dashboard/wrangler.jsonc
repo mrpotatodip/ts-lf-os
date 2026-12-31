@@ -5,6 +5,9 @@
   // node-postgres uses Node's APIs.
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
+  // Secrets are listed in `.env.schema`. Set each with `wrangler secret put <NAME> --env <env>`,
+  // and DASHBOARD_URL the same way for `test`.
+  "vars": { "DASHBOARD_URL": "http://localhost:3101" },
   // Local dev. The id is a placeholder; the local string is the pglite server of `pnpm --filter @repo/db dev`.
   "hyperdrive": [
     {
@@ -20,6 +23,7 @@
       "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "11111111111111111111111111111111" }],
     },
     "live": {
+      "vars": { "DASHBOARD_URL": "https://dashboard.lynkfire.com" },
       "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "22222222222222222222222222222222" }],
     },
   },
