@@ -22,6 +22,15 @@ afterAll(async () => {
   await client.close();
 });
 
+describe("Link", () => {
+  it.each([{ type: "carousel" }, { animation: "shake" }])("is refused with %o", async (unknown) => {
+    const [page] = await addPage(`links-${Object.keys(unknown).join()}`).returning();
+    const link = { pageId: page?.id ?? "", position: 0, size: 4, ...unknown };
+
+    await expect(db.insert(schema.links).values(link)).rejects.toHaveProperty("cause.code", "23514");
+  });
+});
+
 describe("Username", () => {
   it("is refused when another differs only by capitals", async () => {
     await addPage("AdaFixture");

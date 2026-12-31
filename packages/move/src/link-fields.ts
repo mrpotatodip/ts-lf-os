@@ -1,3 +1,4 @@
+import { LinkAnimationSchema, LinkTypeSchema } from "@repo/contracts";
 import type { ImportedLink } from "@repo/db";
 import { z } from "zod";
 
@@ -29,9 +30,11 @@ const momentOf = (stored: string) => {
 export function linkFields(record: Profile["links"][number]) {
   const link = LinkRecordSchema.parse(record);
   const address = readAddress(link.link);
+  const type = LinkTypeSchema.safeParse(link.link_type);
+  const animation = LinkAnimationSchema.safeParse(link.link_animation);
   const fields: ImportedLink = {
     size: link.cols,
-    type: link.link_type,
+    type: type.data ?? "link",
     label: link.label,
     description: link.description,
     image: link.image,
@@ -39,7 +42,7 @@ export function linkFields(record: Profile["links"][number]) {
     url: address.url,
     labelColor: link.label_color,
     descriptionColor: link.description_color,
-    animation: link.link_animation,
+    animation: animation.data ?? "none",
     startsAt: momentOf(link.startsAt),
     endsAt: momentOf(link.endsAt),
     // -----
@@ -48,5 +51,10 @@ export function linkFields(record: Profile["links"][number]) {
     hidden: false,
   };
   const unreadableTimes = [link.startsAt, link.endsAt].filter((time) => time && !momentOf(time));
-  return { fields, stored: link.link, address, unreadableTimes };
+  const remarks = [
+    ...(type.success ? [] : [`unknown type "${link.link_type}" moved as "link"`]),
+    ...(animation.success ? [] : [`unknown animation "${link.link_animation}" moved as "none"`]),
+    ...unreadableTimes.map((time) => `unreadable time "${time}" left empty`),
+  ];
+  return { fields, stored: link.link, address, remarks };
 }

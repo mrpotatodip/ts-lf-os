@@ -42,6 +42,16 @@ describe("the Link move", () => {
     expect(report.unofferedSizes).toStrictEqual([{ username: "AnaArt", link: 2, size: 13 }]);
   });
 
+  it("moves an unknown type or animation as a plain, still Link and says so", async () => {
+    const report = await move([{ ...DROP, link_type: "carousel", link_animation: "shake" }]);
+
+    expect(await moved.links()).toMatchObject([{ type: "link", animation: "none" }]);
+    expect(report.notices).toStrictEqual([
+      { collection: "Profile", id: "AnaArt", reason: 'Link 1: unknown type "carousel" moved as "link"' },
+      { collection: "Profile", id: "AnaArt", reason: 'Link 1: unknown animation "shake" moved as "none"' },
+    ]);
+  });
+
   it("keeps each Link's order, look and schedule, and shows it as the old Page did", async () => {
     await move([DROP, BARE]);
 

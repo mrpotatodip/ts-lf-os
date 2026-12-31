@@ -10,14 +10,13 @@ import { emptyReport, type PageImportReport } from "./report.ts";
 import { planUsernames } from "./usernames.ts";
 
 function reportLinks(report: PageImportReport, username: string, links: ReturnType<typeof pageFields>["links"]) {
-  for (const [index, { fields, stored, address, unreadableTimes }] of links.entries()) {
+  for (const [index, { fields, stored, address, remarks }] of links.entries()) {
     const link = index + 1;
     if (!LinkSizeSchema.safeParse(fields.size).success) {
       report.unofferedSizes.push({ username, link, size: fields.size });
     }
-    for (const time of unreadableTimes) {
-      const reason = `Link ${link}: unreadable time "${time}" left empty`;
-      report.notices.push({ collection: "Profile", id: username, reason });
+    for (const remark of remarks) {
+      report.notices.push({ collection: "Profile", id: username, reason: `Link ${link}: ${remark}` });
     }
     if (address.note === "changed") report.changedAddresses.push({ username, link, from: stored, to: address.url });
     if (address.note === "refused") report.refusedAddresses.push({ username, link, address: stored });

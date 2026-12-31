@@ -216,8 +216,8 @@ describe("Links on a Page", () => {
     expect(html).toContain("animate-heartbeat");
   });
 
-  it.each(["none", ""])("leaves a block still when its animation is '%s'", async (animation) => {
-    const html = await show(`link-still-${animation}`, [{ label: "Fixture label", animation }]);
+  it("leaves a block still when it has no animation", async () => {
+    const html = await show("link-still", [{ label: "Fixture label", animation: "none" }]);
 
     expect(html).toContain("Fixture label");
     expect(html).not.toContain("animate-");
