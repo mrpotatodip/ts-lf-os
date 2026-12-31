@@ -26,7 +26,7 @@
       "r2_buckets": [{ "binding": "IMAGES", "bucket_name": "ts-lf-os-images-test" }],
     },
     "live": {
-      "vars": { "LYNKFIRE_ANALYTICS_ID": "", "LYNKFIRE_HOME_ANALYTICS_ID": "" },
+      "vars": { "LYNKFIRE_ANALYTICS_ID": "G-X16D06QEWE", "LYNKFIRE_HOME_ANALYTICS_ID": "G-X16D06QEWE" },
       "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "e678d487c5304c41846c50ab82175ea4" }],
       "r2_buckets": [{ "binding": "IMAGES", "bucket_name": "ts-lf-os-images-live" }],
     },
